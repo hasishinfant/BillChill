@@ -1,81 +1,73 @@
 # BillChill
 
-Keeps a family's free electricity free, using the phone they already own.
-
-BillChill is a native Android app for families on Karnataka's Gruha Jyothi scheme, who pay nothing for electricity as long as they stay inside a free-unit limit of up to 200 units a month. The phone reads the electricity meter, measures what the family's AC really draws at each temperature, and sends the AC a night plan that keeps the month inside the limit. Everything runs on the device, with no login and no server.
+Your phone reads the electricity meter, learns what your AC really costs, and sets the AC each night so your bill stays at zero.
 
 Built for the iQOO Builders Cup, India Edition, in the Smart Living track.
 
-> **Status:** design complete, app build starts on December 16, 2026. The table under [Progress](#progress) says what works and what doesn't yet.
-
-![BillChill system architecture](docs/diagrams/architecture.svg)
-
 ## The problem
 
-A household's free limit is set from its past usage. A family that buys its first AC is judged against a year without one, and the AC is usually what pushes them over. Nobody in the house can see mid-month where the bill is heading, and an ordinary remote-controlled AC knows nothing about units or limits. Families find out when the bill arrives.
+In Karnataka, families on the Gruha Jyothi scheme pay nothing for electricity as long as they stay under a free-unit limit of up to 200 units a month. That limit is set from each family's past usage, so a family that buys its first AC is judged against a year without one.
 
-## What the app does
+The AC is usually what pushes them over. Nobody in the house can see halfway through the month where the bill is heading, and an ordinary remote-controlled AC knows nothing about units or limits. Families find out when the bill arrives, after there is nothing left to change.
 
-1. **Reads the house.** The camera reads the meter's kWh display, the bill (free limit and tariff) and the AC's BEE star sticker. The family confirms every value.
-2. **Measures the AC (Watt Check).** The phone sets the AC through its IR blaster, then the camera counts the meter's pulse LED to work out the real watts at that setting. Two or three setpoints give the family a cost curve for their own AC.
-3. **Plans the night.** The family says what they want in Hinglish or English. A small language model on the phone turns that into constraints, and a tested calculator finds a plan (temperature, sleep mode, off-time) that ends the month under the limit.
-4. **Sends it to the AC.** One tap on Apply sends the plan over IR. The AC's own sleep mode and off-timer carry out the rest of the night.
+## How BillChill works
 
-The language model never produces a number the family sees. Every figure comes from the calculator.
+1. Point the camera at the meter, the bill and the AC's star sticker. The app reads the units used, the free limit and the AC's rating, and you confirm each one.
+2. Run Watt Check once. The phone sets the AC to a temperature through its IR blaster, then the camera counts the blinking LED on the meter to measure the real watts. A few temperatures give you the cost curve of your own AC.
+3. At bedtime, say what you want in Hinglish or English, for example "free bill chahiye, par neend kharab nahi honi chahiye". A small AI model on the phone turns that into a night plan: temperature, sleep mode and an off-time before dawn.
+4. Tap Apply. The plan goes to the AC over IR, and the AC's own sleep mode and timer handle the rest of the night.
 
-## Tech stack
+The AI never makes up a number. It understands the request and explains the plan, while a tested calculator works out every unit and rupee you see.
 
-| Part | Choice |
+## Why a phone, and why on-device
+
+The job needs a camera at the meter, an IR blaster to act as the AC's remote and a microphone at bedtime. A website can't do it.
+
+Everything runs on the phone, with no account and no server. Meter readings taken over weeks show when a family is home and when the house is empty, so they never leave the device. The whole app works in airplane mode.
+
+## Built with
+
+| Part | Technology |
 |---|---|
-| App | Kotlin, Jetpack Compose, ViewModel with StateFlow |
+| App | Kotlin, Jetpack Compose |
 | Camera | CameraX |
-| Text reading | Google ML Kit Text Recognition v2 (bundled, offline) |
-| Pulse counting | Own Kotlin code on CameraX frames |
-| Speech | Android on-device `SpeechRecognizer` (Android 12+), whisper.cpp as fallback |
-| Language model | Qwen3 1.7B or a Gemma model via LiteRT-LM (picked by testing on day 1), keyword parser as fallback |
+| Reading the meter and bill | Google ML Kit Text Recognition v2, offline |
+| Watt Check | Own pulse-counting code on camera frames |
+| Voice | Android on-device speech recognition, whisper.cpp as fallback |
+| AI agent | Qwen3 1.7B or a Gemma model on LiteRT-LM, with tool calls into the calculator |
 | Storage | Room (SQLite) |
-| IR | `ConsumerIrManager`, with AC protocol encoders ported from IRremoteESP8266 |
-| Heat | `PowerManager.getThermalHeadroom()` |
-| Demo prop | ESP32, VS1838B IR receiver, SSD1306 OLED, buzzer |
+| AC control | Android `ConsumerIrManager` with AC protocols ported from IRremoteESP8266 |
+| Phone health | Android thermal headroom API, so the model only loads when the phone is cool |
+| Demo prop | ESP32 with an IR receiver and OLED screen that shows what the AC received |
 
-## Repository layout
+## Status
 
-```
-docs/
-  BillChill.pdf      full design document: problem, architecture, plan, risks
-  diagrams/          the diagrams as SVG
-  source/            HTML and Python that rebuild the PDF and diagrams
-  evidence/          measurements and user research
-NOTICE.md            third-party code and licences
-```
-
-The Android app (`app/`) and the ESP32 prop (`prop/`) are added as they're built.
-
-## Progress
+The design is done. The Android app is built from December 16, 2026, and this table changes as each part starts working.
 
 | Part | State |
 |---|---|
-| Design document and architecture | Done |
-| IR control of the test AC, ESP32 prop | Not started |
-| On-device LLM trial | Not started |
+| Design and architecture | Done |
+| IR control of the test AC, demo prop | Not started |
+| On-device AI model trial | Not started |
 | Meter, bill and sticker reading | Not started |
-| Ledger and calculator with tests | Not started |
+| Calculator with tests | Not started |
 | Watt Check | Not started |
-| Voice, agent tools, plan card | Not started |
-| Failure handling and heat checks | Not started |
+| Voice, agent and plan card | Not started |
+| Error handling and heat checks | Not started |
 
-## Requirements
+## What you need
 
-An Android phone running Android 12 or later, with an IR blaster, and a remote-controlled AC from a brand with a ported protocol (Daikin, Hitachi or Panasonic first). Build steps and the model download step will be added with the app.
+An Android phone running Android 12 or later with an IR blaster, and a remote-controlled split AC. Daikin, Hitachi and Panasonic are supported first. Build steps will be added with the app.
 
-## Rebuilding the design document
+## Repository
 
-```bash
-python3 docs/source/build.py
+```
+BillChill.pdf   full design: problem, architecture, build plan, risks
+NOTICE.md       third-party code and licences
 ```
 
-This needs Python 3 and Google Chrome on macOS. It regenerates the SVGs in `docs/diagrams/` and writes `docs/BillChill.pdf`.
+The Android app and the ESP32 demo prop are added here as they're built.
 
 ## Credits
 
-See [NOTICE.md](NOTICE.md) for third-party code, models and their licences.
+BillChill builds on open-source work, listed with licences in [NOTICE.md](NOTICE.md).
