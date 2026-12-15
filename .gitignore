@@ -1,0 +1,32 @@
+# macOS
+.DS_Store
+
+# Android / Gradle
+.gradle/
+build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# Android Studio
+.idea/
+*.iml
+
+# Signing keys and secrets
+*.jks
+*.keystore
+keystore.properties
+.env
+
+# On-device models are downloaded, never committed
+*.gguf
+*.tflite
+*.litertlm
+*.task
+models/
+
+# Document build output
+docs/source/build/

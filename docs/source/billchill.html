@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BillChill</title>
+<style>
+@page {
+  size: A4;
+  margin: 22mm 20mm 22mm 20mm;
+  @bottom-left { content: "BillChill"; font: 8pt "Helvetica Neue", Helvetica, sans-serif; color: #555; }
+  @bottom-right { content: counter(page); font: 8pt "Helvetica Neue", Helvetica, sans-serif; }
+}
+@page :first { @bottom-left { content: none; } @bottom-right { content: none; } }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: Charter, "Iowan Old Style", Georgia, serif;
+  font-size: 10.4pt;
+  line-height: 1.52;
+  color: #000;
+  margin: 0;
+  hyphens: auto;
+}
+p { margin: 0 0 8pt; }
+h1, h2, h3, .kicker, th, figcaption, .toc, .meta { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+h2 {
+  font-size: 15pt; font-weight: 700; letter-spacing: -0.1pt;
+  margin: 26pt 0 9pt; padding-top: 8pt; border-top: 1.2pt solid #000;
+  break-after: avoid;
+}
+h2 .n { display: inline-block; width: 24pt; font-weight: 400; }
+h3 { font-size: 11pt; font-weight: 700; margin: 15pt 0 5pt; break-after: avoid; }
+.newpage { break-before: page; }
+.newpage h2:first-child, h2.first { margin-top: 0; }
+ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+li { margin-bottom: 3pt; }
+code, .mono { font-family: Menlo, "SF Mono", monospace; font-size: 8.6pt; }
+pre {
+  font-family: Menlo, "SF Mono", monospace; font-size: 8.4pt; line-height: 1.5;
+  border-left: 1.5pt solid #000; padding: 4pt 0 4pt 10pt; margin: 4pt 0 10pt;
+  white-space: pre-wrap; break-inside: avoid;
+}
+table { width: 100%; border-collapse: collapse; margin: 4pt 0 12pt; font-size: 9.3pt; line-height: 1.38; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { text-align: left; font-size: 8.4pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4pt;
+     border-top: 1.2pt solid #000; border-bottom: 0.6pt solid #000; padding: 5pt 6pt 4pt 0; vertical-align: bottom; }
+td { border-bottom: 0.4pt solid #999; padding: 5pt 8pt 5pt 0; vertical-align: top; }
+tbody tr:last-child td { border-bottom: 1.2pt solid #000; }
+td:first-child { font-weight: 700; }
+table.plain td:first-child { font-weight: 400; }
+figure { margin: 10pt 0 14pt; break-inside: avoid; }
+figure svg { display: block; width: 100%; height: auto; }
+figcaption { font-size: 8.6pt; margin-top: 6pt; color: #000; }
+figcaption b { font-weight: 700; }
+.statement {
+  border: 1.2pt solid #000; padding: 12pt 14pt 6pt; margin: 6pt 0 14pt; font-size: 11.2pt; line-height: 1.5;
+}
+.statement .kicker { font-size: 7.8pt; letter-spacing: 1.2pt; text-transform: uppercase; margin-bottom: 6pt; }
+.note { font-size: 9.2pt; border-left: 1.5pt solid #000; padding: 1pt 0 1pt 10pt; margin: 6pt 0 12pt; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18pt; }
+.small { font-size: 9pt; }
+
+/* cover */
+.cover { height: 250mm; display: flex; flex-direction: column; }
+.cover .top { font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 9pt; letter-spacing: 1.4pt; text-transform: uppercase; border-bottom: 1.2pt solid #000; padding-bottom: 8pt; display: flex; justify-content: space-between; }
+.cover h1 { font-size: 62pt; font-weight: 700; letter-spacing: -2pt; margin: 70mm 0 8pt; line-height: 1; }
+.cover .sub { font-family: Charter, Georgia, serif; font-size: 17pt; line-height: 1.35; max-width: 135mm; margin-bottom: 14pt; }
+.cover .lede { font-size: 10.6pt; max-width: 128mm; }
+.cover .bottom { margin-top: auto; border-top: 1.2pt solid #000; padding-top: 8pt; display: flex; justify-content: space-between; font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 8.6pt; }
+.toc { columns: 2; column-gap: 18pt; font-size: 9pt; line-height: 1.75; margin-top: 8pt; }
+.toc div { break-inside: avoid; }
+.toc span { display: inline-block; width: 20pt; }
+.source-list { font-size: 8.6pt; line-height: 1.45; padding-left: 14pt; }
+.source-list li { margin-bottom: 4pt; word-break: break-word; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ COVER -->
+<section class="cover">
+  <div class="top"><span>iQOO Builders Cup, India Edition</span><span>Track: Smart Living</span></div>
+  <h1>BillChill</h1>
+  <div class="sub">Keeping a family's free electricity free, using the phone they already own.</div>
+  <p class="lede">A native Android app that reads the electricity meter, measures what the family's AC really draws at each temperature, and sends the AC a night plan that keeps the month inside the free-unit limit. It runs entirely on the phone.</p>
+  <div class="toc">
+    <div><span>1</span>The problem statement</div>
+    <div><span>2</span>What it looks like at home</div>
+    <div><span>3</span>Why it is serious</div>
+    <div><span>4</span>What exists today</div>
+    <div><span>5</span>Who it is for</div>
+    <div><span>6</span>The solution</div>
+    <div><span>7</span>Why a phone, and why on-device</div>
+    <div><span>8</span>Technology stack</div>
+    <div><span>9</span>End-to-end architecture</div>
+    <div><span>10</span>One night plan, step by step</div>
+    <div><span>11</span>Watt Check</div>
+    <div><span>12</span>How the numbers are worked out</div>
+    <div><span>13</span>Data model</div>
+    <div><span>14</span>When something goes wrong</div>
+    <div><span>15</span>Design, screen by screen</div>
+    <div><span>16</span>Implementation plan</div>
+    <div><span>17</span>Innovation</div>
+    <div><span>18</span>Mobile relevance</div>
+    <div><span>19</span>Technical merit and feasibility</div>
+    <div><span>20</span>Real-world impact</div>
+    <div><span>21</span>Business viability</div>
+    <div><span>22</span>Mobile readiness</div>
+    <div><span>23</span>Risks and open questions</div>
+    <div><span>24</span>Demo and pitch</div>
+  </div>
+  <div class="bottom"><span>Solo entry. Native Android, Kotlin, on-device AI.</span><span>December 2026</span></div>
+</section>
+
+<!-- ============================================================ 1 -->
+<section class="newpage">
+<h2 class="first"><span class="n">1</span>The problem statement</h2>
+
+<div class="statement">
+  <div class="kicker">Problem statement</div>
+  <p>Under Karnataka's Gruha Jyothi scheme, a household pays nothing for electricity as long as it stays inside its free-unit limit, which is set from its own past usage and capped at 200 units a month. In homes with an AC, the AC is usually what decides whether the family stays inside that limit. Yet nobody in the house can see, halfway through the month, where the bill is heading, and the AC is an ordinary remote-controlled unit that knows nothing about units or limits. Families find out they have crossed the limit when the bill arrives, and by then the month is over.</p>
+</div>
+
+<p>BillChill puts the missing link on the phone. The camera reads the meter and works out where the month will end. It also measures, in watts, what the family's own AC draws at each temperature. When the family asks for a night plan in Hinglish or English, an AI model running on the phone builds one that fits the limit, and the phone's IR blaster sends it to the AC. Nothing leaves the device.</p>
+
+<h3>Track</h3>
+<p>Smart Living. The problem sits inside the home, it turns on the one appliance that swings a household's bill the most, and the fix uses a phone the family already has. There is no new smart device to buy and nothing to install on the AC.</p>
+
+<!-- ============================================================ 2 -->
+<h2><span class="n">2</span>What it looks like at home</h2>
+
+<p>Take a family in Bengaluru that bought its first split AC last summer. Their Gruha Jyothi limit was worked out from the year before, when they had no AC. In April the nights get hot. The AC goes on at bedtime and stays at 18°C until morning, mostly because that is where the remote was left the first night. Around the middle of the month the meter has already counted enough units to push them past their limit, but nobody looks at the meter, and the meter would only show a running total anyway. They find out when the bill comes.</p>
+
+<p class="small"><i>This family is a composite of a common situation, not a specific household. I am collecting real accounts from AC owners in Karnataka and will replace it with one of theirs.</i></p>
+
+<h3>How the scheme decides the bill</h3>
+<p>In Karnataka, a household's free limit is its average monthly use from the previous year plus 10%, with a ceiling of 200 units. Public sources disagree on exactly how the units above the limit are billed, so I describe it in this document the safe way: once a family crosses its limit, it starts paying. Telangana runs a scheme with the same 200-unit ceiling, and a 2024 report says families there who go over 200 units pay the full bill.</p>
+
+<p>The trouble is timing. The meter records every unit as it is used, while the family sees the total once a month, after there is nothing left to change. The AC is the one appliance big enough to move the month by itself, and it gives no energy information at all.</p>
+
+<!-- ============================================================ 3 -->
+<h2><span class="n">3</span>Why it is serious</h2>
+
+<table>
+  <thead><tr><th style="width:42%">Fact</th><th>What it means here</th></tr></thead>
+  <tbody>
+    <tr><td>1.74 crore Gruha Jyothi beneficiaries in Karnataka; 68.86 lakh in the BESCOM area (May 2026); 38.9 lakh in Greater Bengaluru</td><td>The scheme is large and concentrated in the city where the final takes place.</td></tr>
+    <tr><td>A household's limit comes from its previous year's use</td><td>A family that buys its first AC is judged against a year without one. The first AC summer is when they are most likely to cross.</td></tr>
+    <tr><td>About 200 million new ACs expected in India by 2035 (IEA)</td><td>Every one of those lands in a home whose usage history was set without it.</td></tr>
+    <tr><td>8 to 13% of Indian households own an AC, depending on the survey</td><td>Today's group is a slice of the scheme, and it is growing fast.</td></tr>
+    <tr><td>Room ACs account for close to a quarter of India's peak electricity demand; demand is now rising at night (IEA)</td><td>Night-time AC use is a grid problem as well as a household one.</td></tr>
+    <tr><td>BEE has made 24°C the factory default since 2020 and estimates about 6% saved per degree raised</td><td>Families still override it to 18 to 20°C, and nothing tells them what that costs.</td></tr>
+  </tbody>
+</table>
+
+<p>One number I cannot give yet is how many Gruha Jyothi families own an AC and sit close to their limit. No source I found counts them. If AC ownership among them is anywhere near the national figure, it is lakhs of homes in Karnataka alone, but that is an estimate and I treat it as one.</p>
+
+<!-- ============================================================ 4 -->
+<h2><span class="n">4</span>What exists today</h2>
+
+<table>
+  <thead><tr><th style="width:24%">Option</th><th style="width:34%">What it does</th><th>Why it falls short for this family</th></tr></thead>
+  <tbody>
+    <tr><td>Wi-Fi ACs and brand apps</td><td>Remote control and energy stats on newer models</td><td>The family's AC has no Wi-Fi. Getting the feature means buying a new AC.</td></tr>
+    <tr><td>Universal IR remote apps</td><td>Turn a phone with an IR blaster into a remote</td><td>They know nothing about units, limits or cost. The family is still guessing.</td></tr>
+    <tr><td>Smart plugs with energy monitoring</td><td>Measure the watts going through one socket</td><td>An extra device rated for an AC's current, and it measures without changing the AC's setting.</td></tr>
+    <tr><td>Power company bill and app</td><td>Shows units once the meter is read for billing</td><td>The number arrives after the month is over, with no projection while there is still time to act.</td></tr>
+    <tr><td>Meter-LED apps (LED Powermeter, Energy Meter Reader)</td><td>Count the meter's blinking LED with a camera to show live power</td><td>Measurement only. No AC control, no free-unit limit, nothing built for Indian schemes.</td></tr>
+    <tr><td>Klimata (Devpost project)</td><td>Controls an AC through the phone's IR blaster using cloud Gemini</td><td>Needs the cloud, and does not read the meter or know about a free-unit limit.</td></tr>
+  </tbody>
+</table>
+
+<p>Each of these covers one piece. I did not find anything that joins the meter, the limit and the AC into one loop, on the phone, for a family that owns an ordinary AC.</p>
+
+<!-- ============================================================ 5 -->
+<h2><span class="n">5</span>Who it is for</h2>
+
+<p>The primary user is a Gruha Jyothi household in Karnataka, starting with the BESCOM area around Bengaluru, that has one remote-controlled split AC (often bought in the last year or two) and usually lands close to its free-unit limit. They live in an independent house or a small building where the meter is easy to reach, and someone in the family uses a mid-range Android phone with an IR blaster. Xiaomi, Redmi, Poco, vivo and iQOO all sell such phones.</p>
+
+<p>The person who opens the app is the family member who deals with the bill. Often that is someone between 25 and 40 living with parents who run the AC at night. They see the bill, and their parents hold the remote.</p>
+
+<table class="plain">
+  <thead><tr><th style="width:36%">Not the first users</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>Homes well over 200 units a month</td><td>They are outside the scheme already.</td></tr>
+    <tr><td>Owners of Wi-Fi ACs</td><td>Their AC ships with an app.</td></tr>
+    <tr><td>Flats with a locked meter room</td><td>They can still use bill readings and occasional scans, but Watt Check is harder for them.</td></tr>
+    <tr><td>Phones without an IR blaster</td><td>The plan still works as advice they set with the remote. A small ESP32 receiver is on the roadmap.</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 6 -->
+<h2 class="newpage"><span class="n">6</span>The solution</h2>
+
+<p>BillChill does three jobs that today sit in three different places: it keeps track of the month, it learns what the AC actually costs, and it controls the AC. Here is how a family uses it.</p>
+
+<h3>The first evening, about twenty minutes</h3>
+<p>The camera reads the BEE star sticker on the AC (brand, tonnage, star rating) and the last bill (free limit and tariff). The family confirms each value. The phone then sends a test command over IR and asks whether the AC beeped, which proves the protocol matches. Last comes Watt Check: the app sets the AC to a few temperatures in turn, and at each one the family points the camera at the meter's blinking LED for a minute. The result is a cost curve for their own AC in their own room.</p>
+
+<h3>Every few days, a few seconds</h3>
+<p>Whenever someone passes the meter, they scan the kWh display. The app projects the month end from the readings and shows it on the home screen as a gauge against the limit: safe, or heading over by a given number of units. Between scans it estimates from the last readings.</p>
+
+<h3>Every night, one sentence and one tap</h3>
+<p>The family says what they want, in Hinglish or English. For example: "Free bill chahiye, par neend kharab nahi honi chahiye." The on-device agent turns that into constraints, asks the calculator for plans that fit, and shows one: a temperature, whether to use sleep mode, and when to switch off before dawn, with the projected month end. One tap on Apply sends it to the AC. The AC's own sleep mode and off-timer carry out the rest of the night, so the phone does not need to stay pointed at it.</p>
+
+<figure>
+{{svg:monthchart}}
+<figcaption><b>Figure 1.</b> What the plan changes. A scan on day 14 shows 131 units and a month heading for 236. With a nightly plan the month ends at 194. The numbers are illustrative.</figcaption>
+</figure>
+
+<!-- ============================================================ 7 -->
+<h2><span class="n">7</span>Why a phone, and why on-device</h2>
+
+<table>
+  <thead><tr><th style="width:26%">Phone part</th><th>The job it does in BillChill</th></tr></thead>
+  <tbody>
+    <tr><td>Camera</td><td>Reads the meter's digits, the bill and the AC sticker. Counts the meter's pulse LED to measure watts.</td></tr>
+    <tr><td>IR blaster</td><td>Acts as the AC's remote, so any ordinary AC can follow a plan.</td></tr>
+    <tr><td>Microphone</td><td>Takes the request in the family's own words, in Hinglish or English.</td></tr>
+    <tr><td>NPU, GPU and CPU</td><td>Run speech recognition and the language model locally.</td></tr>
+    <tr><td>Thermal sensors</td><td>Tell the app when to hold back heavy work so the phone stays cool.</td></tr>
+    <tr><td>Touchscreen</td><td>Lets the family confirm every reading and approve every change to the AC.</td></tr>
+  </tbody>
+</table>
+
+<p>A web page cannot reach the IR blaster, and without it the plan stays a suggestion the family has to carry out themselves. With it, the phone becomes the remote.</p>
+
+<p>I run everything on the device for four reasons. Meter readings taken over weeks show when a family is home and when the house is empty, so they should not sit on someone else's server. The app keeps working with no network, and the whole flow runs in airplane mode. A product for families on a free-electricity scheme has to cost almost nothing to run, and with no server there is no per-user bill. And there is no account to create, which matters for people who will give an app one try.</p>
+
+<!-- ============================================================ 8 -->
+<h2><span class="n">8</span>Technology stack</h2>
+
+<table>
+  <thead><tr><th style="width:14%">Layer</th><th style="width:38%">What I'm using</th><th style="width:25%">Why</th><th>Fallback</th></tr></thead>
+  <tbody>
+    <tr><td>App and UI</td><td>Kotlin, Jetpack Compose, ViewModel with StateFlow</td><td>Native, with direct access to every hardware API</td><td>None needed</td></tr>
+    <tr><td>Camera</td><td>CameraX (preview, capture, ImageAnalysis)</td><td>Same pipeline for reading digits and counting blinks</td><td>Manual entry</td></tr>
+    <tr><td>Text reading</td><td>Google ML Kit Text Recognition v2, bundled model</td><td>Works offline, fast on a phone</td><td>Typed reading with the confirm screen</td></tr>
+    <tr><td>Pulse counting</td><td>My own Kotlin code: brightness inside a small box, per frame</td><td>A simple signal; no model needed</td><td>Time 10 blinks by hand and type it in</td></tr>
+    <tr><td>Speech</td><td><code>SpeechRecognizer.createOnDeviceSpeechRecognizer</code> (Android 12+), hi-IN and en-IN</td><td>On-device, built into Android</td><td>whisper.cpp with a small multilingual model</td></tr>
+    <tr><td>Language model</td><td>Qwen3 1.7B or a Gemma model through LiteRT-LM, chosen on day 1 by testing</td><td>Small enough for a phone, able to call tools</td><td>Keyword intent parser</td></tr>
+    <tr><td>Agent tools</td><td><code>get_status</code>, <code>list_plans</code>, <code>simulate_plan</code>, <code>apply_plan</code>; JSON checked with kotlinx.serialization</td><td>The model chooses; Kotlin computes</td><td>Calculator's top plan</td></tr>
+    <tr><td>Calculator</td><td>Pure Kotlin, JUnit tests</td><td>Same answer every time, easy to test</td><td>None needed</td></tr>
+    <tr><td>Storage</td><td>Room on SQLite</td><td>Local, typed, survives restarts</td><td>None needed</td></tr>
+    <tr><td>IR</td><td><code>ConsumerIrManager.transmit()</code> at 38 kHz; Daikin, Hitachi and Panasonic encoders ported from IRremoteESP8266 (LGPL-2.1, kept as a separate credited module)</td><td>Sends the AC's full state in one command</td><td>Learn the real remote's codes with the prop and replay them</td></tr>
+    <tr><td>Heat</td><td><code>PowerManager.getThermalHeadroom()</code></td><td>Lets the app skip the LLM when the phone is warm</td><td>Keyword parser</td></tr>
+    <tr><td>Demo prop</td><td>ESP32, VS1838B IR receiver, 0.96" SSD1306 OLED, buzzer, LED; IRremoteESP8266 on Arduino</td><td>Shows judges what the AC received</td><td>Video of the real AC</td></tr>
+    <tr><td>Testing</td><td>JUnit, instrumented tests, Android Studio Profiler</td><td>Catch regressions; measure heat and battery</td><td></td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 9 -->
+<section class="newpage">
+<h2 class="first"><span class="n">9</span>End-to-end architecture</h2>
+
+<figure>
+{{svg:architecture}}
+<figcaption><b>Figure 2.</b> The whole system. Everything inside the rounded frame runs on one Android phone. Grey blocks are phone hardware; white blocks are modules of the app.</figcaption>
+</figure>
+</section>
+
+<p>The diagram reads from top to bottom. The meter, the bill and the family are the inputs. The camera feeds two modules: Capture reads digits and printed text, and Watt Check counts the meter's pulse LED. Both write into the ledger, a Room database that holds the household profile, every reading, every watt sample and every plan sent.</p>
+
+<p>The agent sits in the middle. It gets the family's request as text from the Voice module, and it can do only four things: ask for the current status, ask for plans that meet some constraints, simulate one plan, or (after the family taps Apply) send a plan. Each of those is a Kotlin function. The calculator behind them is plain arithmetic with unit tests, so the same inputs always give the same plan.</p>
+
+<p>One rule runs through the design: the language model never produces a number the family sees. It turns "I feel cold at 2 a.m." into "use sleep mode", picks among plans the calculator returns, and writes the explanation using placeholders that the app fills with the calculator's figures.</p>
+
+<p>On the way out, the IR module encodes the AC's complete state (mode, temperature, fan, sleep and off-timer) into one infrared frame, and the IR blaster sends it. The AC and the demo prop receive the same frame. The thermal governor watches the phone's heat headroom and keeps the model unloaded when the phone is warm, so the worst case is a slightly less clever plan, never a hot phone.</p>
+
+<!-- ============================================================ 10 -->
+<h2><span class="n">10</span>One night plan, step by step</h2>
+
+<figure>
+{{svg:sequence}}
+<figcaption><b>Figure 3.</b> What happens between "taps the mic" and "the AC beeps". Dashed arrows are replies. Steps 5 to 12 are the agent's tool calls, and the app shows each one on screen as it happens.</figcaption>
+</figure>
+
+<!-- ============================================================ 11 -->
+<h2 class="newpage"><span class="n">11</span>Watt Check</h2>
+
+<p>Every electronic electricity meter has a small LED that blinks once for a fixed slice of energy. The rate is printed next to it, commonly 3,200 blinks per kWh. Time the blinks and you have the real power going through the meter at that moment, with power factor already accounted for. Camera apps that read this LED already exist. What BillChill adds is control: the phone changes the AC's setting itself, then measures what that setting costs.</p>
+
+<figure>
+{{svg:wattcheck}}
+<figcaption><b>Figure 4.</b> Watt Check. The loop runs at two or three setpoints plus one reading with the AC off, and gives the family a cost curve for their own AC.</figcaption>
+</figure>
+
+<p>Before any Watt Check, the calculator estimates the AC's draw from the star sticker. After it, the calculator uses the measured curve. That is the difference between telling a family "a degree saves about 6%" and telling them "on your AC, 24°C costs this much less than 18°C".</p>
+
+<!-- ============================================================ 12 -->
+<h2><span class="n">12</span>How the numbers are worked out</h2>
+
+<pre>Rated input power  = cooling capacity ÷ efficiency        (BEE sticker)
+AC power at T      = W(T) measured by Watt Check, interpolated
+  before any Watt Check: rated × duty × (1 − 0.06 × (T − 24))
+  duty starts at 0.7 and is corrected from meter readings
+Normal daily use   = last bill's units ÷ days, refined by readings
+Month-end estimate = units so far
+                     + days left × (normal daily use + AC units per night)</pre>
+
+<p>The plan search tries 64 combinations: four setpoints (24 to 27°C), sleep ramp on or off, and four off-times (03:00, 04:30, 05:30 and 06:30), each starting from the family's bedtime. It keeps the plans that end the month at least 5 units under the limit and ranks them by comfort, so cooler and later plans come first. It also expresses the remaining budget as AC hours per night, which is easier to picture than units.</p>
+
+<p>If no plan fits, the app says so plainly and shows the plan that goes over by the least. It does not pretend.</p>
+
+<!-- ============================================================ 13 -->
+<h2><span class="n">13</span>Data model</h2>
+
+<figure>
+{{svg:datamodel}}
+<figcaption><b>Figure 5.</b> The ledger's tables in Room. Everything stays in the app's private storage on the phone.</figcaption>
+</figure>
+
+<!-- ============================================================ 14 -->
+<h2><span class="n">14</span>When something goes wrong</h2>
+
+<table>
+  <thead><tr><th style="width:30%">Failure</th><th>What the app does</th></tr></thead>
+  <tbody>
+    <tr><td>Meter misread (glare, blinking segments)</td><td>Reads about five frames and keeps the value that appears most. Flags a reading lower than the last one, or a jump of more than 40 units in a day, and asks the family to confirm.</td></tr>
+    <tr><td>Meter shows another screen</td><td>Waits for the kWh screen and ignores text without "kWh".</td></tr>
+    <tr><td>IR command not received</td><td>Asks "Did the AC beep?", resends once, and suggests pointing the phone at the AC.</td></tr>
+    <tr><td>Wrong AC protocol</td><td>The setup IR test catches it. The fallback is to record the real remote's codes with the prop and replay them.</td></tr>
+    <tr><td>Model returns bad JSON or is slow</td><td>Retries once, then uses the keyword parser. After 8 seconds without a plan, shows the calculator's top plan and says so.</td></tr>
+    <tr><td>Speech misheard</td><td>Shows the transcript for editing before the agent runs.</td></tr>
+    <tr><td>Phone getting warm</td><td>Checks heat headroom before loading the model; uses the keyword parser if headroom is low; releases models after each use.</td></tr>
+    <tr><td>No plan fits the limit</td><td>Says so and shows the plan that goes over by the least.</td></tr>
+    <tr><td>Scheme rules change</td><td>The limit always comes from the family's own bill and is never hard-coded.</td></tr>
+  </tbody>
+</table>
+
+<p>The demo follows the same rule: if any step fails live, the next step still works.</p>
+
+<!-- ============================================================ 15 -->
+<h2><span class="n">15</span>Design, screen by screen</h2>
+
+<figure>
+{{svg:screens}}
+<figcaption><b>Figure 6.</b> The four screens, as wireframes.</figcaption>
+</figure>
+
+<p>The design rules are few. Each screen has one main action. The number that matters (units against the limit) is the biggest thing on the home screen. Nothing reaches the AC without a tap on Apply, and nothing goes into the ledger without the family confirming it. The interface is in English with a voice that understands Hinglish; Kannada and Telugu voice come next.</p>
+
+<p>I will build the screens in the order a family meets them: setup, then home, then scan, then ask. The home gauge is the first screen I make work with real data, because every other screen exists to move that number.</p>
+
+<!-- ============================================================ 16 -->
+<h2><span class="n">16</span>Implementation plan</h2>
+
+<p>I start with the riskiest piece, which is whether the phone can talk to the AC at all, and end with the parts that are safe to polish late. Each phase has a test that says it is done.</p>
+
+<figure>
+{{svg:timeline}}
+<figcaption><b>Figure 7.</b> Build plan. Black bars are the prototype week on my own phone; grey bars are the 30-hour build on the iQOO 16.</figcaption>
+</figure>
+
+<table>
+  <thead><tr><th style="width:22%">Phase</th><th style="width:44%">What I build</th><th>Done when</th></tr></thead>
+  <tbody>
+    <tr><td>0. Before writing code</td><td>Confirm with any IR remote app that my phone controls the test AC. Do one Watt Check by hand with a stopwatch. Talk to AC owners in Karnataka about their bills.</td><td>The AC responds; I have two measured wattages and real quotes.</td></tr>
+    <tr><td>1. Talk to the AC (day 1)</td><td>IR encoder for one brand; the ESP32 prop decoding it; a trial of LLM candidates on my phone.</td><td>The real AC and the prop both respond to the same command; one model returns valid tool-call JSON reliably.</td></tr>
+    <tr><td>2. Read the house (day 2)</td><td>CameraX and ML Kit for the meter, bill and sticker; Room ledger; calculator with tests.</td><td>The home gauge shows a correct projection from scanned readings.</td></tr>
+    <tr><td>3. Measure and listen (day 3)</td><td>Watt Check; on-device speech; the four agent tools.</td><td>Two Watt Check runs on my AC agree with each other; a spoken request reaches the agent.</td></tr>
+    <tr><td>4. One flow, end to end (day 4)</td><td>Plan card and Apply; failure handling; thermal governor. Features frozen that evening.</td><td>Ten clean runs in a row in airplane mode.</td></tr>
+    <tr><td>5. Show it (day 5)</td><td>A 90 to 120 second video, a README with the architecture and licences, submission.</td><td>Submitted with hours to spare.</td></tr>
+    <tr><td>6. On the iQOO 16 (30 hours)</td><td>Check <code>hasIrEmitter()</code> at check-in, install, IR test with the prop, measure model speed, try a larger model, profile heat and battery, use mentor feedback.</td><td>Frozen six hours before the end; backup video recorded; pitch rehearsed at least ten times.</td></tr>
+  </tbody>
+</table>
+
+<p>I am building alone, so scope is the main risk. These are out: accounts, any cloud service, more than one AC per home, diagnosing faults from sound, and Kannada or Telugu voice. Each could come later without changing the architecture.</p>
+
+<!-- ============================================================ 17 -->
+<h2><span class="n">17</span>Innovation</h2>
+
+<p>The new part is the closed loop. The phone changes the AC's setting through its IR blaster, then uses its own camera on the meter to measure what that change costs. That gives a family something no product gives them today, which is the real cost of their own AC at each temperature, without a smart plug or a smart meter. It then uses that curve to keep them inside a limit that matters to them in rupees.</p>
+
+<p>The agent design is also deliberate. A small model on the phone understands the request and chooses among options, while a tested calculator owns every number. That split is what makes it safe to let an AI change an appliance in someone's bedroom.</p>
+
+<p>Pieces of this exist separately: IR remote apps, meter-LED counters, Klimata's cloud-based AC control. None of them combine measurement, a budget and control, and none of them run offline. Among the winning teams at the last iQOO hackathon (City Battles 2026), nobody built for home energy.</p>
+
+<!-- ============================================================ 18 -->
+<h2><span class="n">18</span>Mobile relevance</h2>
+
+<p>BillChill could not be a website or a laptop app. It needs the camera at the meter, the IR blaster in the bedroom and the microphone at bedtime, which means the device has to be the one in the family's hand. It also uses the phone's processor for speech and the model, and its thermal API to stay cool while doing so. Section 7 maps each part of the phone to the job it does.</p>
+
+<!-- ============================================================ 19 -->
+<h2><span class="n">19</span>Technical merit and feasibility</h2>
+
+<p>Here is exactly what I am building, and how I will know each part works.</p>
+
+<table>
+  <thead><tr><th style="width:28%">Part</th><th style="width:38%">Target</th><th>How I check it</th></tr></thead>
+  <tbody>
+    <tr><td>Meter reading</td><td>At least 90% of photos read correctly or caught by the sanity checks</td><td>20 photos of 2 or 3 real meters in different light</td></tr>
+    <tr><td>Agent</td><td>At least 13 of 15 requests produce the expected plan; the rest fall back cleanly</td><td>A fixed set of Hinglish and English requests, each with its expected plan</td></tr>
+    <tr><td>IR</td><td>The prop decodes exactly the intended state; the real AC changes</td><td>20 sends across temperatures and timers</td></tr>
+    <tr><td>Watt Check</td><td>Two runs at the same setpoint agree closely</td><td>Repeat runs on my own AC</td></tr>
+    <tr><td>Calculator</td><td>All unit tests pass, including "no plan fits" and "every plan fits"</td><td>JUnit, run on every build</td></tr>
+    <tr><td>Whole flow</td><td>Ten clean runs in a row in airplane mode</td><td>Manual runs, timed</td></tr>
+    <tr><td>Heat</td><td>No thermal warning across ten runs</td><td>Thermal headroom logged during the runs</td></tr>
+  </tbody>
+</table>
+
+<p>Each risky part has a fallback that keeps the flow alive: typed readings for the camera, a keyword parser for the model, recorded codes for the IR protocol, a stopwatch for Watt Check. The building blocks are all documented and available today (ML Kit, CameraX, Android's on-device speech, LiteRT-LM, ConsumerIrManager, open AC protocol code), and I build natively in Kotlin, which is what I already work in.</p>
+
+<p>Two things I have not proven yet, and I test them first. ML Kit is built for printed text, and an LCD meter uses seven-segment digits, so day 2 starts with real meter photos. And small models vary a lot in how reliably they produce tool calls, which is why choosing the model is a day 1 test and not an assumption.</p>
+
+<!-- ============================================================ 20 -->
+<h2><span class="n">20</span>Real-world impact</h2>
+
+<p>For a family, the result is a bill that stays at zero in the months when it is most likely to slip, and nights that stay cool because the plan uses the AC's own sleep mode instead of switching it off early. They also learn something they could not find out before: what their AC costs at each temperature. That number changes habits even when the app is closed.</p>
+
+<p>For the grid, every plan moves some AC load away from the night. With room ACs close to a quarter of India's peak demand, and night demand rising, small changes across many homes add up. I make no claim about how much until I have data from real households.</p>
+
+<p>The scale is real: 1.74 crore Gruha Jyothi beneficiaries in Karnataka, Telangana next door with the same 200-unit ceiling, and millions of new ACs arriving in homes whose limits were set before they came.</p>
+
+<!-- ============================================================ 21 -->
+<h2><span class="n">21</span>Business viability</h2>
+
+<p>Families on a free-electricity scheme will not pay much, so the core app stays free. The money comes from organisations that benefit when it works.</p>
+
+<table>
+  <thead><tr><th style="width:28%">Who pays</th><th>Why they would</th></tr></thead>
+  <tbody>
+    <tr><td>Power distribution companies</td><td>Night peaks are expensive to serve. An app that moves AC load across lakhs of homes is a demand-response tool they would otherwise have to build or buy hardware for.</td></tr>
+    <tr><td>Phone makers with IR blasters</td><td>A preinstalled reason to choose a phone with an IR blaster, which several Indian brands still ship.</td></tr>
+    <tr><td>AC brands and service platforms</td><td>Watt Check can show an AC drawing far more than its star rating suggests. That is a natural moment to suggest a service visit, and a lead they would pay for.</td></tr>
+    <tr><td>Families, optionally</td><td>A small paid tier later for several ACs or homes, once the free version has proven itself.</td></tr>
+  </tbody>
+</table>
+
+<p>The cost side is light. There are no servers, so a new user costs nothing to serve. I would start in Bengaluru with Kannada voice, move to Telangana, then to states where crossing a tariff slab raises the price per unit. One thing I avoid claiming: keeping families under the limit does not save the state money on the subsidy. The benefit to the power company is lower peak demand.</p>
+
+<!-- ============================================================ 22 -->
+<h2><span class="n">22</span>Mobile readiness</h2>
+
+<p>The app is built to behave well on a phone that is also someone's everyday device. Nothing runs all the time. The camera, the speech recogniser and the model each run in a short burst and are released straight after. The model loads only on the Ask screen, and only when the thermal headroom check allows it. The whole flow works in airplane mode.</p>
+
+<table>
+  <thead><tr><th style="width:34%">Step</th><th style="width:24%">Target</th><th>If it misses</th></tr></thead>
+  <tbody>
+    <tr><td>App start to home screen</td><td>Under 2 s</td><td>Home reads from the ledger only; heavy modules load lazily</td></tr>
+    <tr><td>Meter scan to confirmed value</td><td>Under 3 s</td><td>Typed entry with the best guess pre-filled</td></tr>
+    <tr><td>End of speech to transcript</td><td>Under 2 s</td><td>whisper.cpp fallback</td></tr>
+    <tr><td>Request to plan card</td><td>Under 8 s</td><td>The calculator's top plan, labelled as such</td></tr>
+    <tr><td>Apply to AC beep</td><td>Under 1 s</td><td>"Did the AC beep?" and one resend</td></tr>
+    <tr><td>Watt Check, per setpoint</td><td>About 6 min, by design</td><td>Stopwatch method</td></tr>
+  </tbody>
+</table>
+
+<p class="small">These are my targets, not measurements. I will measure them on my phone during the prototype week and again on the iQOO 16, along with battery, temperature, memory and frame rate, which the organisers' HackTracker also records. A 4-bit 1.7B model is roughly 1 GB, so memory is the number I watch most closely.</p>
+
+<p>The app needs Android 12 or later for on-device speech, and an IR blaster for control. The iQOO 16's published specifications list an IR blaster, and I will confirm it with <code>hasIrEmitter()</code> at check-in. On phones without one, the plan still appears and the family sets it with the remote.</p>
+
+<!-- ============================================================ 23 -->
+<h2><span class="n">23</span>Risks and open questions</h2>
+
+<table>
+  <thead><tr><th style="width:36%">Risk</th><th>What I'm doing about it</th></tr></thead>
+  <tbody>
+    <tr><td>ML Kit struggles with seven-segment digits</td><td>Testing real meter photos on day 2; the confirm screen and typed entry are always there.</td></tr>
+    <tr><td>Karnataka's billing above the limit is unclear</td><td>Checking against a real BESCOM bill; the app uses the limit printed on the family's own bill.</td></tr>
+    <tr><td>Meter is far from the AC</td><td>Watt Check sets the AC first and gives a timer to walk to the meter.</td></tr>
+    <tr><td>The AC uses a protocol I haven't ported</td><td>Learn-and-replay through the prop.</td></tr>
+    <tr><td>Small model is unreliable</td><td>Chosen by test on day 1; keyword parser and calculator fallback.</td></tr>
+    <tr><td>Inverter AC power drifts</td><td>Longer counts, one repeat, and the average.</td></tr>
+    <tr><td>Fewer phones ship IR blasters over time</td><td>A small ESP32 IR receiver accessory on the roadmap.</td></tr>
+    <tr><td>Physical prop at the final</td><td>Asking the organisers in advance.</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 24 -->
+<h2><span class="n">24</span>Demo and pitch</h2>
+
+<h3>The demo, under 40 seconds, airplane mode on</h3>
+<ol>
+  <li>Scan a printed meter photo. The home screen shows day 14, 131 units, heading for 236, and a warning that the free bill is at risk.</li>
+  <li>Say "Free bill chahiye, par raat ko neend kharab nahi honi chahiye." The agent's steps appear one by one.</li>
+  <li>The plan card reads 25°C, sleep mode, off at 05:30, month ending at 194.</li>
+  <li>Tap Apply. The prop beeps and its screen shows 25°C, SLEEP, OFF 05:30.</li>
+  <li>Point the camera at the prop's meter LED, which slows as the setting warms. Watt Check shows the drop in watts. On stage this LED is simulated, and I say so; the real numbers in the deck come from my own AC.</li>
+</ol>
+
+<h3>The 60-second pitch</h3>
+<table class="plain" style="break-inside:avoid">
+  <tbody>
+    <tr><td style="width:18%">0 to 10 s</td><td>A real family, the units they went over, and what that one month cost them.</td></tr>
+    <tr><td>10 to 20 s</td><td>"BillChill reads the meter and drives the AC, using only the phone."</td></tr>
+    <tr><td>20 to 40 s</td><td>The live demo.</td></tr>
+    <tr><td>40 to 52 s</td><td>Why it holds up: offline, works with the AC they already own, and power companies gain from every night-time unit it moves.</td></tr>
+    <tr><td>52 to 60 s</td><td>"Your AC was never dumb. It just never knew your bill."</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ SOURCES -->
+<h2><span class="n"></span>Sources</h2>
+<ol class="source-list">
+  <li>Gruha Jyothi beneficiary verification, Karnataka (Siasat): siasat.com/karnataka-begins-gruha-jyothi-beneficiary-verification-3499305/</li>
+  <li>Guarantee schemes spend in Bengaluru (OneIndia): oneindia.com/bengaluru/guarantee-schemes-how-much-has-karnataka-spent-in-bengaluru-check-scheme-wise-data-8251483.html</li>
+  <li>Gruha Jyothi verification deadline (The News Minute): thenewsminute.com/karnataka/karnataka-extends-gruha-jyothi-verification-deadline-by-a-month-to-sept-30</li>
+  <li>Karnataka Gruha Jyothi rules (BankBazaar): bankbazaar.com/electricity-bill/karnataka-gruha-jyothi-scheme.html</li>
+  <li>Telangana Gruha Jyothi full-bill rule (Telangana Today): telanganatoday.com/gruha-jyothi-scheme-beneficiaries-to-pay-full-bill-if-usage-exceeds-200-units</li>
+  <li>BEE 24°C default for room ACs (Business Insider India): businessinsider.in/business/news/room-air-conditioners-to-now-have-default-temperature-of-24-degree-celsius-bee/amp_articleshow/73122327.cms</li>
+  <li>India's electricity demand grows at night (IEA): iea.org/commentaries/india-s-electricity-demand-grows-at-night-managing-rising-cooling-demand</li>
+  <li>Cooling appliances and household electricity (Down To Earth): downtoearth.org.in/energy/cooling-appliances-now-drive-indias-household-electricity-use</li>
+  <li>200 million new ACs by 2035, IEA (Deccan Chronicle): deccanchronicle.com/amp/lifestyle/environment/india-set-to-install-200-million-new-acs-by-2035-says-iea-2006869</li>
+  <li>Using a meter's imp/kWh rating to calculate power: ssb22.user.srcf.net/elec/imp.html</li>
+  <li>LED Powermeter (App Store): apps.apple.com/app/led-powermeter/id1086925402</li>
+  <li>Klimata (Devpost): devpost.com/software/klimata</li>
+  <li>iQOO City Battles 2026 winners (Reskilll): reskilll.com/blogs/iqoo-hackathon-2026-city-battles-results-winners/</li>
+  <li>iQOO 16 specifications, IR blaster listed (91mobiles): 91mobiles.com/iqoo-16-price-in-india</li>
+  <li>IRremoteESP8266 (open-source AC IR protocols, LGPL-2.1): github.com/crankyoldgit/IRremoteESP8266</li>
+</ol>
+
+</section>
+</body>
+</html>
