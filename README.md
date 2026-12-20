@@ -4,7 +4,11 @@
 
 Built solo by Hasish Infant for the iQOO Builders Cup, India Edition (Smart Living track). Native Android, fully offline, tested on a Samsung Galaxy M35.
 
-[Download the prototype APK](https://github.com/hasishinfant/reskill/releases/tag/v0.1-prototype) · [Architecture](#architecture) · [What is real and what is not](#what-is-real-and-what-is-not) · [The numbers](#the-numbers)
+**▶ [Watch the 1:40 live demo](docs/demo/BillChill-demo.mp4)**: the real app on a Galaxy M35, from launch to the AC, with no edits to the app.
+
+[![BillChill live demo, 1:40](docs/demo/demo-thumbnail.jpg)](docs/demo/BillChill-demo.mp4)
+
+[Live demo video](docs/demo/BillChill-demo.mp4) · [Download the prototype APK](https://github.com/hasishinfant/reskill/releases/tag/v0.1-prototype) · [Architecture](#architecture) · [What is real and what is not](#what-is-real-and-what-is-not) · [The numbers](#the-numbers)
 
 ![BillChill user flow: Home, Watt Check, Ask, checked plans, AC remote](docs/img/user-flow.png)
 
@@ -165,7 +169,7 @@ android/core   calculator, schemes and sources, money, parser, pulse detector, m
 android/ir     Hitachi AC1 IR encoder, ported from IRremoteESP8266 (LGPL-2.1), own module
 android/app    Compose app: setup, home, scan, Watt Check, ask, AC remote, settings, bedtime nudge
 tools/         eval_llm.py (scores a local model on the request sets), ceew_baseline.py, README image scripts
-docs/          architecture.drawio (editable diagram); img/ with the user flow and architecture images
+docs/          architecture.drawio (editable diagram); img/ with the README images; demo/ with the live demo video
 PRD.md         problem, users, market, what families said, business
 DESIGN.md      architecture, calculator, Watt Check, agent, test plan
 NOTICE.md      third-party code and licences
