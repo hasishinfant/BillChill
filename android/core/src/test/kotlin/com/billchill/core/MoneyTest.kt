@@ -42,4 +42,9 @@ class MoneyTest {
         assertEquals("Tonight: 26 degrees, sleep mode on, off at 05:30. The bill stays under 200 units.", PlanWords.say(p, 200, PlanWords.Lang.EN))
         assertTrue(PlanWords.say(p, 500, PlanWords.Lang.TA).contains("500"))
     }
+
+    @Test fun englishWithDoIsNotHindi() {
+        assertEquals(PlanWords.Lang.EN, PlanWords.detect("please do switch off at 4"))
+        assertEquals(PlanWords.Lang.HI, PlanWords.detect("4 baje band kar do"))
+    }
 }

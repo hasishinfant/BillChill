@@ -49,6 +49,7 @@ object Bedtime {
         var day = LocalDate.now()
         if (LocalTime.now().toSecondOfDay() / 60 >= at) day = day.plusDays(1)
         val millis = day.atTime(at / 60, at % 60).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        // shortcut: an inexact alarm, so it may come a few minutes late when the phone is idle; fine for a nudge, needs no exact-alarm permission.
         am.set(AlarmManager.RTC_WAKEUP, millis, pi)
     }
 
@@ -84,7 +85,7 @@ object Bedtime {
 
 class BedtimeReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
-        AppModel.load(ctx)
+        if (!AppModel.loaded) AppModel.load(ctx)
         when (intent.action) {
             Bedtime.SHOW -> { Bedtime.show(ctx); Bedtime.schedule(ctx) }
             Bedtime.APPLY -> {

@@ -127,7 +127,7 @@ fun AskScreen(go: (Screen) -> Unit) {
                     Text("   ${s.detail}", fontSize = 13.sp, color = Grey)
                 }
             }
-            r.plans.forEachIndexed { i, p -> PlanCard(p, best = i == 0) { apply(p, scope, go) } }
+            r.plans.forEachIndexed { i, p -> PlanCard(p, best = i == 0) { apply(ctx, p, scope, go) } }
             r.fallback?.let { p ->
                 val margin = Calculator.SAFETY_MARGIN.roundToInt()
                 Text(
@@ -137,27 +137,34 @@ fun AskScreen(go: (Screen) -> Unit) {
                 )
                 r.tradeoff?.let { t ->
                     Text("${AppModel.scheme.goalShort}: ${r.tradeoffNote}.", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                    PlanCard(t, best = true) { apply(t, scope, go) }
+                    PlanCard(t, best = true) { apply(ctx, t, scope, go) }
                 }
                 Text(if (p.marginUnits < 0) "Or keep your wishes and go over:" else "Or keep your wishes with almost no room to spare:", fontSize = 14.sp, color = Grey)
-                PlanCard(p, best = false) { apply(p, scope, go) }
+                PlanCard(p, best = false) { apply(ctx, p, scope, go) }
             }
         }
     }
 }
 
-private fun apply(p: PlanResult, scope: kotlinx.coroutines.CoroutineScope, go: (Screen) -> Unit) {
-    scope.launch { AppModel.ac.apply(p.plan); AppModel.lastPlan = p; go(Screen.Ac) }
+private fun apply(ctx: android.content.Context, p: PlanResult, scope: kotlinx.coroutines.CoroutineScope, go: (Screen) -> Unit) {
+    scope.launch { AppModel.ac.apply(p.plan); AppModel.lastPlan = p; AppModel.save(ctx); go(Screen.Ac) }
 }
 
 @Composable
 fun PlanCard(r: PlanResult, best: Boolean, onApply: () -> Unit) {
     Panel(background = if (best) Highlight else androidx.compose.ui.graphics.Color.White) {
         if (best) Label("Best fit")
-        Text(
-            "${r.plan.setpointC}°C" + (if (r.plan.sleepRamp) " · sleep ramp" else "") + " · off ${clock(r.plan.offMinutes)}",
-            fontSize = 20.sp, fontWeight = FontWeight.SemiBold,
-        )
+        Lcd(Modifier.padding(vertical = 6.dp)) {
+            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                Segments("%2d".format(r.plan.setpointC), 40.dp)
+                Segments("°C", 18.dp)
+                androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
+                Column(horizontalAlignment = androidx.compose.ui.Alignment.End) {
+                    Text(if (r.plan.sleepRamp) "☾ SLEEP" else "STEADY", color = LcdInk, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    Text("OFF ${clock(r.plan.offMinutes)}", color = LcdInk, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                }
+            }
+        }
         Text(Agent.explain(r), fontSize = 13.sp, color = Grey)
         val habitEnd = AppModel.projection(AppModel.habit)
         Text(

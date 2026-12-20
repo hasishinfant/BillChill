@@ -21,12 +21,17 @@ enum class Screen { Home, Scan, Watt, Ask, Ac, Settings, Setup }
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        AppModel.load(this)
+        if (!AppModel.loaded) AppModel.load(this)
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
         )
         setContent { BillChillTheme { App() } }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (isFinishing) Speaker.shutdown()
     }
 
     override fun onPause() {

@@ -101,7 +101,7 @@ fun ScanScreen(go: (Screen) -> Unit) {
                 val v = reading.toDoubleOrNull()
                 when {
                     v == null -> warning = "Enter the number shown on the meter."
-                    !MeterText.plausible(v, AppModel.latestReading, 1.0) && warning == null ->
+                    !MeterText.plausible(v, AppModel.latestReading, (AppModel.today() - AppModel.latestReadingDay).toDouble()) && warning == null ->
                         warning = "That is far from the last reading (%.1f). Press again to keep it.".format(AppModel.latestReading)
                     else -> { AppModel.addReading(v); AppModel.save(ctx); go(Screen.Home) }
                 }

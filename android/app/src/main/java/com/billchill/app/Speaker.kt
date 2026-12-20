@@ -23,6 +23,8 @@ object Speaker {
         }
     }
 
+    fun shutdown() { tts?.shutdown(); tts = null; ready = false }
+
     private fun speak(engine: TextToSpeech, text: String, lang: PlanWords.Lang) {
         val r = engine.setLanguage(Locale.forLanguageTag(lang.tag))
         if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) {

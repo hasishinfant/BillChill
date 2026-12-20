@@ -6,7 +6,7 @@ object PlanWords {
 
     private val tamil = Regex("""\b(mani\w*|pannu\w*|kulir\w*|venam|vendam|vendaam|irukk\w*|nirut\w*|niruth\w*|anach\w*|anaich\w*|varaikkum|kaalai\w*|thoong\w*|maath\w*|podu\w*|vechu|vai)\b""")
     private val kannada = Regex("""\b(gantege|maadi|beda|bedi|beligge|varege|irali|thumba|bekilla|aagbedi)\b""")
-    private val hindi = Regex("""\b(chahiye|baje|bajey|band|kar|nahi|nahin|thand|raat|subah|neend|kam|karo|do)\b""")
+    private val hindi = Regex("""\b(chahiye|baje|bajey|band|nahi|nahin|thand|raat|subah|neend|karo|kardo|hai)\b""")
 
     /** The language a request was written in, by its words. English when nothing else matches. */
     fun detect(text: String): Lang {

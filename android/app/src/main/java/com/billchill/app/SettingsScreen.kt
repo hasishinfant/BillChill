@@ -36,20 +36,21 @@ import androidx.compose.ui.unit.dp
 fun SettingsScreen(go: (Screen) -> Unit) {
     val ctx = LocalContext.current
     val m = AppModel
+    // Fields are found by name when saving, never by position, so adding one cannot shift the others.
     val fields = remember {
-        listOf(
-            "Billing cycle (days)" to mutableStateOf(m.cycleDays.toString()),
-            "Limit to stay under (units)" to mutableStateOf("%.0f".format(m.limitUnits)),
-            "AC rated power (W)" to mutableStateOf("%.0f".format(m.ratedWatts)),
-            "Meter constant (imp/kWh)" to mutableStateOf(m.impPerKwh.toString()),
-            "Days since the bill's meter reading" to mutableStateOf((m.today() - m.cycleStartEpochDay).toString()),
-            "Meter reading on the bill (kWh)" to mutableStateOf(m.cycleStartReading.toString()),
-            "Meter reading now (kWh)" to mutableStateOf(m.latestReading.toString()),
-            "Everything else per day (units), until learned" to mutableStateOf(m.baseDailyManual.toString()),
-            "Usual AC temperature (°C)" to mutableStateOf(m.habitSetpoint.toString()),
-            "Usual switch-off time" to mutableStateOf(clock(m.habitOff)),
-            "Bedtime" to mutableStateOf(clock(m.bedtime)),
-            "Price per unit above the limit (₹), from your bill" to mutableStateOf(m.pricePerUnit?.toString() ?: ""),
+        linkedMapOf(
+            CYCLE to mutableStateOf(m.cycleDays.toString()),
+            LIMIT to mutableStateOf("%.0f".format(m.limitUnits)),
+            RATED to mutableStateOf("%.0f".format(m.ratedWatts)),
+            IMP to mutableStateOf(m.impPerKwh.toString()),
+            DAYS to mutableStateOf((m.today() - m.cycleStartEpochDay).toString()),
+            BILL to mutableStateOf(m.cycleStartReading.toString()),
+            NOW to mutableStateOf(m.latestReading.toString()),
+            BASE to mutableStateOf(m.baseDailyManual.toString()),
+            TEMP to mutableStateOf(m.habitSetpoint.toString()),
+            OFF to mutableStateOf(clock(m.habitOff)),
+            BED to mutableStateOf(clock(m.bedtime)),
+            PRICE to mutableStateOf(m.pricePerUnit?.toString() ?: ""),
         )
     }
     Column(
@@ -59,29 +60,29 @@ fun SettingsScreen(go: (Screen) -> Unit) {
         Title("Your home")
         Text("${m.scheme.name}. Change the state with Set up from scratch.", fontSize = 13.sp, color = Grey)
         if (m.isSample) Text("This is the made-up sample home. Saving here turns it into yours.", fontSize = 13.sp, color = Grey)
-        fields.forEachIndexed { i, (label, state) ->
+        fields.forEach { (label, state) ->
             var v by state
             OutlinedTextField(
                 value = v, onValueChange = { v = it }, label = { Text(label) }, singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = if (i in 9..10) KeyboardType.Text else KeyboardType.Decimal),
+                keyboardOptions = KeyboardOptions(keyboardType = if (label == OFF || label == BED) KeyboardType.Text else KeyboardType.Decimal),
                 modifier = Modifier.fillMaxWidth(),
             )
         }
         Button(
             onClick = {
-                val v = fields.map { it.second.value.trim() }
-                v[0].toIntOrNull()?.takeIf { it in 7..92 }?.let { m.cycleDays = it }
-                v[1].toDoubleOrNull()?.takeIf { it > 0 }?.let { m.limitUnits = it }
-                v[2].toDoubleOrNull()?.takeIf { it > 0 }?.let { m.ratedWatts = it }
-                v[3].toIntOrNull()?.takeIf { it > 0 }?.let { m.impPerKwh = it }
-                v[4].toIntOrNull()?.takeIf { it in 0 until m.cycleDays }?.let { m.cycleStartEpochDay = m.today() - it }
-                v[5].toDoubleOrNull()?.takeIf { it >= 0 }?.let { m.cycleStartReading = it }
-                v[6].toDoubleOrNull()?.takeIf { it >= m.cycleStartReading && it != m.latestReading }?.let { m.addReading(it) }
-                v[7].toDoubleOrNull()?.takeIf { it >= 0 }?.let { m.baseDailyManual = it }
-                v[8].toIntOrNull()?.takeIf { it in 16..30 }?.let { m.habitSetpoint = it }
-                Household.parseClock(v[9])?.let { m.habitOff = it }
-                Household.parseClock(v[10])?.let { m.bedtime = it }
-                m.pricePerUnit = v[11].toDoubleOrNull()?.takeIf { it > 0 }
+                fun v(k: String) = fields.getValue(k).value.trim()
+                v(CYCLE).toIntOrNull()?.takeIf { it in 7..92 }?.let { m.cycleDays = it }
+                v(LIMIT).toDoubleOrNull()?.takeIf { it > 0 }?.let { m.limitUnits = it }
+                v(RATED).toDoubleOrNull()?.takeIf { it > 0 }?.let { m.ratedWatts = it }
+                v(IMP).toIntOrNull()?.takeIf { it > 0 }?.let { m.impPerKwh = it }
+                v(DAYS).toIntOrNull()?.takeIf { it in 0 until m.cycleDays }?.let { m.cycleStartEpochDay = m.today() - it }
+                v(BILL).toDoubleOrNull()?.takeIf { it >= 0 }?.let { m.cycleStartReading = it }
+                v(NOW).toDoubleOrNull()?.takeIf { it >= m.cycleStartReading && it != m.latestReading }?.let { m.addReading(it) }
+                v(BASE).toDoubleOrNull()?.takeIf { it >= 0 }?.let { m.baseDailyManual = it }
+                v(TEMP).toIntOrNull()?.takeIf { it in 16..30 }?.let { m.habitSetpoint = it }
+                Household.parseClock(v(OFF))?.let { m.habitOff = it }
+                Household.parseClock(v(BED))?.let { m.bedtime = it }
+                m.pricePerUnit = v(PRICE).toDoubleOrNull()?.takeIf { it > 0 }
                 m.isSample = false
                 m.save(ctx); go(Screen.Home)
             },
@@ -114,3 +115,16 @@ fun SettingsScreen(go: (Screen) -> Unit) {
         }
     }
 }
+
+private const val CYCLE = "Billing cycle (days)"
+private const val LIMIT = "Limit to stay under (units)"
+private const val RATED = "AC rated power (W)"
+private const val IMP = "Meter constant (imp/kWh)"
+private const val DAYS = "Days since the bill's meter reading"
+private const val BILL = "Meter reading on the bill (kWh)"
+private const val NOW = "Meter reading now (kWh)"
+private const val BASE = "Everything else per day (units), until learned"
+private const val TEMP = "Usual AC temperature (°C)"
+private const val OFF = "Usual switch-off time"
+private const val BED = "Bedtime"
+private const val PRICE = "Price per unit above the limit (₹), from your bill"

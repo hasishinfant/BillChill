@@ -63,6 +63,8 @@ fun WattCheckScreen(go: (Screen) -> Unit) {
     val trace = remember { mutableStateListOf<Float>() }
     val taps = remember { mutableStateListOf<Long>() }
     val detector = remember { PulseDetector() }
+    // The detector lives on the camera thread; the screen only asks it to reset, so two threads never touch it at once.
+    val resetAsked = remember { java.util.concurrent.atomic.AtomicBoolean(false) }
     val main = remember { ContextCompat.getMainExecutor(ctx) }
 
     val analyzer = remember {
@@ -76,6 +78,7 @@ fun WattCheckScreen(go: (Screen) -> Unit) {
                 sum += buf.get(yy * rs + xx * ps).toInt() and 0xFF; n++
             }
             val b = sum.toDouble() / n
+            if (resetAsked.getAndSet(false)) detector.reset()
             val t = SystemClock.elapsedRealtime()
             val blink = detector.feed(t, b)
             val w = detector.watts(AppModel.impPerKwh)
@@ -161,7 +164,7 @@ fun WattCheckScreen(go: (Screen) -> Unit) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Button(
                 onClick = {
-                    detector.reset(); blinks = 0; watts = null; taps.clear()
+                    resetAsked.set(true); blinks = 0; watts = null; taps.clear()
                     startedAt = SystemClock.elapsedRealtime(); now = startedAt; running = true
                 },
                 enabled = camera && !running, modifier = Modifier.weight(1f).height(50.dp),

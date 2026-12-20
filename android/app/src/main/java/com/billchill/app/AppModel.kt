@@ -72,6 +72,11 @@ object AppModel {
     fun today() = LocalDate.now().toEpochDay()
     val dayOfCycle: Int get() = Household.dayOfCycle(cycleStartEpochDay, today(), cycleDays)
     val latestReading: Double get() = readings.lastOrNull()?.kwh ?: cycleStartReading
+    val latestReadingDay: Long get() = readings.lastOrNull()?.epochDay ?: cycleStartEpochDay
+    /** True once the billing cycle is past its last day: the family should start the new one. */
+    val cycleOver: Boolean get() = !isSample && today() - cycleStartEpochDay + 1 > cycleDays
+    /** Set once settings are read, so a second load (bedtime alarm, activity re-created) never overwrites live state. */
+    var loaded = false
 
     /** How the family runs the AC today, before BillChill. */
     val habit: Plan get() = Plan(setpointC = habitSetpoint, sleepRamp = false, offMinutes = habitOff)
@@ -132,7 +137,7 @@ object AppModel {
 
     fun load(ctx: Context) {
         val ir = ConsumerIrTransmitter(ctx)
-        if (ir.available && ac is SimulatedAcLink) ac = IrAcLink(ir, { bedtime })
+        if (ir.available && ac is SimulatedAcLink) ac = IrAcLink(ir, { java.time.LocalTime.now().let { it.hour * 60 + it.minute } })
         val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         limitUnits = p.getFloat("limit", limitUnits.toFloat()).toDouble()
         ratedWatts = p.getFloat("rated", ratedWatts.toFloat()).toDouble()
@@ -167,6 +172,7 @@ object AppModel {
         }
         // The sample is rebuilt on every start, so its day and numbers never drift or go stale.
         if (isSample) loadSample()
+        loaded = true
     }
 
     fun save(ctx: Context) {

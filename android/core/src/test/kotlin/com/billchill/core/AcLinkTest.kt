@@ -53,4 +53,9 @@ class IrAcLinkTest {
         assertTrue(!link.apply(Plan(25, false, 330)))
         assertTrue(tx.sent.isEmpty()); assertEquals(0, link.state.value.received)
     }
+
+    @Test fun offTimerCountsFromWhenTheFrameIsSentNotFromBedtime() {
+        // Applied at 21:30 for an 05:30 switch-off: the AC's timer must run 8 hours, not 6.5.
+        assertEquals(480, IrAcLink.offTimerMinutes(330, 21 * 60 + 30))
+    }
 }

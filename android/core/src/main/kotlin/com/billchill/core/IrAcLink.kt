@@ -18,7 +18,8 @@ interface IrTransmitter {
  */
 class IrAcLink(
     private val tx: IrTransmitter,
-    private val bedtimeMinutes: () -> Int,
+    /** The clock time now, in minutes after midnight: the AC's own off timer counts from when it receives the frame. */
+    private val nowMinutes: () -> Int,
     private val repeats: Int = 2,
 ) : AcLink {
     override val name = "IR (Hitachi AC1 protocol)"
@@ -27,7 +28,7 @@ class IrAcLink(
 
     override suspend fun apply(plan: Plan): Boolean {
         if (!tx.available) return false
-        val frame = frameFor(plan, bedtimeMinutes())
+        val frame = frameFor(plan, nowMinutes())
         var ok = true
         repeat(repeats) { i ->
             ok = tx.transmit(HitachiAc1.CARRIER_HZ, HitachiAc1.encode(frame)) && ok
@@ -38,14 +39,14 @@ class IrAcLink(
     }
 
     companion object {
-        /** Minutes from bedtime to the plan's off time, wrapping past midnight. */
-        fun offTimerMinutes(offClockMinutes: Int, bedtime: Int): Int = ((offClockMinutes - bedtime) % 1440 + 1440) % 1440
+        /** Minutes from [from] (the time the frame is sent) to the plan's off time, wrapping past midnight. */
+        fun offTimerMinutes(offClockMinutes: Int, from: Int): Int = ((offClockMinutes - from) % 1440 + 1440) % 1440
 
-        fun frameFor(plan: Plan, bedtime: Int): ByteArray = HitachiAc1(
+        fun frameFor(plan: Plan, sentAt: Int): ByteArray = HitachiAc1(
             mode = HitachiMode.Cool,
             temp = plan.setpointC,
             sleep = if (plan.sleepRamp) 1 else 0,
-            offTimerMinutes = offTimerMinutes(plan.offMinutes, bedtime),
+            offTimerMinutes = offTimerMinutes(plan.offMinutes, sentAt),
             swingV = false,
         ).bytes()
     }

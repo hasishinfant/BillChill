@@ -30,12 +30,13 @@ The language side only chooses. Every number you see comes from the calculator, 
 
 | Part | State |
 |---|---|
-| Calculator: plan search, sleep ramp, end-of-cycle projection | Working. 83 unit tests pass across the calculator, parser, pulse detector, meter text and IR encoder |
+| Calculator: plan search, sleep ramp, end-of-cycle projection | Working. 85 unit tests pass across the calculator, parser, pulse detector, meter text and IR encoder |
 | Request understanding, English, Hinglish and Tamil-English | Working, keyword parser. Fully correct on 191 of 198 labelled requests (96%), a set it was tuned on. On 44 fresh phrasings written afterwards it scored 86% before fixes, so expect roughly that on new requests. Tamil-English: it scored 25% on 40 hand-written requests (`tamil.tsv`) before Tamil words were added, then 100%; on 20 fresh ones written afterwards (`tamil_fresh.tsv`) it scored 60% before fixes and 100% after. All Tamil requests were written by the developer, not by Tamil Nadu families, so the real rate on new phrasings is closer to the 60% |
 | Scan meter | Built, not yet tested on a real meter |
 | Watt Check | Built, pulse detector unit-tested on synthetic signals, not yet tested on a real meter |
 | Voice input | Built on Android's speech recognizer, not yet tested on the phone |
-| Rupees, bedtime nudge, read aloud, share | Built 20 Dec evening; the rupee and budget arithmetic is unit-tested, the screens and notification are not yet checked on the phone |
+| Rupees, bedtime nudge, read aloud, share | Rupee and budget arithmetic is unit-tested. On the phone: the bedtime notification posted ("Tonight: 24°C, sleep mode, off 04:30") and its Apply button reached the AC, and the plan showed in Tamil script. Read aloud is not confirmed (the test phone was muted); Share is not tested |
+| Look | Every screen is drawn like an AC remote: grey body, round labelled keys, an orange LCD with seven-segment digits drawn on a Canvas (no image assets). Checked on the phone for Home, Ask and the AC screen |
 | AC control | **Simulated on this phone.** The Galaxy M35 has no IR blaster. An IR path exists (`android/ir`, a Kotlin port of the Hitachi AC1 encoder from IRremoteESP8266, checked byte for byte against its upstream test frames), and the app uses it automatically on a phone that has an IR emitter. The test AC is a York 2-ton, whose remote protocol is not identified yet, so this has never moved a real AC |
 | On-device language model | **Built, never run on a phone yet, and it does not decide.** Qwen2.5 0.5B through MediaPipe; the model file (about 550 MB) is imported once in Settings. Measured on a Mac with the 4-bit build of the same model and prompt (`tools/eval_llm.py`), it got all three fields right on 36% of the 198 tuned requests and 25% of the 44 fresh ones, against 96% and 97% for the keyword parser. Letting it override the parser, or fill gaps the parser left, scored below the parser alone. So the parser decides, and the model reads each request as a visible check: the plan screen says whether they agree. Qwen2.5 1.5B did better (60% and 50%) but still below the parser on every field and every policy, so the app keeps the 0.5B model as an optional check |
 | Database | Not built. Settings and readings are kept in SharedPreferences |
@@ -72,7 +73,7 @@ Needs Android Studio (or JDK 17+ and the Android SDK, API 37) and an Android 12+
 
 ```
 cd android
-./gradlew :ir:test :core:test   # 83 tests
+./gradlew :ir:test :core:test   # 85 tests
 ./gradlew :app:assembleDebug    # app/build/outputs/apk/debug/app-debug.apk
 ```
 
