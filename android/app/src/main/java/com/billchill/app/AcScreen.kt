@@ -101,6 +101,21 @@ fun AcScreen(go: (Screen) -> Unit) {
             else "Sent over IR using the Hitachi AC1 protocol. York's own protocol is not confirmed, so the AC may ignore it.",
             color = Grey, fontSize = 12.sp,
         )
+        AppModel.lastPlan?.let { r ->
+            val ctx = androidx.compose.ui.platform.LocalContext.current
+            val lang = AppModel.speakLang
+            val words = com.billchill.core.PlanWords.say(r.plan, AppModel.limitUnits.roundToInt(), lang)
+            Text(words, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+            androidx.compose.foundation.layout.Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
+                androidx.compose.material3.OutlinedButton(onClick = { Speaker.say(ctx, words, lang) }, modifier = Modifier.weight(1f)) { Text("Read aloud", color = Ink) }
+                androidx.compose.material3.OutlinedButton(onClick = {
+                    val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain")
+                        .putExtra(android.content.Intent.EXTRA_TEXT, "BillChill · $words")
+                    ctx.startActivity(android.content.Intent.createChooser(send, "Share tonight's AC plan"))
+                }, modifier = Modifier.weight(1f)) { Text("Share with family", color = Ink) }
+            }
+            Speaker.status?.let { Text(it, color = Grey, fontSize = 12.sp) }
+        }
         Button(onClick = { go(Screen.Home) }, colors = ButtonDefaults.buttonColors(containerColor = Ink), modifier = Modifier.fillMaxWidth()) {
             Text("Back to home")
         }

@@ -28,6 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.billchill.core.clock
+import com.billchill.core.Money
 import kotlin.math.roundToInt
 
 @Composable
@@ -48,6 +49,24 @@ fun HomeScreen(go: (Screen) -> Unit) {
                 Text("Runs on this phone. Works offline.", color = Grey, fontSize = 13.sp)
             }
             TextButton(onClick = { go(Screen.Settings) }) { Text("Settings", color = Grey) }
+        }
+        val ctx = androidx.compose.ui.platform.LocalContext.current
+        val askNotify = androidx.activity.compose.rememberLauncherForActivityResult(
+            androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { ok -> if (ok) Bedtime.show(ctx) }
+        androidx.compose.runtime.LaunchedEffect(AppModel.bedtime, AppModel.bedtimeNudge) { Bedtime.schedule(ctx) }
+
+        Panel {
+            Label("Bedtime nudge")
+            Text("At ${clock((AppModel.bedtime - 15 + 1440) % 1440)} the phone shows tonight's plan with an Apply button.", fontSize = 13.sp, color = Grey)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                androidx.compose.material3.Switch(checked = AppModel.bedtimeNudge, onCheckedChange = { AppModel.bedtimeNudge = it; AppModel.save(ctx) })
+                Spacer(Modifier.weight(1f))
+                TextButton(onClick = {
+                    if (android.os.Build.VERSION.SDK_INT >= 33 && ctx.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
+                        askNotify.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                    else Bedtime.show(ctx)
+                }) { Text("Show tonight's nudge now", color = Ink, fontWeight = FontWeight.SemiBold) }
+            }
         }
 
         if (AppModel.isSample) Panel(background = Highlight) {
@@ -88,6 +107,18 @@ fun HomeScreen(go: (Screen) -> Unit) {
                 "That is ${(habitEnd - AppModel.limitUnits).roundToInt()} units over. ${AppModel.scheme.overNote}".trim(),
                 fontSize = 13.sp, color = Ink,
             )
+            val perDay = AppModel.baseDailyUnits + AppModel.unitsPerNight(AppModel.habit)
+            Money.crossingDay(s, perDay)?.let { d ->
+                val date = java.time.LocalDate.ofEpochDay(AppModel.cycleStartEpochDay + d - 1)
+                Text("At this pace you cross ${AppModel.limitUnits.roundToInt()} on ${date.format(java.time.format.DateTimeFormatter.ofPattern("d MMM"))}.",
+                    fontSize = 15.sp, fontWeight = FontWeight.Medium, color = Over)
+            }
+            AppModel.rupees(habitEnd)?.let { r ->
+                Text("About ₹${r.roundToInt()} this bill" + (if (AppModel.isSample && AppModel.schemeId != "tn") " (sample price ₹6 a unit)" else "") + ".",
+                    fontSize = 15.sp, fontWeight = FontWeight.Medium)
+            }
+            Text("Tonight's AC budget: ${"%.1f".format(Money.nightlyBudget(s))} units. The usual night uses ${"%.1f".format(AppModel.unitsPerNight(AppModel.habit))}.",
+                fontSize = 13.sp, color = Ink)
             Text(
                 if (AppModel.curve.size >= 2) "Using your AC's measured watts (Watt Check)."
                 else "Estimated from the AC's rating. Run Watt Check for real numbers.",

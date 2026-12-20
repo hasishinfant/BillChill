@@ -49,6 +49,7 @@ fun SettingsScreen(go: (Screen) -> Unit) {
             "Usual AC temperature (°C)" to mutableStateOf(m.habitSetpoint.toString()),
             "Usual switch-off time" to mutableStateOf(clock(m.habitOff)),
             "Bedtime" to mutableStateOf(clock(m.bedtime)),
+            "Price per unit above the limit (₹), from your bill" to mutableStateOf(m.pricePerUnit?.toString() ?: ""),
         )
     }
     Column(
@@ -62,7 +63,7 @@ fun SettingsScreen(go: (Screen) -> Unit) {
             var v by state
             OutlinedTextField(
                 value = v, onValueChange = { v = it }, label = { Text(label) }, singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = if (i >= 9) KeyboardType.Text else KeyboardType.Decimal),
+                keyboardOptions = KeyboardOptions(keyboardType = if (i in 9..10) KeyboardType.Text else KeyboardType.Decimal),
                 modifier = Modifier.fillMaxWidth(),
             )
         }
@@ -80,6 +81,7 @@ fun SettingsScreen(go: (Screen) -> Unit) {
                 v[8].toIntOrNull()?.takeIf { it in 16..30 }?.let { m.habitSetpoint = it }
                 Household.parseClock(v[9])?.let { m.habitOff = it }
                 Household.parseClock(v[10])?.let { m.bedtime = it }
+                m.pricePerUnit = v[11].toDoubleOrNull()?.takeIf { it > 0 }
                 m.isSample = false
                 m.save(ctx); go(Screen.Home)
             },

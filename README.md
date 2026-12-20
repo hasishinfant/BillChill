@@ -20,6 +20,9 @@ The AC is usually what pushes a family over the line. Nobody in the house can se
 4. **Watt Check** counts the blinking pulse LED on the meter for 60 seconds and computes the power draw: `watts = 3,600,000 × intervals ÷ (pulses per kWh × seconds)`. It counts twice, once with the AC off and once with it on, and saves the difference as the AC's own draw at that temperature, a point on its cost curve. A Blink button lets you tap along if the camera can't see the LED.
 5. **Ask** takes a request in English, Hinglish, Kannada-English or Tamil-English, typed or spoken, such as "free bill chahiye, par neend kharab nahi honi chahiye" or, in Tamil-English, "bill 500 units kulla irukkanum, nalla thoonganum" (keep the bill under 500 units, and let us sleep well). It turns the request into constraints (temperature, sleep mode, earliest off time), has the calculator check every candidate plan, and shows up to three that keep the cycle under the limit. The steps are visible, so you can see what was asked and what was calculated.
 6. **Apply** sends the chosen plan to a **simulated AC** on screen, with a beep when the command arrives.
+7. **Rupees and tonight's budget.** Home shows the date the family crosses the line at the usual pace, the bill in rupees, and how many AC units a night still keep them under. Tamil Nadu uses the official slab rates and the 200/100 free-unit rule (going from 500 to 501 units costs about Rs 504 more); Karnataka uses the price per unit the family types from their bill. Each plan says how many rupees it saves.
+8. **Bedtime nudge.** Fifteen minutes before bedtime the phone shows tonight's plan with an Apply button, so nobody has to open the app.
+9. **Read aloud and share.** The plan is read aloud in the language the request was written in (Tamil, Kannada, Hindi or English, with the phone's own voices) and can be shared on WhatsApp to whoever holds the remote.
 
 The language side only chooses. Every number you see comes from the calculator, which is tested code.
 
@@ -27,11 +30,12 @@ The language side only chooses. Every number you see comes from the calculator, 
 
 | Part | State |
 |---|---|
-| Calculator: plan search, sleep ramp, end-of-cycle projection | Working. 78 unit tests pass across the calculator, parser, pulse detector, meter text and IR encoder |
+| Calculator: plan search, sleep ramp, end-of-cycle projection | Working. 83 unit tests pass across the calculator, parser, pulse detector, meter text and IR encoder |
 | Request understanding, English, Hinglish and Tamil-English | Working, keyword parser. Fully correct on 191 of 198 labelled requests (96%), a set it was tuned on. On 44 fresh phrasings written afterwards it scored 86% before fixes, so expect roughly that on new requests. Tamil-English: it scored 25% on 40 hand-written requests (`tamil.tsv`) before Tamil words were added, then 100%; on 20 fresh ones written afterwards (`tamil_fresh.tsv`) it scored 60% before fixes and 100% after. All Tamil requests were written by the developer, not by Tamil Nadu families, so the real rate on new phrasings is closer to the 60% |
 | Scan meter | Built, not yet tested on a real meter |
 | Watt Check | Built, pulse detector unit-tested on synthetic signals, not yet tested on a real meter |
 | Voice input | Built on Android's speech recognizer, not yet tested on the phone |
+| Rupees, bedtime nudge, read aloud, share | Built 20 Dec evening; the rupee and budget arithmetic is unit-tested, the screens and notification are not yet checked on the phone |
 | AC control | **Simulated on this phone.** The Galaxy M35 has no IR blaster. An IR path exists (`android/ir`, a Kotlin port of the Hitachi AC1 encoder from IRremoteESP8266, checked byte for byte against its upstream test frames), and the app uses it automatically on a phone that has an IR emitter. The test AC is a York 2-ton, whose remote protocol is not identified yet, so this has never moved a real AC |
 | On-device language model | **Built, never run on a phone yet, and it does not decide.** Qwen2.5 0.5B through MediaPipe; the model file (about 550 MB) is imported once in Settings. Measured on a Mac with the 4-bit build of the same model and prompt (`tools/eval_llm.py`), it got all three fields right on 36% of the 198 tuned requests and 25% of the 44 fresh ones, against 96% and 97% for the keyword parser. Letting it override the parser, or fill gaps the parser left, scored below the parser alone. So the parser decides, and the model reads each request as a visible check: the plan screen says whether they agree. Qwen2.5 1.5B did better (60% and 50%) but still below the parser on every field and every policy, so the app keeps the 0.5B model as an optional check |
 | Database | Not built. Settings and readings are kept in SharedPreferences |
@@ -68,7 +72,7 @@ Needs Android Studio (or JDK 17+ and the Android SDK, API 37) and an Android 12+
 
 ```
 cd android
-./gradlew :ir:test :core:test   # 78 tests
+./gradlew :ir:test :core:test   # 83 tests
 ./gradlew :app:assembleDebug    # app/build/outputs/apk/debug/app-debug.apk
 ```
 

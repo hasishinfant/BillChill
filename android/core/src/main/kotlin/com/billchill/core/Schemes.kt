@@ -29,25 +29,25 @@ object Schemes {
     val KARNATAKA = Scheme(
         id = "ka", name = "Karnataka · Gruha Jyothi", cycleDays = 30, defaultLimit = 200.0, limitWord = "free units",
         note = "Free up to your own entitlement: your 2022-23 monthly average plus 10%, at most 200 units. " +
-            "Go over it and the whole bill is charged. Your entitlement is printed on the bill.",
+            "Go over it and you pay for every unit above it. Your entitlement is printed on the bill.",
         sources = listOf(
             Source("Gruha Jyothi rule: 2022-23 average + 10%, capped at 200 units a month (news report; no official order found)",
                 "https://www.deccanherald.com/india/karnataka/enrolment-for-gruha-jyoti-free-power-scheme-to-start-on-june-15-karnataka-energy-minister-1225628.html", "2026-12-20"),
         ),
-        goal = "keeps the bill free", goalShort = "To stay free", overNote = "The free bill is gone.",
+        goal = "keeps the bill free", goalShort = "To stay free", overNote = "Every unit above it is charged.",
     )
 
     val TAMIL_NADU = Scheme(
         id = "tn", name = "Tamil Nadu · TNPDCL", cycleDays = 60, defaultLimit = 500.0, limitWord = "units",
         note = "Billed every two months. Use up to 500 units and the first 200 are free; go past 500 and only 100 are free, " +
-            "and units above 500 cost Rs 9.10 and up instead of Rs 6.90. Stay at or under 500.",
+            "and units above 500 cost Rs 8.80 and up instead of Rs 6.65. Stay at or under 500.",
         sources = listOf(
-            Source("TNERC Tariff Order No. 7 of 2026 (07-12-2026), LT-IA Domestic bi-monthly slabs: 0-400, 401-500, 501-600 kWh",
+            Source("TNERC Tariff Order No. 7 of 2026 (07-12-2026), LT-IA Domestic bi-monthly slabs; consumers pay the existing rates (para 2.3)",
                 "https://tnerc.tn.gov.in/Orders/files/TO-Suo-motu%20O071220261822.pdf", "2026-12-20"),
             Source("200 free units for homes using up to 500 units every two months, 100 above that, from 10 May 2026 (news report)",
                 "https://www.dtnext.in/news/tamilnadu/free-power-supply-up-to-200-units-to-benefit-146-cr-domestic-consumers", "2026-12-20"),
         ),
-        overNote = "Past 500, 100 free units are lost and each unit above 500 costs Rs 9.10 or more.",
+        overNote = "Past 500, 100 free units are lost and each unit above 500 costs Rs 8.80 or more.",
     )
 
     val OTHER = Scheme(

@@ -25,6 +25,7 @@ val keywordUnderstander = Understander { KeywordParser.parse(it) to "keyword par
 
 object Agent {
     suspend fun plan(text: String, understander: Understander = keywordUnderstander): AgentResult {
+        AppModel.lastLang = com.billchill.core.PlanWords.detect(text)
         val m = AppModel
         val s = m.status()
         val steps = mutableListOf<Step>()

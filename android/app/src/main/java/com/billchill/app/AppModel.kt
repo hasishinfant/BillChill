@@ -5,6 +5,8 @@ import java.time.LocalDate
 import com.billchill.core.Reading
 import com.billchill.core.Household
 import com.billchill.core.Baseline
+import com.billchill.core.Money
+import com.billchill.core.PlanWords
 import com.billchill.core.Scheme
 import com.billchill.core.Schemes
 import androidx.compose.runtime.mutableLongStateOf
@@ -55,6 +57,17 @@ object AppModel {
     /** The whole house with the AC off, from Watt Check. AC watts are measured on top of this. */
     var houseWatts by mutableStateOf<Double?>(null)
     var lastPlan by mutableStateOf<PlanResult?>(null)
+    /** Price per unit above the limit, typed from the family's own bill (Karnataka, Other). Tamil Nadu uses the official slabs. */
+    var pricePerUnit by mutableStateOf<Double?>(null)
+    /** The language of the last request, so the plan is spoken back in it. */
+    var lastLang by mutableStateOf<PlanWords.Lang?>(null)
+    /** Remind at bedtime with tonight's plan. */
+    var bedtimeNudge by mutableStateOf(true)
+
+    /** Estimated rupees for a cycle ending at [units], or null when the app has no price. */
+    fun rupees(units: Double): Double? = Money.bill(scheme, units, limitUnits, pricePerUnit)
+    /** Language to speak in: the last request's, else the state's. */
+    val speakLang: PlanWords.Lang get() = lastLang ?: when (schemeId) { "tn" -> PlanWords.Lang.TA; "ka" -> PlanWords.Lang.KN; else -> PlanWords.Lang.EN }
 
     fun today() = LocalDate.now().toEpochDay()
     val dayOfCycle: Int get() = Household.dayOfCycle(cycleStartEpochDay, today(), cycleDays)
@@ -90,7 +103,7 @@ object AppModel {
     fun loadSample() {
         isSample = true; setupDone = true
         schemeId = Schemes.KARNATAKA.id; cycleDays = 30
-        limitUnits = 200.0; ratedWatts = 1500.0; bedtime = 23 * 60; baseDailyManual = Baseline.UNITS_PER_DAY
+        limitUnits = 200.0; ratedWatts = 1500.0; bedtime = 23 * 60; baseDailyManual = Baseline.UNITS_PER_DAY; pricePerUnit = 6.0
         cycleStartEpochDay = today() - 17; cycleStartReading = 12000.0
         readings.clear(); addReading(12090.0)
         habitSetpoint = 18; habitOff = 6 * 60 + 30
@@ -130,6 +143,8 @@ object AppModel {
         habitSetpoint = p.getInt("habitT", habitSetpoint)
         habitOff = p.getInt("habitOff", habitOff)
         houseWatts = p.getFloat("houseW", -1f).takeIf { it >= 0 }?.toDouble()
+        pricePerUnit = p.getFloat("price", -1f).takeIf { it > 0 }?.toDouble()
+        bedtimeNudge = p.getBoolean("nudge", true)
         curve.clear()
         p.getString("curve", "")!!.split(';').filter { it.contains(':') }.forEach {
             val (t, w) = it.split(':'); curve.add(WattPoint(t.toInt(), w.toDouble()))
@@ -165,6 +180,7 @@ object AppModel {
             .putString("readings", readings.joinToString(";") { "${it.epochDay}:${it.kwh}" })
             .putInt("habitT", habitSetpoint).putInt("habitOff", habitOff)
             .putFloat("houseW", houseWatts?.toFloat() ?: -1f)
+            .putFloat("price", pricePerUnit?.toFloat() ?: -1f).putBoolean("nudge", bedtimeNudge)
             .putString("curve", curve.joinToString(";") { "${it.setpointC}:${it.watts}" })
             .apply()
     }

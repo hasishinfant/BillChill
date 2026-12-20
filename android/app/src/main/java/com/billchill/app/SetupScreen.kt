@@ -44,6 +44,7 @@ fun SetupScreen(go: (Screen) -> Unit) {
     var temp by remember { mutableStateOf("") }
     var off by remember { mutableStateOf("") }
     var bed by remember { mutableStateOf(clock(m.bedtime)) }
+    var price by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
 
     @Composable
@@ -73,6 +74,7 @@ fun SetupScreen(go: (Screen) -> Unit) {
         scheme.sources.forEach { Text("Source: ${it.what}", color = Grey, fontSize = 11.sp) }
         if (scheme == Schemes.OTHER) field("Billing cycle (days)", cycle, { cycle = it }, "30 or 60")
         field(if (scheme == Schemes.KARNATAKA) "Free units this month (on your bill)" else "Units to stay under this cycle", limit, { limit = it }, "%.0f".format(scheme.defaultLimit))
+        if (scheme != Schemes.TAMIL_NADU) field("Price per unit above it (₹), optional", price, { price = it }, "from your bill, to see rupees")
         field("Meter reading on your last bill (kWh)", bill, { bill = it }, "e.g. 12000")
         field("Days since that reading was taken", days, { days = it }, if (scheme.cycleDays == 60) "e.g. 40" else "e.g. 13")
         field("Meter reading now (kWh), optional", now, { now = it }, "read the meter, or scan it later")
@@ -102,6 +104,7 @@ fun SetupScreen(go: (Screen) -> Unit) {
                 }
                 if (error == null) {
                     m.setup(scheme, c!!, l!!, b!!, d!!, n, t!!, o!!, bt!!)
+                    m.pricePerUnit = if (scheme == Schemes.TAMIL_NADU) null else price.toDoubleOrNull()?.takeIf { it > 0 }
                     m.save(ctx); go(Screen.Home)
                 }
             },

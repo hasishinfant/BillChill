@@ -165,6 +165,11 @@ fun PlanCard(r: PlanResult, best: Boolean, onApply: () -> Unit) {
                 "${(habitEnd - r.projectedUnits).roundToInt()} fewer.",
             fontSize = 13.sp, fontWeight = FontWeight.Medium,
         )
+        val usual = AppModel.rupees(habitEnd); val mine = AppModel.rupees(r.projectedUnits)
+        if (usual != null && mine != null && usual - mine >= 1) Text(
+            "Saves about ₹${(usual - mine).roundToInt()} this bill (₹${mine.roundToInt()} instead of ₹${usual.roundToInt()}).",
+            fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = Safe,
+        )
         Text(
             if (r.marginUnits >= 0) "${r.marginUnits.roundToInt()} units under the limit" else "${(-r.marginUnits).roundToInt()} units over",
             color = if (r.marginUnits >= 0) Safe else Over, fontWeight = FontWeight.Medium,
