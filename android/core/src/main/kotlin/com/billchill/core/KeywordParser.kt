@@ -8,17 +8,19 @@ package com.billchill.core
 object KeywordParser {
     private val noSleep = Regex(
         """\b(no|naa|without|not|nahi|nahin|mat|band|off|bina)\s+(\w+\s+){0,2}(sleep|ramp)|(sleep|ramp)\s*(mode)?\s+(\w+\s+){0,2}(nahi|nahin|band|mat|off|nako|beda|bekilla|bedi)|dont use sleep|don't use sleep|sleep mode (is )?(off|not)|""" +
-            """\b(constant|steady|flat|same temp\w*|fixed?|hold|no changes?|not changing|changing|unchanged|ek jaisa|ek hi|change aagbedi|change aagbeda)\b"""
+            """\b(constant|steady|flat|same temp\w*|fixed?|hold|no changes?|not changing|changing|unchanged|ek jaisa|ek hi|change aagbedi|change aagbeda|change maadbedi|(mat|nahi|na) (badlo|badalna|change))\b"""
     )
     private val yesSleep = Regex(
-        """\b(sleep mode|sleep ramp|gradual\w*|slowly|gentle|gently|dheere|aahista|ease|reduce (the )?cooling|kam karna|badhao|warm up|warm karo|warm karte|thoda warm|less cooling|taper|step up|raise it)\b"""
+        """\b(sleep mode|sleep ramp|gradual\w*|slowly|gentle|gently|dheere|aahista|ease|reduce (the )?cooling|kam karna|badhao|warm up|warmer|warm karo|warm karte|thoda warm|less cooling|taper|step up|raise it)\b"""
     )
     private val cold = Regex("""\b(cold|thand|thandi|chill|chills|chilly|shiver|shivering|kambal|blanket|sardi|thandh|thumba thand)\b""")
+    private val notCold = Regex("""not (too |very |so )?(cold|chilly)|nahi (jyada |bahut )?thand|thand nahi""")
     private val morning = Regex("""subah tak|till morning|until morning|neend (poori|acchi|achhi|puri|kharab nahi)|beligge varege|varege nidde|sleep(s)? (well|comfortabl\w*)|chain ki neend|aaram se so""")
-    private val offWord = Regex("""\b(off|band|bandh|bund|stop|shut|switch|turn|chalao|chalana|chalta|chalaao|run|till|until|tak|by)\b""")
+    private val offWord = Regex("""\b(off|band|bandh|bund|stop|shut|switch|turn|chalao|chalana|chalta|chalaao|run|till|until|tak|by|varege|irali)\b""")
     private val words = mapOf("one" to 1, "two" to 2, "three" to 3, "four" to 4, "five" to 5, "six" to 6, "seven" to 7, "eight" to 8, "nine" to 9, "ten" to 10, "eleven" to 11, "twelve" to 12)
 
-    private val time = Regex("""\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|baje|bajey|bajne|bajke|bje|ge|o'?\s?clock|oclock)?\b""")
+    private val time = Regex("""\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|baje|bajey|bajne|bajke|bje|ge|varege|o'?\s?clock|oclock)?\b""")
+    private val halfPast = Regex("""half past (\w+)""")
     private val quarterPast = Regex("""quarter past (\w+)""")
     private val unitAfter = Regex("""^\s*(units?|log|people|members?|rs|rupees?|kwh|days?|din|hours?|ghante|%|percent|years?|saal|bar|baar)""")
     private val tempAfter = Regex("""^\s*(°|degrees?|deg\b|c\b|pe\b|par\b)""")
@@ -50,6 +52,7 @@ object KeywordParser {
                 tempFound = h
             }
         }
+        halfPast.find(t)?.let { m -> words[m.groupValues[1]]?.let { offMinutes = it * 60 + 30 } }
         quarterPast.find(t)?.let { m -> words[m.groupValues[1]]?.let { offMinutes = it * 60 + 15 } }
         if (offMinutes == null) {
             Regex("""(?:at|by|till|until|off at|stop at)\s+(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b""").find(t)?.let { m ->
@@ -69,7 +72,7 @@ object KeywordParser {
         c = when {
             noSleep.containsMatchIn(t) && !Regex("""sleep mode (on|chahiye|lagao|laga do)""").containsMatchIn(t) -> c.copy(sleepRamp = false)
             yesSleep.containsMatchIn(t) -> c.copy(sleepRamp = true)
-            cold.containsMatchIn(t) -> c.copy(sleepRamp = true)
+            cold.containsMatchIn(notCold.replace(t, " ")) -> c.copy(sleepRamp = true)
             else -> c
         }
         return c

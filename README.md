@@ -25,7 +25,7 @@ The language side only chooses. Every number you see comes from the calculator, 
 | Part | State |
 |---|---|
 | Calculator: plan search, sleep ramp, month projection | Working, 31 unit tests passing |
-| Request understanding, English and Hinglish | Working, keyword parser. 96% of 198 labelled requests fully correct, but the parser was tuned on that same set, so expect lower on new requests |
+| Request understanding, English and Hinglish | Working, keyword parser. Fully correct on 191 of 198 labelled requests (96%), a set it was tuned on. On 44 fresh phrasings written afterwards it scored 86% before fixes, so expect roughly that on new requests |
 | Scan meter | Built, not yet tested on a real meter |
 | Watt Check | Built, pulse detector unit-tested on synthetic signals, not yet tested on a real meter |
 | Voice input | Built on Android's speech recognizer, not yet tested on the phone |

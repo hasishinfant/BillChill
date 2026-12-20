@@ -12,7 +12,7 @@ import java.io.File
 class RequestSetTest {
     private data class Row(val text: String, val sleep: Boolean?, val off: Int?, val temp: Int?)
 
-    private fun rows() = javaClass.getResourceAsStream("/requests.tsv")!!.bufferedReader().readLines().map { l ->
+    private fun rows(res: String) = javaClass.getResourceAsStream(res)!!.bufferedReader().readLines().map { l ->
         val p = l.split("\t")
         Row(p[0], p[1].toBooleanStrictOrNull(), p[2].toIntOrNull(), p[3].toIntOrNull())
     }
@@ -24,8 +24,13 @@ class RequestSetTest {
         return base.copy(earliestOff = off, minSetpoint = t ?: 24, maxSetpoint = t ?: 27)
     }
 
-    @Test fun scoreTheRequestSet() {
-        val rows = rows()
+    @Test fun scoreTheRequestSet() = score("/requests.tsv", "accuracy.txt", MIN_ACCURACY)
+
+    /** Fresh phrasings written after the parser was tuned; reported separately. */
+    @Test fun scoreTheChallengeSet() = score("/challenge.tsv", "challenge.txt", 0.0)
+
+    private fun score(res: String, out: String, min: Double) {
+        val rows = rows(res)
         var ok = 0; var sleepOk = 0; var offOk = 0; var tempOk = 0
         val misses = StringBuilder()
         for (r in rows) {
@@ -39,9 +44,9 @@ class RequestSetTest {
         }
         val n = rows.size
         val summary = "all correct: $ok/$n (${100 * ok / n}%)  sleep: $sleepOk  off-time: $offOk  temperature: $tempOk\n\n"
-        File("build").mkdirs(); File("build/accuracy.txt").writeText(summary + misses)
+        File("build").mkdirs(); File("build/$out").writeText(summary + misses)
         println(summary)
-        assertTrue("accuracy $ok/$n", ok >= (n * MIN_ACCURACY).toInt())
+        assertTrue("accuracy $ok/$n", ok >= (n * min).toInt())
     }
 
     companion object { const val MIN_ACCURACY = 0.0 }
