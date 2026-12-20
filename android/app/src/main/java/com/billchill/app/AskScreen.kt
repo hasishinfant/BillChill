@@ -151,6 +151,12 @@ fun PlanCard(r: PlanResult, best: Boolean, onApply: () -> Unit) {
             fontSize = 20.sp, fontWeight = FontWeight.SemiBold,
         )
         Text(Agent.explain(r), fontSize = 13.sp, color = Grey)
+        val habitEnd = AppModel.projection(AppModel.habit)
+        Text(
+            "Your usual night: ${habitEnd.roundToInt()} units by month end. This plan: ${r.projectedUnits.roundToInt()}, " +
+                "${(habitEnd - r.projectedUnits).roundToInt()} fewer.",
+            fontSize = 13.sp, fontWeight = FontWeight.Medium,
+        )
         Text(
             if (r.marginUnits >= 0) "${r.marginUnits.roundToInt()} units under the limit" else "${(-r.marginUnits).roundToInt()} units over",
             color = if (r.marginUnits >= 0) Safe else Over, fontWeight = FontWeight.Medium,
