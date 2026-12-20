@@ -45,9 +45,10 @@ import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 private val examples = listOf(
-    "Free bill chahiye, par neend kharab nahi honi chahiye",
-    "Raat ko thand lagti hai",
-    "4 baje band kar do",
+    "Bill 500 units kulla irukkanum, nalla thoonganum",
+    "Amma ku kulirudhu",
+    "4 mani ku off pannu",
+    "Bill kam chahiye, par neend kharab nahi honi chahiye",
 )
 
 @Composable

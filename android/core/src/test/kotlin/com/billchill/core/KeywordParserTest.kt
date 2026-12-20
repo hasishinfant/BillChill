@@ -33,4 +33,19 @@ class KeywordParserTest {
     }
 
     @Test fun halfHourOffTimes() = assertEquals(150, KeywordParser.parse("2:30 baje band kar do").earliestOff)
+
+    @Test fun tamilEnglishOffTimes() {
+        assertEquals(240, KeywordParser.parse("4 mani ku off pannu").earliestOff)
+        assertEquals(180, KeywordParser.parse("moonu manikku AC ah niruthunga").earliestOff)
+        assertEquals(360, KeywordParser.parse("kaalai 6 mani varaikkum odattum").earliestOff)
+        assertEquals(330, KeywordParser.parse("bill 500 units kulla irukkanum, nalla thoonganum").earliestOff)
+    }
+
+    @Test fun tamilEnglishSleepAndTemperature() {
+        assertEquals(true, KeywordParser.parse("amma ku kulirudhu").sleepRamp)
+        assertEquals(false, KeywordParser.parse("sleep mode venam, 26 la vai").sleepRamp)
+        assertEquals(26, KeywordParser.parse("sleep mode venam, 26 la vai").minSetpoint)
+        assertNull(KeywordParser.parse("kulir illama, aana nalla thoonganum").sleepRamp)
+        assertNull(KeywordParser.parse("bill 500 units kulla irukkanum").earliestOff)   // 500 is a count, not a time
+    }
 }

@@ -86,13 +86,13 @@ object AppModel {
         lastPlan = null
     }
 
-    /** A made-up home for trying the app: day 14, 100 units used, a 1500 W AC at 18°C until 06:30. */
+    /** A made-up Tamil Nadu home: day 28 of 60, 220 units used, a 1500 W AC at 18°C until 06:30. Mirrors SchemesTest. */
     fun loadSample() {
         isSample = true; setupDone = true
-        schemeId = Schemes.KARNATAKA.id; cycleDays = 30
-        limitUnits = 200.0; ratedWatts = 1500.0; bedtime = 23 * 60; baseDailyManual = 2.0
-        cycleStartEpochDay = today() - 13; cycleStartReading = 12000.0
-        readings.clear(); addReading(12100.0)
+        schemeId = Schemes.TAMIL_NADU.id; cycleDays = 60
+        limitUnits = 500.0; ratedWatts = 1500.0; bedtime = 23 * 60; baseDailyManual = Baseline.UNITS_PER_DAY
+        cycleStartEpochDay = today() - 27; cycleStartReading = 12000.0
+        readings.clear(); addReading(12220.0)
         habitSetpoint = 18; habitOff = 6 * 60 + 30
         curve.clear(); houseWatts = null; lastPlan = null
     }

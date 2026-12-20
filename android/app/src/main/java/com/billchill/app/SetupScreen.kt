@@ -110,6 +110,6 @@ fun SetupScreen(go: (Screen) -> Unit) {
         OutlinedButton(onClick = { m.loadSample(); m.save(ctx); go(Screen.Home) }, modifier = Modifier.fillMaxWidth().height(50.dp)) {
             Text("Try with a sample home", color = Ink)
         }
-        Text("The sample home is made up: day 14, 100 units used, a 1500 W AC at 18°C until 06:30.", color = Grey, fontSize = 12.sp)
+        Text("The sample home is made up: a Tamil Nadu home on day 28 of 60, 220 units used, a 1500 W AC at 18°C until 06:30.", color = Grey, fontSize = 12.sp)
     }
 }

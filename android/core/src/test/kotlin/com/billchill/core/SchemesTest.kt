@@ -34,4 +34,15 @@ class SchemesTest {
         assertEquals(3.15, Baseline.UNITS_PER_DAY, 0.0)
         assertTrue(Baseline.source.url.contains("GOCHJH"))
     }
+
+    /** The app's Tamil Nadu sample home (AppModel.loadSample): the habit overshoots 500, the headline request fits. */
+    @Test fun tamilNaduSampleHomeHasAPlanUnderTheSlabLine() {
+        val s = Status(unitsSoFar = 220.0, dayOfCycle = 28, cycleDays = 60, baseDailyUnits = Baseline.UNITS_PER_DAY, limitUnits = 500.0)
+        val habit = Plan(setpointC = 18, sleepRamp = false, offMinutes = 390)
+        assertTrue(Calculator.project(s, Calculator.acUnitsPerNight(habit, emptyList(), 1500.0, 23 * 60)) > 600)
+        val wishes = KeywordParser.parse("Bill 500 units kulla irukkanum, nalla thoonganum")
+        val plans = Calculator.searchPlans(s, emptyList(), 1500.0, 23 * 60, wishes)
+        assertTrue(plans.isNotEmpty())
+        assertTrue(plans.all { it.projectedUnits <= 500.0 - Calculator.SAFETY_MARGIN })
+    }
 }

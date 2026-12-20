@@ -29,6 +29,12 @@ class RequestSetTest {
     /** Fresh phrasings written after the parser was tuned; reported separately. */
     @Test fun scoreTheChallengeSet() = score("/challenge.tsv", "challenge.txt", 0.0)
 
+    /** Tamil-English (Tanglish) requests, hand-written for Tamil Nadu homes; reported separately. */
+    @Test fun scoreTheTamilSet() = score("/tamil.tsv", "tamil.txt", 0.0)
+
+    /** Tamil-English phrasings written after the Tamil words were added, never tuned on. */
+    @Test fun scoreTheFreshTamilSet() = score("/tamil_fresh.tsv", "tamil_fresh.txt", 0.0)
+
     private fun score(res: String, out: String, min: Double) {
         val rows = rows(res)
         var ok = 0; var sleepOk = 0; var offOk = 0; var tempOk = 0

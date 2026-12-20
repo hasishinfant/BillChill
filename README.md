@@ -16,7 +16,7 @@ The AC is usually what pushes a family over the line. Nobody in the house can se
 2. **Home** shows units used so far, the end-of-cycle projection and the limit. Each meter scan on a new day lets the app learn how much everything except the AC uses.
 3. **Scan meter** reads the kWh value with the camera (ML Kit, offline). You confirm or correct it, and the app warns if the reading looks implausible.
 4. **Watt Check** counts the blinking pulse LED on the meter for 60 seconds and computes the power draw: `watts = 3,600,000 × intervals ÷ (pulses per kWh × seconds)`. It counts twice, once with the AC off and once with it on, and saves the difference as the AC's own draw at that temperature, a point on its cost curve. A Blink button lets you tap along if the camera can't see the LED.
-5. **Ask** takes a request in English or Hinglish, typed or spoken, such as "free bill chahiye, par neend kharab nahi honi chahiye". It turns the request into constraints (temperature, sleep mode, earliest off time), has the calculator check every candidate plan, and shows up to three that keep the cycle under the limit. The steps are visible, so you can see what was asked and what was calculated.
+5. **Ask** takes a request in English, Hinglish or Tamil-English, typed or spoken, such as "bill 500 units kulla irukkanum, nalla thoonganum" (keep the bill under 500 units, and let us sleep well). It turns the request into constraints (temperature, sleep mode, earliest off time), has the calculator check every candidate plan, and shows up to three that keep the cycle under the limit. The steps are visible, so you can see what was asked and what was calculated.
 6. **Apply** sends the chosen plan to a **simulated AC** on screen, with a beep when the command arrives.
 
 The language side only chooses. Every number you see comes from the calculator, which is tested code.
@@ -25,8 +25,8 @@ The language side only chooses. Every number you see comes from the calculator, 
 
 | Part | State |
 |---|---|
-| Calculator: plan search, sleep ramp, end-of-cycle projection | Working. 70 unit tests pass across the calculator, parser, pulse detector, meter text and IR encoder |
-| Request understanding, English and Hinglish | Working, keyword parser. Fully correct on 191 of 198 labelled requests (96%), a set it was tuned on. On 44 fresh phrasings written afterwards it scored 86% before fixes, so expect roughly that on new requests |
+| Calculator: plan search, sleep ramp, end-of-cycle projection | Working. 75 unit tests pass across the calculator, parser, pulse detector, meter text and IR encoder |
+| Request understanding, English, Hinglish and Tamil-English | Working, keyword parser. Fully correct on 191 of 198 labelled requests (96%), a set it was tuned on. On 44 fresh phrasings written afterwards it scored 86% before fixes, so expect roughly that on new requests. Tamil-English: it scored 25% on 40 hand-written requests (`tamil.tsv`) before Tamil words were added, then 100%; on 20 fresh ones written afterwards (`tamil_fresh.tsv`) it scored 60% before fixes and 100% after. All Tamil requests were written by the developer, not by Tamil Nadu families, so the real rate on new phrasings is closer to the 60% |
 | Scan meter | Built, not yet tested on a real meter |
 | Watt Check | Built, pulse detector unit-tested on synthetic signals, not yet tested on a real meter |
 | Voice input | Built on Android's speech recognizer, not yet tested on the phone |
@@ -65,7 +65,7 @@ Needs Android Studio (or JDK 17+ and the Android SDK, API 37) and an Android 12+
 
 ```
 cd android
-./gradlew :ir:test :core:test   # 70 tests
+./gradlew :ir:test :core:test   # 75 tests
 ./gradlew :app:assembleDebug    # app/build/outputs/apk/debug/app-debug.apk
 ```
 
