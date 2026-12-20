@@ -30,7 +30,7 @@ The language side only chooses. Every number you see comes from the calculator, 
 | Watt Check | Built, pulse detector unit-tested on synthetic signals, not yet tested on a real meter |
 | Voice input | Built on Android's speech recognizer, not yet tested on the phone |
 | AC control | **Simulated on this phone.** The Galaxy M35 has no IR blaster. An IR path exists (`android/ir`, a Kotlin port of the Hitachi AC1 encoder from IRremoteESP8266, checked byte for byte against its upstream test frames), and the app uses it automatically on a phone that has an IR emitter. The test AC is a York 2-ton, whose remote protocol is not identified yet, so this has never moved a real AC |
-| On-device language model | **Built, never run on a phone yet.** Qwen2.5 0.5B through MediaPipe. The model file (about 550 MB) is not in the APK, so you import it once in Settings. The prompt, reply parsing and merge with the keyword parser are unit-tested. On any failure, timeout or unusable reply the keyword parser answers. Whether it improves accuracy is not measured yet |
+| On-device language model | **Built, never run on a phone yet, and it does not decide.** Qwen2.5 0.5B through MediaPipe; the model file (about 550 MB) is imported once in Settings. Measured on a Mac with the 4-bit build of the same model and prompt (`tools/eval_llm.py`), it got all three fields right on 36% of the 198 tuned requests and 25% of the 44 fresh ones, against 96% and 97% for the keyword parser. Letting it override the parser, or fill gaps the parser left, scored below the parser alone. So the parser decides, and the model reads each request as a visible check: the plan screen says whether they agree. A larger model may do better; that is not measured |
 | Database | Not built. Settings and readings are kept in SharedPreferences |
 | Thermal checks, ESP32 demo prop | Not built |
 
@@ -64,6 +64,7 @@ A debug APK is also attached to the latest GitHub Release, once published.
 android/ir     Hitachi AC1 IR encoder, ported from IRremoteESP8266 (LGPL-2.1), own module
 android/core   calculator, parser, pulse detector, meter text, AcLink (pure Kotlin, tested)
 android/app    Compose app: home, scan, Watt Check, ask, simulated AC, settings
+tools/eval_llm.py  scores a local language model against the request sets
 PRD.md         problem, users, targets, constraints, business
 DESIGN.md      architecture, calculator, Watt Check, agent, test plan
 NOTICE.md      third-party code and licences

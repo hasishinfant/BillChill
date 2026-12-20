@@ -83,7 +83,7 @@ fun SettingsScreen(go: (Screen) -> Unit) {
             }
         }
         Title("On-device model")
-        Text("Optional. A small language model (Qwen2.5 0.5B, a .task file) reads requests before the keyword parser checks them. It stays on this phone.", fontSize = 13.sp)
+        Text("Optional. A small language model (Qwen2.5 0.5B, a .task file) reads each request as a check on the keyword parser, which decides. It stays on this phone.", fontSize = 13.sp)
         Text(LlmEngine.status, fontSize = 13.sp)
         LlmEngine.lastMillis?.let { Text("Last request took ${it} ms.", fontSize = 13.sp) }
         progress?.let { Text("Importing… $it%", fontSize = 13.sp) }

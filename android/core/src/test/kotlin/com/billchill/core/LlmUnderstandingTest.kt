@@ -34,16 +34,17 @@ class LlmUnderstandingTest {
         assertNull(LlmUnderstanding.parseReply("""{"sleep":null}"""))
     }
 
-    @Test fun modelWinsWhereItCommitsAndParserFillsTheRest() {
-        val llm = Constraints(sleepRamp = true)
-        val parser = Constraints(minSetpoint = 25, maxSetpoint = 25, earliestOff = 270, sleepRamp = false)
-        val m = LlmUnderstanding.merge(llm, parser)
-        assertEquals(true, m.sleepRamp); assertEquals(25, m.minSetpoint); assertEquals(270, m.earliestOff)
+    @Test fun parserReadingIsAlwaysWhatGetsPlanned() {
+        val parser = Constraints(minSetpoint = 25, maxSetpoint = 25, earliestOff = 270)
+        val r = LlmUnderstanding.check(Constraints(sleepRamp = true), parser)
+        assertEquals(parser, r.used); assertTrue(!r.modelAgrees)
     }
 
-    @Test fun noModelAnswerMeansTheParserStands() {
+    @Test fun agreementNeedsTheSameReading() {
         val p = Constraints(earliestOff = 330)
-        assertEquals(p, LlmUnderstanding.merge(null, p))
+        assertTrue(LlmUnderstanding.check(Constraints(earliestOff = 330), p).modelAgrees)
+        assertTrue(!LlmUnderstanding.check(null, p).modelAgrees)
+        assertEquals(p, LlmUnderstanding.check(null, p).used)
     }
 
     @Test fun promptEndsWhereTheModelStartsAndHasEveryShot() {

@@ -19,7 +19,7 @@ import java.io.File
 /**
  * Runs a small language model on the phone with MediaPipe. The model file is not in the APK (it is about
  * 550 MB) and the app has no network permission, so the user imports it from storage once.
- * Any failure (no file, out of memory, slow, unusable reply) falls back to the keyword parser.
+ * The keyword parser always decides. Any failure (no file, out of memory, slow, unusable reply) just skips the check.
  */
 object LlmEngine {
     const val MODEL_NAME = "Qwen2.5-0.5B-Instruct (on this phone)"
@@ -39,7 +39,7 @@ object LlmEngine {
 
     fun refresh(ctx: Context) {
         status = when {
-            engine != null -> "Model loaded. Requests are read by the model first, then checked against the keyword parser."
+            engine != null -> "Model loaded. It reads each request as a check on the keyword parser, which decides."
             installed(ctx) -> "Model imported (${file(ctx).length() / 1_000_000} MB). It loads on the first request."
             else -> "No model imported. The keyword parser is used."
         }
@@ -89,12 +89,21 @@ object LlmEngine {
         }
     }
 
-    /** Model first, keyword parser as the check and the fallback. */
+    /**
+     * The keyword parser decides; the model reads the same request as a check and the screen says whether
+     * they agree. Letting the 0.5B model decide lowered accuracy in testing, so it never does.
+     */
     fun understander(ctx: Context) = Understander { text ->
         val parser = KeywordParser.parse(text)
         val llm = if (installed(ctx)) ask(ctx, text) else null
         if (llm != null) refresh(ctx)
-        val merged = LlmUnderstanding.merge(llm, parser)
-        merged to (if (llm != null) "on-device model ($MODEL_NAME) checked by the keyword parser" else "keyword parser (on the phone)")
+        val r = LlmUnderstanding.check(llm, parser)
+        val model = r.model
+        val by = when {
+            model == null -> "keyword parser (on the phone)"
+            r.modelAgrees -> "keyword parser; the on-device model read it the same way"
+            else -> "keyword parser; the on-device model read it differently (${Agent.describe(model)})"
+        }
+        r.used to by
     }
 }
