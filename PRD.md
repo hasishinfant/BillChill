@@ -103,6 +103,16 @@ Who could pay:
 - **Electricity companies:** night AC load drives peak demand; an opt-in programme with anonymous summaries helps them plan.
 - **AC brands and service companies:** Watt Check shows an AC drawing far more than its label, which is a service lead.
 
+**What we heard so far (20 December 2026, WhatsApp, Tamil Nadu, names removed).**
+
+| Home | AC | What they said |
+|---|---|---|
+| Developer's own home (Tamil Nadu) | York 2-ton, about 10 years | 200 units are free; since the AC the home uses about 400 to 500 units, at the 500-unit line. Would use a free app that warns mid-cycle and gives AC settings that keep the bill under the limit |
+
+Three to four other AC-owning families replied too, with AC ages of about 5 to 10 years (2-ton and 1.5-ton, including Hitachi and York); their answers on the bill and the app are not recorded yet.
+
+Small and informal: the only full answer is from the developer's own home. It shows the target is real (ACs owned 5 to 10 years, homes at the line), not that families will pay or keep using the app.
+
 Open before the Final: interviews with five Gruha Jyothi families in Bengaluru and one real crossed-limit bill (blurred).
 
 ## 8. Risks
