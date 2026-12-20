@@ -45,6 +45,12 @@ class RequestSetTest {
         val n = rows.size
         val summary = "all correct: $ok/$n (${100 * ok / n}%)  sleep: $sleepOk  off-time: $offOk  temperature: $tempOk\n\n"
         File("build").mkdirs(); File("build/$out").writeText(summary + misses)
+        // The parser's own answers, one row per request, for comparing with a language model offline.
+        File("build/pred_$out").writeText(rows.joinToString("\n") { r ->
+            val g = KeywordParser.parse(r.text)
+            listOf(g.sleepRamp?.toString() ?: "", g.earliestOff?.toString() ?: "",
+                if (g.minSetpoint == g.maxSetpoint) g.minSetpoint.toString() else "").joinToString("\t")
+        })
         println(summary)
         assertTrue("accuracy $ok/$n", ok >= (n * min).toInt())
     }
