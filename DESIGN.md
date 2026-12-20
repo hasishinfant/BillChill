@@ -118,9 +118,9 @@ interface AcLink {
 }
 ```
 
-`SimulatedAcLink` holds an `AcState` in a `StateFlow`. `AcScreen` draws a Hitachi-style indoor unit with an LCD (setpoint, SLEEP, OFF hh:mm), plays a two-tone beep and flashes the LCD when a plan arrives, and is always labelled "Simulated AC".
+`SimulatedAcLink` holds an `AcState` in a `StateFlow`. `AcScreen` draws a split-AC indoor unit with an LCD (setpoint, SLEEP, OFF hh:mm), plays a two-tone beep and flashes the LCD when a plan arrives, and is always labelled "Simulated AC".
 
-For the iQOO 16: `ConsumerIrAcLink` encodes the plan with a Hitachi encoder ported from IRremoteESP8266 (LGPL-2.1, credited in NOTICE.md) and calls `ConsumerIrManager.transmit`. The app chooses it when `hasIrEmitter()` is true.
+For the iQOO 16: `ConsumerIrAcLink` encodes the plan with an encoder ported from IRremoteESP8266 (the Hitachi AC1 protocol is done and tested; the target is a York 2-ton whose protocol is not identified yet) (LGPL-2.1, credited in NOTICE.md) and calls `ConsumerIrManager.transmit`. The app chooses it when `hasIrEmitter()` is true.
 
 ## 9. Screens
 

@@ -24,12 +24,12 @@ The language side only chooses. Every number you see comes from the calculator, 
 
 | Part | State |
 |---|---|
-| Calculator: plan search, sleep ramp, month projection | Working, 31 unit tests passing |
+| Calculator: plan search, sleep ramp, month projection | Working. 45 unit tests pass across the calculator, parser, pulse detector, meter text and IR encoder |
 | Request understanding, English and Hinglish | Working, keyword parser. Fully correct on 191 of 198 labelled requests (96%), a set it was tuned on. On 44 fresh phrasings written afterwards it scored 86% before fixes, so expect roughly that on new requests |
 | Scan meter | Built, not yet tested on a real meter |
 | Watt Check | Built, pulse detector unit-tested on synthetic signals, not yet tested on a real meter |
 | Voice input | Built on Android's speech recognizer, not yet tested on the phone |
-| AC control | **Simulated.** The Galaxy M35 has no IR blaster, so no real AC is controlled |
+| AC control | **Simulated on this phone.** The Galaxy M35 has no IR blaster. An IR path exists (`android/ir`, a Kotlin port of the Hitachi AC1 encoder from IRremoteESP8266, checked byte for byte against its upstream test frames), and the app uses it automatically on a phone that has an IR emitter. The test AC is a York 2-ton, whose remote protocol is not identified yet, so this has never moved a real AC |
 | On-device language model | **Not built.** The slot exists in the code, and the keyword parser fills it today |
 | Database | Not built. Settings and readings are kept in SharedPreferences |
 | Thermal checks, ESP32 demo prop | Not built |
@@ -52,7 +52,7 @@ Needs Android Studio (or JDK 17+ and the Android SDK, API 37) and an Android 12+
 
 ```
 cd android
-./gradlew :core:test            # 31 tests
+./gradlew :ir:test :core:test   # 45 tests
 ./gradlew :app:assembleDebug    # app/build/outputs/apk/debug/app-debug.apk
 ```
 
@@ -61,6 +61,7 @@ A debug APK is also attached to the latest GitHub Release, once published.
 ## Repository
 
 ```
+android/ir     Hitachi AC1 IR encoder, ported from IRremoteESP8266 (LGPL-2.1), own module
 android/core   calculator, parser, pulse detector, meter text, AcLink (pure Kotlin, tested)
 android/app    Compose app: home, scan, Watt Check, ask, simulated AC, settings
 PRD.md         problem, users, targets, constraints, business

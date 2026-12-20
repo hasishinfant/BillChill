@@ -14,6 +14,7 @@ kotlin {
 }
 
 dependencies {
+    api(project(":ir"))
     implementation(libs.coroutines.core)
     testImplementation(libs.coroutines.test)
     testImplementation(libs.junit)

@@ -1,0 +1,11 @@
+The Kotlin code in this module is a port of the Hitachi AC1 encoder from
+IRremoteESP8266 (https://github.com/crankyoldgit/IRremoteESP8266), files
+src/ir_Hitachi.cpp and src/ir_Hitachi.h, and its test vectors from
+test/ir_Hitachi_test.cpp.
+
+IRremoteESP8266 is licensed under the GNU Lesser General Public License,
+version 2.1 (LGPL-2.1). Copyright belongs to the IRremoteESP8266 authors,
+including David Conran, Sebastien Warin, Mark Kuchel and others listed in
+the upstream repository. This port is therefore also offered under LGPL-2.1.
+It lives in its own Gradle module so it can be replaced or relinked
+separately from the rest of the app.

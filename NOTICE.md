@@ -4,7 +4,7 @@ BillChill uses or plans to use the following. Each entry is updated when the com
 
 | Component | Use in BillChill | Licence | Status |
 |---|---|---|---|
-| [IRremoteESP8266](https://github.com/crankyoldgit/IRremoteESP8266) | AC protocol encoders (Daikin, Hitachi, Panasonic), ported to Kotlin in a separate module; also runs on the ESP32 demo prop | LGPL-2.1 | Planned for the Final round (real IR) |
+| [IRremoteESP8266](https://github.com/crankyoldgit/IRremoteESP8266) | AC protocol encoders, ported to Kotlin (Hitachi AC1 so far, in the `ir` module; the brand of the test AC is York and its protocol is not identified yet) in a separate module; also runs on the ESP32 demo prop | LGPL-2.1 | Planned for the Final round (real IR) |
 | [Google ML Kit Text Recognition v2](https://developers.google.com/ml-kit/vision/text-recognition/v2) | Reading the meter on-device | ML Kit terms of service | In use |
 | [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) | Running the on-device language model | Apache-2.0 | Not yet used |
 | Qwen3 1.7B or a Gemma model | On-device agent (one will be chosen by testing) | Model's own licence, recorded here once chosen | Not yet used |

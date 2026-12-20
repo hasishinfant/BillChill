@@ -56,7 +56,7 @@ The user speaks or types a request in Hinglish or English, for example "Free bil
 The model never does arithmetic. Every number on screen comes from the calculator.
 
 ### 4.5 Apply
-One tap sends the chosen plan to the AC through the `AcLink` interface and logs it. In this prototype the link is a simulated Hitachi-style AC on screen, clearly labelled "Simulated AC". On a phone with an IR blaster, an IR link replaces it with no other change.
+One tap sends the chosen plan to the AC through the `AcLink` interface and logs it. In this prototype the link is a simulated split-AC AC on screen, clearly labelled "Simulated AC". On a phone with an IR blaster, an IR link replaces it with no other change.
 
 ## 5. Requirements
 
@@ -75,7 +75,7 @@ One tap sends the chosen plan to the AC through the `AcLink` interface and logs 
 - Plan history on Home.
 
 ### Not in the prototype
-- Real IR sending and the Hitachi encoder (the Galaxy M35 has no IR blaster; planned for the iQOO 16).
+- Real IR sending (a Hitachi AC1 encoder exists and is tested against upstream frames, but the user's AC is a York 2-ton and its protocol is not identified yet) (the Galaxy M35 has no IR blaster; planned for the iQOO 16).
 - Reading the bill or the AC's sticker by camera (typed in Setup).
 - Kannada and Telugu.
 - Any server, account or cloud AI call.

@@ -7,7 +7,9 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.billchill.core.AcLink
 import com.billchill.core.Calculator
+import com.billchill.core.IrAcLink
 import com.billchill.core.Plan
 import com.billchill.core.PlanResult
 import com.billchill.core.SimulatedAcLink
@@ -17,7 +19,8 @@ import com.billchill.core.WattPoint
 /** The household's numbers, kept on the phone. Defaults are a typical Bengaluru home; all editable. */
 object AppModel {
     var limitUnits by mutableDoubleStateOf(200.0)
-    var ratedWatts by mutableDoubleStateOf(1500.0)
+    /** Whole-system electrical input in watts. 2-ton default; Watt Check replaces it with a measurement. */
+    var ratedWatts by mutableDoubleStateOf(2200.0)
     var impPerKwh by mutableIntStateOf(3200)
     var bedtime by mutableIntStateOf(23 * 60)
     var baseDailyUnits by mutableDoubleStateOf(2.0)
@@ -31,7 +34,9 @@ object AppModel {
     /** How the family runs the AC today, before BillChill. */
     val habit = Plan(setpointC = 18, sleepRamp = false, offMinutes = 6 * 60 + 30)
 
-    val ac = SimulatedAcLink()
+    /** The phone's IR blaster if it has one, otherwise the on-screen simulation. */
+    var ac: AcLink = SimulatedAcLink()
+    val acIsSimulated get() = ac is SimulatedAcLink
 
     fun status() = Status(
         unitsSoFar = (latestReading - cycleStartReading).coerceAtLeast(0.0),
@@ -50,6 +55,8 @@ object AppModel {
     private const val PREFS = "billchill"
 
     fun load(ctx: Context) {
+        val ir = ConsumerIrTransmitter(ctx)
+        if (ir.available && ac is SimulatedAcLink) ac = IrAcLink(ir, { bedtime })
         val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         limitUnits = p.getFloat("limit", limitUnits.toFloat()).toDouble()
         ratedWatts = p.getFloat("rated", ratedWatts.toFloat()).toDouble()

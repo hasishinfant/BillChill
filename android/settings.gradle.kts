@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "BillChill"
-include(":core", ":app")
+include(":ir", ":core", ":app")

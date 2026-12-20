@@ -49,7 +49,7 @@ fun AcScreen(go: (Screen) -> Unit) {
         Modifier.fillMaxSize().padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Label("Simulated AC")
+        Label(if (AppModel.acIsSimulated) "Simulated AC" else "AC over IR")
         Title(if (ac.received == 0) "Waiting for a plan" else "Plan received")
         Box(Modifier.fillMaxWidth().height(170.dp), contentAlignment = Alignment.Center) {
             Canvas(Modifier.fillMaxSize()) {
@@ -73,7 +73,7 @@ fun AcScreen(go: (Screen) -> Unit) {
                 Text("${ac.setpointC}°", fontSize = 34.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, color = Ink)
             }
             Text(
-                "HITACHI-STYLE", fontSize = 10.sp, color = Grey, letterSpacing = 2.sp,
+                "SPLIT AC · 2 TON", fontSize = 10.sp, color = Grey, letterSpacing = 2.sp,
                 modifier = Modifier.align(Alignment.TopStart).padding(start = 18.dp, top = 30.dp),
             )
         }
@@ -90,7 +90,8 @@ fun AcScreen(go: (Screen) -> Unit) {
             )
         }
         Text(
-            "Simulated: this phone has no IR blaster. On a phone with one, like the iQOO 16, the same plan is sent to the real AC over IR.",
+            if (AppModel.acIsSimulated) "Simulated: this phone has no IR blaster. On a phone with one, like the iQOO 16, the same plan is sent to the real AC over IR."
+            else "Sent over IR using the Hitachi AC1 protocol. York's own protocol is not confirmed, so the AC may ignore it.",
             color = Grey, fontSize = 12.sp,
         )
         Button(onClick = { go(Screen.Home) }, colors = ButtonDefaults.buttonColors(containerColor = Ink), modifier = Modifier.fillMaxWidth()) {

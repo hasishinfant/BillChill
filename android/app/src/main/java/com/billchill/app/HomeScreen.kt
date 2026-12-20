@@ -107,7 +107,7 @@ fun HomeScreen(go: (Screen) -> Unit) {
         }
 
         Panel(Modifier.clickable { go(Screen.Ac) }) {
-            Label("Simulated AC")
+            Label(if (AppModel.acIsSimulated) "Simulated AC" else "AC over IR")
             Text(
                 if (ac.received == 0) "Waiting for a plan"
                 else "${ac.setpointC}°C" + (if (ac.sleep) " · SLEEP" else "") + (ac.offMinutes?.let { " · OFF ${clock(it)}" } ?: ""),
