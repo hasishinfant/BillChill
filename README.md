@@ -24,7 +24,7 @@ The language side only chooses. Every number you see comes from the calculator, 
 
 | Part | State |
 |---|---|
-| Calculator: plan search, sleep ramp, month projection | Working. 54 unit tests pass across the calculator, parser, pulse detector, meter text and IR encoder |
+| Calculator: plan search, sleep ramp, month projection | Working. 59 unit tests pass across the calculator, parser, pulse detector, meter text and IR encoder |
 | Request understanding, English and Hinglish | Working, keyword parser. Fully correct on 191 of 198 labelled requests (96%), a set it was tuned on. On 44 fresh phrasings written afterwards it scored 86% before fixes, so expect roughly that on new requests |
 | Scan meter | Built, not yet tested on a real meter |
 | Watt Check | Built, pulse detector unit-tested on synthetic signals, not yet tested on a real meter |
@@ -52,7 +52,7 @@ Needs Android Studio (or JDK 17+ and the Android SDK, API 37) and an Android 12+
 
 ```
 cd android
-./gradlew :ir:test :core:test   # 54 tests
+./gradlew :ir:test :core:test   # 59 tests
 ./gradlew :app:assembleDebug    # app/build/outputs/apk/debug/app-debug.apk
 ```
 
