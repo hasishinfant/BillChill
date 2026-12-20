@@ -2,6 +2,8 @@ package com.billchill.core
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Assert.assertFalse
 import org.junit.Test
 
 class KeywordParserTest {
@@ -47,6 +49,12 @@ class KeywordParserTest {
         assertEquals(26, KeywordParser.parse("sleep mode venam, 26 la vai").minSetpoint)
         assertNull(KeywordParser.parse("kulir illama, aana nalla thoonganum").sleepRamp)
         assertNull(KeywordParser.parse("bill 500 units kulla irukkanum").earliestOff)   // 500 is a count, not a time
+    }
+
+    @Test fun clockTimeIsExactButMorningIsAtLeast() {
+        assertTrue(KeywordParser.parse("4 gantege off maadi").exactOff)
+        assertTrue(KeywordParser.parse("turn off at 6:30 am").exactOff)
+        assertFalse(KeywordParser.parse("Free bill chahiye, par neend kharab nahi honi chahiye").exactOff)
     }
 
     @Test fun kannadaEnglishOffTimeButNotADuration() {

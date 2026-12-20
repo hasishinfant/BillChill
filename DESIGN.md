@@ -78,7 +78,7 @@ All functions are pure and covered by `CalculatorTest`.
 - `hoursOn(bedtime, offMinutes)`: hours across midnight.
 - `acUnitsPerNight(plan, …)`: with sleep ramp, the setpoint rises 1°C after the first hour and 2°C after the second.
 - `project(status, acUnitsPerNight)` = units so far + days left × (base daily + AC per night).
-- `searchPlans(…)`: every setpoint in the allowed range × sleep on/off × off times every half hour from 01:00 to 07:00; keeps plans that end the cycle at least 5 units under the limit; sorts coolest, then latest off, then no ramp first.
+- `searchPlans(…)`: every setpoint in the allowed range × sleep on/off × off times every half hour from 01:00 to 07:00 (a named clock time such as "off at 4" keeps only that time, `exactOff`; "till morning" keeps that time and later); keeps plans that end the cycle at least 5 units under the limit; sorts coolest, then latest off, then no ramp first.
 - `leastOverrun(…)`: when nothing fits, the plan with the smallest overrun, shown with a warning.
 
 ## 5. Watt Check
@@ -119,7 +119,7 @@ The flow: "Set the AC to 24°C with its remote" → 5-minute settle timer (skipp
 Every step is shown on screen, so the judge sees the model's tool call and the calculator's answer separately.
 
 ### Model and runtime
-Gemma 3 1B instruct, int4, through MediaPipe LLM Inference (`com.google.mediapipe:tasks-genai`). For development the `.task` file is pushed to `/data/local/tmp/llm/`; the README explains the download because model files are never committed. The engine is created when the Ask screen opens and closed when it leaves. If `PowerManager.getThermalHeadroom(10)` is 0.85 or higher, the app skips the model and uses the keyword path.
+Qwen2.5 0.5B instruct, 4-bit, through MediaPipe LLM Inference (`com.google.mediapipe:tasks-genai`). The `.task` file is imported once in Settings and is never committed or bundled. It runs as a check only: the keyword parser's reading is what gets planned, and the screen says whether the model agreed. No thermal check is built yet.
 
 ### Measuring it
 A 200-request test set (Hinglish, English, Kannada-English), each with the expected constraints, lives in `android/core/src/test/resources/requests.jsonl`. `KeywordParserTest` runs it on the laptop. An instrumented test runs the same file through the model on the phone and writes a score. Target: 85% or better.

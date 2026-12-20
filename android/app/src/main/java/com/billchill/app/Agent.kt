@@ -36,7 +36,7 @@ object Agent {
 
         val plans = Calculator.searchPlans(s, m.curve, m.ratedWatts, m.bedtime, c)
         val checked = (c.maxSetpoint - c.minSetpoint + 1) * (if (c.sleepRamp == null) 2 else 1) *
-            Calculator.OFF_TIMES.count { c.earliestOff == null || it >= c.earliestOff!! }
+            Calculator.OFF_TIMES.count { c.allowsOff(it) }
         steps += Step("calculator", "checked $checked plans, ${plans.size} stay ${Calculator.SAFETY_MARGIN.toInt()}+ units under the limit")
 
         val fallback = if (plans.isEmpty()) Calculator.leastOverrun(s, m.curve, m.ratedWatts, m.bedtime, c) else null
@@ -64,13 +64,13 @@ object Agent {
     private fun details(c: Constraints) = buildList {
         add("setpoint ${c.minSetpoint}–${c.maxSetpoint}°C")
         c.sleepRamp?.let { add(if (it) "sleep ramp on" else "sleep ramp off") }
-        c.earliestOff?.let { add("on until at least ${clock(it)}") }
+        c.earliestOff?.let { add(if (c.exactOff) "off at ${clock(it)}" else "on until at least ${clock(it)}") }
     }.joinToString(", ")
 
     /** What a plan gives up against the wishes, in words. */
     fun givenUp(r: PlanResult, c: Constraints): String = buildList {
         val p = r.plan
-        c.earliestOff?.let { if (p.offMinutes < it) add("switch off at ${clock(p.offMinutes)} instead of ${clock(it)}") }
+        c.earliestOff?.let { if (!c.allowsOff(p.offMinutes)) add("switch off at ${clock(p.offMinutes)} instead of ${clock(it)}") }
         if (p.setpointC < c.minSetpoint || p.setpointC > c.maxSetpoint) add("${p.setpointC}°C instead of ${c.minSetpoint}–${c.maxSetpoint}°C")
         c.sleepRamp?.let { if (it != p.sleepRamp) add(if (p.sleepRamp) "use sleep mode" else "no sleep mode") }
     }.joinToString(", ").ifEmpty { "nothing you asked for" }

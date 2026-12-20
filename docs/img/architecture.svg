@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1C1D21"/></marker></defs>
+<rect width="1600" height="1040" fill="#ECEDF0"/>
+<text x="40" y="52" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" font-weight="bold" fill="#1C1D21" text-anchor="start">BillChill architecture: everything runs on the phone</text>
+<text x="40" y="82" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="normal" fill="#5E6168" text-anchor="start">Sense with the phone's hardware, understand the request, let tested arithmetic decide, then act. Solid = built and checked on a Galaxy M35. Dashed = built, not yet proven on hardware.</text>
+<text x="40" y="128" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1C1D21" text-anchor="start">1 · SENSE</text>
+<text x="142.5" y="128" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#5E6168" text-anchor="start">phone hardware</text>
+<text x="430" y="128" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1C1D21" text-anchor="start">2 · UNDERSTAND</text>
+<text x="585.0" y="128" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#5E6168" text-anchor="start">turn signals into facts</text>
+<text x="830" y="128" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#F59A28" text-anchor="start">3 · DECIDE</text>
+<text x="943.0" y="128" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#5E6168" text-anchor="start">tested arithmetic, no model</text>
+<text x="1230" y="128" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1C1D21" text-anchor="start">4 · ACT</text>
+<text x="1311.5" y="128" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#5E6168" text-anchor="start">what the family sees and hears</text>
+<rect x="40" y="150" width="330" height="112" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="56" y="178" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Camera → ML Kit OCR</text>
+<text x="356" y="178" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#5E6168" text-anchor="end">CameraX</text>
+<text x="56" y="200" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Scan meter: reads the kWh digits,</text>
+<text x="56" y="219" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">offline. MeterText picks the number;</text>
+<text x="56" y="238" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">far-from-last readings are flagged.</text>
+<rect x="40" y="290" width="330" height="112" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="56" y="318" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Camera → PulseDetector</text>
+<text x="356" y="318" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#5E6168" text-anchor="end">CameraX</text>
+<text x="56" y="340" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Watt Check: counts the meter's LED</text>
+<text x="56" y="359" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">blinks for 60 s, AC off then AC on.</text>
+<text x="56" y="378" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Tap-on-blink fallback.</text>
+<rect x="40" y="430" width="330" height="112" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="56" y="458" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Microphone → speech to text</text>
+<text x="56" y="480" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Android SpeechRecognizer, on-device</text>
+<text x="56" y="499" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">recognizer when the phone has one.</text>
+<rect x="40" y="570" width="330" height="112" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="56" y="598" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Keyboard and example chips</text>
+<text x="56" y="620" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">"Free bill chahiye, par neend kharab</text>
+<text x="56" y="639" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">nahi" · "Amma ku kulirudhu" ·</text>
+<text x="56" y="658" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">"4 gantege off maadi"</text>
+<rect x="40" y="710" width="330" height="112" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="56" y="738" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">AlarmManager at bedtime</text>
+<text x="56" y="760" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">15 minutes before bed, and again</text>
+<text x="56" y="779" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">after a reboot too.</text>
+<rect x="430" y="150" width="330" height="112" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="446" y="178" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Household</text>
+<text x="446" y="200" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Meter readings → units used so far,</text>
+<text x="446" y="219" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">day of cycle, and everything-else</text>
+<text x="446" y="238" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">per day (CEEW 3.15 until learned).</text>
+<rect x="430" y="290" width="330" height="112" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="446" y="318" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">AC cost curve</text>
+<text x="446" y="340" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Watts at each °C from Watt Check.</text>
+<text x="446" y="359" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Rated power and BEE's 6% per °C</text>
+<text x="446" y="378" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">fill in until it is measured.</text>
+<rect x="430" y="430" width="330" height="246" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="446" y="458" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">KeywordParser → Constraints</text>
+<text x="446" y="480" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">English, Hinglish, Tamil-English,</text>
+<text x="446" y="499" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Kannada-English. Out comes:</text>
+<text x="446" y="518" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">temperature range · sleep mode ·</text>
+<text x="446" y="537" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">off time ("off at 4" = exactly 04:00,</text>
+<text x="446" y="556" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">"till morning" = at least 05:30).</text>
+<text x="446" y="575" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start"></text>
+<text x="446" y="594" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">96% of 198 tuned requests, 97% of 44</text>
+<text x="446" y="613" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">fresh ones. Tamil-English: 60% on fresh</text>
+<text x="446" y="632" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">phrasings before fixes, 100% after.</text>
+<rect x="430" y="710" width="330" height="112" rx="16" fill="#FFFFFF" stroke="#9A9DA4" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="446" y="738" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Qwen2.5 0.5B via MediaPipe</text>
+<text x="746" y="738" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#5E6168" text-anchor="end">CHECK ONLY</text>
+<text x="446" y="760" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Optional, imported in Settings. Reads</text>
+<text x="446" y="779" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">the same request and only checks the</text>
+<text x="446" y="798" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">parser (36% alone vs parser 96%).</text>
+<rect x="820" y="140" width="350" height="692" rx="22" fill="#FFE2BC" stroke="#F59A28" stroke-width="2"/>
+<rect x="830" y="150.0" width="330" height="157.5" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="846" y="178.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Schemes</text>
+<text x="846" y="200.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Karnataka Gruha Jyothi (30 days, own</text>
+<text x="846" y="219.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">entitlement ≤ 200), Tamil Nadu (60 days,</text>
+<text x="846" y="238.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">500-unit cliff), or your own limit.</text>
+<text x="846" y="257.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Each rule carries its source.</text>
+<rect x="830" y="321.5" width="330" height="157.5" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="846" y="349.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Calculator</text>
+<text x="846" y="371.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Tries every plan: 24-27 °C × sleep ramp</text>
+<text x="846" y="390.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">× 13 off times. Keeps those 5+ units</text>
+<text x="846" y="409.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">under the limit, or the smallest change.</text>
+<text x="846" y="428.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Every number on screen comes from here.</text>
+<rect x="830" y="493.0" width="330" height="157.5" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="846" y="521.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Money</text>
+<text x="846" y="543.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">TNERC slab rates and free units; your</text>
+<text x="846" y="562.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">own price in Karnataka. Crossing day,</text>
+<text x="846" y="581.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">rupees saved, tonight's unit budget.</text>
+<text x="846" y="600.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">TN: 500 → 501 units costs about ₹504 more.</text>
+<rect x="830" y="664.5" width="330" height="157.5" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="846" y="692.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">PlanWords</text>
+<text x="846" y="714.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Says the plan back in the request's</text>
+<text x="846" y="733.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">language: Tamil, Kannada, Hindi or</text>
+<text x="846" y="752.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">English script. Read aloud speaks the</text>
+<text x="846" y="771.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">same words with the phone's own voice.</text>
+<rect x="1230" y="150" width="330" height="112" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="1246" y="178" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Remote-style screens</text>
+<text x="1546" y="178" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#5E6168" text-anchor="end">COMPOSE</text>
+<text x="1246" y="200" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Compose: Home LCD with units and</text>
+<text x="1246" y="219" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">crossing day, Ask with checked plans,</text>
+<text x="1246" y="238" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">AC remote, Scan, Watt Check, Settings.</text>
+<rect x="1230" y="290" width="330" height="112" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="1246" y="318" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">AcLink → simulated AC</text>
+<text x="1246" y="340" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Today: SimulatedAcLink on screen,</text>
+<text x="1246" y="359" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">with a beep (the M35 has no IR).</text>
+<text x="1246" y="378" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Same interface for real IR below.</text>
+<rect x="1230" y="430" width="330" height="112" rx="16" fill="#FFFFFF" stroke="#9A9DA4" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="1246" y="458" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">IrAcLink → real AC over IR</text>
+<text x="1246" y="480" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Hitachi AC1 encoder (:ir, LGPL port,</text>
+<text x="1246" y="499" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">byte-checked) → ConsumerIrManager.</text>
+<text x="1246" y="518" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Not yet tried on a real AC (iQOO 16).</text>
+<rect x="1230" y="570" width="330" height="112" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="1246" y="598" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Read aloud and share</text>
+<text x="1246" y="620" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">TextToSpeech in the request's language;</text>
+<text x="1246" y="639" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Share sends the plan to whoever holds</text>
+<text x="1246" y="658" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">the remote (WhatsApp).</text>
+<rect x="1230" y="710" width="330" height="112" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="1246" y="738" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Bedtime notification</text>
+<text x="1246" y="760" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">"Tonight: 24°C, sleep mode, off 04:30"</text>
+<text x="1246" y="779" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">with an Apply button: the plan reaches</text>
+<text x="1246" y="798" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">the AC without opening the app.</text>
+<line x1="374" y1="206.0" x2="424" y2="206.0" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
+<line x1="374" y1="346.0" x2="424" y2="346.0" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
+<line x1="374" y1="486.0" x2="424" y2="486.0" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
+<text x="399.0" y="479.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#5E6168" text-anchor="middle">text</text>
+<line x1="374" y1="626.0" x2="424" y2="626.0" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
+<text x="399.0" y="619.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#5E6168" text-anchor="middle">text</text>
+<line x1="595.0" y1="684" x2="595.0" y2="704" stroke="#1C1D21" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<line x1="764" y1="206.0" x2="814" y2="206.0" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
+<text x="789.0" y="199.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#5E6168" text-anchor="middle">units</text>
+<line x1="764" y1="346.0" x2="814" y2="346.0" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
+<text x="789.0" y="339.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#5E6168" text-anchor="middle">W/°C</text>
+<line x1="764" y1="542" x2="814" y2="542" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
+<text x="789.0" y="535" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#5E6168" text-anchor="middle">wishes</text>
+<line x1="764" y1="766.0" x2="814" y2="766.0" stroke="#1C1D21" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<text x="789.0" y="759.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#5E6168" text-anchor="middle">agrees?</text>
+<path d="M205.0,824 V852 H800 V802 H814" fill="none" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
+<text x="435.0" y="846" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#5E6168" text-anchor="middle">tonight's plan, computed in the background</text>
+<line x1="1174" y1="206.0" x2="1224" y2="206.0" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
+<line x1="1174" y1="346.0" x2="1224" y2="346.0" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
+<line x1="1174" y1="626.0" x2="1224" y2="626.0" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
+<line x1="1174" y1="766.0" x2="1224" y2="766.0" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
+<line x1="1174" y1="486.0" x2="1224" y2="486.0" stroke="#1C1D21" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<rect x="40" y="900" width="1520" height="104" rx="18" fill="#1C1D21"/>
+<text x="64" y="934" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#FFB653" text-anchor="start">No INTERNET permission</text>
+<text x="64" y="959" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#E4E5E8" text-anchor="start">Readings show when a home is empty, so</text>
+<text x="64" y="979" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#E4E5E8" text-anchor="start">nothing leaves the phone.</text>
+<text x="446" y="934" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#FFB653" text-anchor="start">Stored on the phone</text>
+<text x="446" y="959" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#E4E5E8" text-anchor="start">SharedPreferences: setup, readings,</text>
+<text x="446" y="979" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#E4E5E8" text-anchor="start">the AC cost curve, the bedtime switch.</text>
+<text x="828" y="934" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#FFB653" text-anchor="start">Public numbers, cited</text>
+<text x="828" y="959" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#E4E5E8" text-anchor="start">TNERC tariff order, Gruha Jyothi rule,</text>
+<text x="828" y="979" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#E4E5E8" text-anchor="start">BEE (6%/°C), CEEW smart-meter data.</text>
+<text x="1210" y="934" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#FFB653" text-anchor="start">Language picks, maths decides</text>
+<text x="1210" y="959" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#E4E5E8" text-anchor="start">No number on screen comes from a model;</text>
+<text x="1210" y="979" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#E4E5E8" text-anchor="start">every one comes from tested code.</text>
+</svg>

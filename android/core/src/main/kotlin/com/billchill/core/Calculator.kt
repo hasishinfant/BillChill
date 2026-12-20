@@ -1,5 +1,7 @@
 package com.billchill.core
 
+import kotlin.math.abs
+
 /** All the arithmetic. The language model never computes numbers; it calls these. */
 object Calculator {
     /** Plans must end the month at least this many units under the limit. */
@@ -44,7 +46,7 @@ object Calculator {
     private fun all(s: Status, curve: List<WattPoint>, rated: Double, bedtime: Int, c: Constraints) =
         (c.minSetpoint..c.maxSetpoint).flatMap { t ->
             listOf(false, true).filter { c.sleepRamp == null || it == c.sleepRamp }.flatMap { ramp ->
-                OFF_TIMES.filter { c.earliestOff == null || it >= c.earliestOff }.map { off ->
+                OFF_TIMES.filter { c.allowsOff(it) }.map { off ->
                     val p = Plan(t, ramp, off)
                     val ac = acUnitsPerNight(p, curve, rated, bedtime)
                     val proj = project(s, ac)
@@ -74,7 +76,7 @@ object Calculator {
             .minWithOrNull(compareBy<PlanResult>({ givenUp(it.plan, wishes) }, { -it.plan.offMinutes }, { it.plan.setpointC }))
 
     fun givenUp(p: Plan, w: Constraints): Double {
-        val off = w.earliestOff?.let { (it - p.offMinutes).coerceAtLeast(0) / 30.0 } ?: 0.0
+        val off = w.earliestOff?.let { (if (w.exactOff) abs(it - p.offMinutes) else (it - p.offMinutes).coerceAtLeast(0)) / 30.0 } ?: 0.0
         val temp = when {
             p.setpointC < w.minSetpoint -> (w.minSetpoint - p.setpointC).toDouble()
             p.setpointC > w.maxSetpoint -> (p.setpointC - w.maxSetpoint).toDouble()

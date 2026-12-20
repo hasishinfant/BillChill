@@ -54,6 +54,14 @@ class CalculatorTest {
         assertTrue(r.all { it.plan.setpointC in 25..26 && it.plan.offMinutes >= 330 && it.plan.sleepRamp })
     }
 
+    @Test fun aNamedClockTimeIsExact() {
+        val r = Calculator.searchPlans(status.copy(unitsSoFar = 70.0), curve, 1500.0, bedtime, Constraints(earliestOff = 240, exactOff = true))
+        assertTrue(r.isNotEmpty())
+        assertTrue(r.all { it.plan.offMinutes == 240 })
+        // Switching off later than the named time is a change, just like earlier.
+        assertEquals(1.0, Calculator.givenUp(Plan(24, true, 270), Constraints(earliestOff = 240, exactOff = true)), 1e-9)
+    }
+
     @Test fun searchReturnsEmptyWhenNothingFits() {
         val tight = status.copy(unitsSoFar = 199.0)
         assertTrue(Calculator.searchPlans(tight, curve, 1500.0, bedtime, Constraints()).isEmpty())

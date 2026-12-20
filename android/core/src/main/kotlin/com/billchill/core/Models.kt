@@ -22,7 +22,12 @@ data class Constraints(
     val maxSetpoint: Int = 27,
     val earliestOff: Int? = null,
     val sleepRamp: Boolean? = null,
-)
+    /** True when the person named a clock time ("off at 4"): switch off exactly then, not later. */
+    val exactOff: Boolean = false,
+) {
+    /** Whether a plan's switch-off time is allowed by this wish. */
+    fun allowsOff(off: Int) = earliestOff == null || (if (exactOff) off == earliestOff else off >= earliestOff)
+}
 
 data class PlanResult(
     val plan: Plan,

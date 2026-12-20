@@ -73,7 +73,8 @@ The request may be English, Hindi in Roman letters, Kannada in Roman letters, or
      * gaps the parser left, scored below the parser alone, so the model only checks it.
      */
     data class Reading(val used: Constraints, val model: Constraints?) {
-        val modelAgrees: Boolean get() = model != null && model == used
+        // The model gives a time but not whether it was "at" or "at least until"; the parser's reading of that is kept.
+        val modelAgrees: Boolean get() = model != null && model.copy(exactOff = used.exactOff) == used
     }
 
     fun check(llm: Constraints?, parser: Constraints) = Reading(used = parser, model = llm)

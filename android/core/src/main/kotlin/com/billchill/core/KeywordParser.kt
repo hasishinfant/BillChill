@@ -73,7 +73,7 @@ object KeywordParser {
         if (tempFound != null) { val v = tempFound.coerceIn(24, 27); c = c.copy(minSetpoint = v, maxSetpoint = v) }
         if (offMinutes != null) {
             val snapped = Calculator.snapOff(offMinutes!!)
-            c = c.copy(earliestOff = snapped)
+            c = c.copy(earliestOff = snapped, exactOff = true)
         } else if (morning.containsMatchIn(t)) {
             c = c.copy(earliestOff = 5 * 60 + 30)
         }
