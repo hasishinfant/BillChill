@@ -38,3 +38,7 @@ android/shots/
 # Kotlin and IDE output
 .kotlin/
 bin/
+
+# Python
+__pycache__/
+*.pyc
