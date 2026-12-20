@@ -58,7 +58,7 @@ The request may be English, Hindi in Roman letters, Kannada in Roman letters, or
         val off = offM.groups[1]?.let { h ->
             val hour = h.value.toInt(); val min = offM.groupValues[2].toInt()
             if (hour > 23 || min > 59) return null
-            Calculator.OFF_TIMES.minBy { kotlin.math.abs(it - (hour * 60 + min)) }
+            Calculator.snapOff(hour * 60 + min)
         }
         val temp = tempM.groupValues[1].toIntOrNull()?.coerceIn(24, 27)
         return Constraints(

@@ -19,7 +19,7 @@ class RequestSetTest {
 
     private fun expected(r: Row): Constraints {
         val base = Constraints(sleepRamp = r.sleep)
-        val off = r.off?.let { w -> Calculator.OFF_TIMES.minBy { kotlin.math.abs(it - w) } }
+        val off = r.off?.let { w -> Calculator.snapOff(w) }
         val t = r.temp?.coerceIn(24, 27)
         return base.copy(earliestOff = off, minSetpoint = t ?: 24, maxSetpoint = t ?: 27)
     }

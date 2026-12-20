@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _KT = open(os.path.join(ROOT, "android/core/src/main/kotlin/com/billchill/core/LlmUnderstanding.kt")).read()
 SYSTEM = re.search(r'const val SYSTEM = """(.*?)"""', _KT, re.S).group(1)
 SHOTS = re.findall(r'"(.*?)" to """(\{.*?\})"""', _KT)
-OFF=[180,270,330,390]
+OFF=[m*30 for m in range(2,15)]  # Calculator.OFF_TIMES
 SCHEMA={"type":"object","properties":{
   "sleep":{"type":["boolean","null"]},
   "off":{"anyOf":[{"type":"string","pattern":"^[0-2][0-9]:[0-5][0-9]$"},{"type":"null"}]},
@@ -28,7 +28,7 @@ def query(port,text):
     body={"messages":msgs,"temperature":0,"max_tokens":60,"response_format":{"type":"json_schema","json_schema":{"name":"r","schema":SCHEMA,"strict":True}}}
     req=urllib.request.Request(f"http://127.0.0.1:{port}/v1/chat/completions",json.dumps(body).encode(),{"Content-Type":"application/json"})
     return json.loads(json.load(urllib.request.urlopen(req,timeout=120))["choices"][0]["message"]["content"])
-def snap(m): return min(OFF,key=lambda o:abs(o-m))
+def snap(m): return min(OFF,key=lambda o:min((o-m)%1440,(m-o)%1440))  # Calculator.snapOff
 def to_min(s):
     if not s: return None
     h,m=s.split(":"); return int(h)*60+int(m)

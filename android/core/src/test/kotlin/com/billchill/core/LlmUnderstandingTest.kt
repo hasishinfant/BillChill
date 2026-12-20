@@ -23,7 +23,7 @@ class LlmUnderstandingTest {
 
     @Test fun clampsTemperatureAndSnapsTime() {
         val c = LlmUnderstanding.parseReply("""{"sleep":null,"off":"04:10","temp":18}""")!!
-        assertEquals(24, c.minSetpoint); assertEquals(270, c.earliestOff)
+        assertEquals(24, c.minSetpoint); assertEquals(240, c.earliestOff)
         assertEquals(27, LlmUnderstanding.parseReply("""{"sleep":null,"off":null,"temp":35}""")!!.maxSetpoint)
     }
 

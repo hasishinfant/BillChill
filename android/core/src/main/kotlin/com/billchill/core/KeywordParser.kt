@@ -21,6 +21,7 @@ object KeywordParser {
 
     private val time = Regex("""\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|baje|bajey|bajne|bajke|bje|ge|varege|o'?\s?clock|oclock)?\b""")
     private val halfPast = Regex("""half past (\w+)""")
+    private val morningWord = Regex("""\b(am|subah|morning|beligge|savere|sawere)\b""")
     private val quarterPast = Regex("""quarter past (\w+)""")
     private val unitAfter = Regex("""^\s*(units?|log|people|members?|rs|rupees?|kwh|days?|din|hours?|ghante|%|percent|years?|saal|bar|baar)""")
     private val tempAfter = Regex("""^\s*(°|degrees?|deg\b|c\b|pe\b|par\b)""")
@@ -46,6 +47,8 @@ object KeywordParser {
                     var hour = h % 12
                     if (marker == "pm" || (marker.isEmpty() && false)) hour += 12
                     if (marker.isEmpty() && h in 13..24) hour = h % 24
+                    // A bedtime AC: 8 to 11 with no morning word is evening, and 12 is midnight.
+                    if (marker != "am" && marker != "pm" && h in 8..11 && !morningWord.containsMatchIn(t)) hour = h + 12
                     offMinutes = hour * 60 + (mm.ifEmpty { "0" }.toInt())
                 }
             } else if (h in 16..30 && mm.isEmpty() && tempFound == null) {
@@ -62,7 +65,7 @@ object KeywordParser {
 
         if (tempFound != null) { val v = tempFound.coerceIn(24, 27); c = c.copy(minSetpoint = v, maxSetpoint = v) }
         if (offMinutes != null) {
-            val snapped = Calculator.OFF_TIMES.minBy { kotlin.math.abs(it - offMinutes!!) }
+            val snapped = Calculator.snapOff(offMinutes!!)
             c = c.copy(earliestOff = snapped)
         } else if (morning.containsMatchIn(t)) {
             c = c.copy(earliestOff = 5 * 60 + 30)

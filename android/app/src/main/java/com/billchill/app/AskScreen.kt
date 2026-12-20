@@ -1,5 +1,6 @@
 package com.billchill.app
 
+import com.billchill.core.Calculator
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -128,15 +129,17 @@ fun AskScreen(go: (Screen) -> Unit) {
             }
             r.plans.forEachIndexed { i, p -> PlanCard(p, best = i == 0) { apply(p, scope, go) } }
             r.fallback?.let { p ->
+                val margin = Calculator.SAFETY_MARGIN.roundToInt()
                 Text(
-                    "With these wishes no plan keeps the bill free. The closest goes over by ${(-p.marginUnits).roundToInt()} units.",
+                    if (p.marginUnits < 0) "With these wishes no plan keeps the bill free. The closest goes over by ${(-p.marginUnits).roundToInt()} units."
+                    else "With these wishes the closest plan stays only ${p.marginUnits.roundToInt()} units under the limit, inside the $margin-unit safety margin.",
                     color = Over, fontSize = 14.sp,
                 )
                 r.tradeoff?.let { t ->
                     Text("To stay free: ${r.tradeoffNote}.", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     PlanCard(t, best = true) { apply(t, scope, go) }
                 }
-                Text("Or keep your wishes and go over:", fontSize = 14.sp, color = Grey)
+                Text(if (p.marginUnits < 0) "Or keep your wishes and go over:" else "Or keep your wishes with almost no room to spare:", fontSize = 14.sp, color = Grey)
                 PlanCard(p, best = false) { apply(p, scope, go) }
             }
         }

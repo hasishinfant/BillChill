@@ -20,9 +20,17 @@ class KeywordParserTest {
     @Test fun temperatureClampedToSafeRange() = assertEquals(24, KeywordParser.parse("18 degree").minSetpoint)
 
     @Test fun offTimeSnapsToSearchedTimes() =
-        assertEquals(270, KeywordParser.parse("4 baje band kar do").earliestOff)
+        assertEquals(240, KeywordParser.parse("4 baje band kar do").earliestOff)
 
     @Test fun englishOffTime() = assertEquals(390, KeywordParser.parse("turn off at 6:30 am").earliestOff)
 
     @Test fun numberWithoutOffWordIsIgnored() = assertNull(KeywordParser.parse("5 baje uthna hai").earliestOff)
+
+    @Test fun eveningHoursWithoutAmMeanTonight() {
+        assertEquals(60, KeywordParser.parse("raatri 11 ge band maadi").earliestOff)   // 23:00, nearest searched time 01:00
+        assertEquals(390, KeywordParser.parse("subah 6:30 tak chalao").earliestOff)
+        assertEquals(60, KeywordParser.parse("switch off at 12").earliestOff)          // midnight
+    }
+
+    @Test fun halfHourOffTimes() = assertEquals(150, KeywordParser.parse("2:30 baje band kar do").earliestOff)
 }

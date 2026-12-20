@@ -4,7 +4,11 @@ package com.billchill.core
 object Calculator {
     /** Plans must end the month at least this many units under the limit. */
     const val SAFETY_MARGIN = 5.0
-    val OFF_TIMES = listOf(3 * 60, 4 * 60 + 30, 5 * 60 + 30, 6 * 60 + 30)
+    /** Switch-off times the planner considers: every half hour from 01:00 to 07:00. */
+    val OFF_TIMES = (2..14).map { it * 30 }
+
+    /** The planner's off time nearest to a clock time, measured round the clock (23:00 is near 01:00). */
+    fun snapOff(minutes: Int): Int = OFF_TIMES.minBy { val d = Math.floorMod(it - minutes, 1440); minOf(d, 1440 - d) }
 
     /** Watts at a setpoint: the measured curve if there is one, else an estimate from the rating. */
     fun acWatts(setpointC: Int, curve: List<WattPoint>, ratedWatts: Double): Double {

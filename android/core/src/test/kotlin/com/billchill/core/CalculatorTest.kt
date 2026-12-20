@@ -63,7 +63,7 @@ class CalculatorTest {
         val tight = status.copy(unitsSoFar = 199.0)
         val best = Calculator.leastOverrun(tight, curve, 1500.0, bedtime, Constraints())
         assertEquals(27, best.plan.setpointC)
-        assertEquals(3 * 60, best.plan.offMinutes)
+        assertEquals(Calculator.OFF_TIMES.first(), best.plan.offMinutes)
     }
 
     @Test fun closestFreePlanGivesUpTheLeast() {
