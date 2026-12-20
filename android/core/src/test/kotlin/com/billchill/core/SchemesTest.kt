@@ -29,4 +29,9 @@ class SchemesTest {
         assertEquals(45, Household.dayOfCycle(1000, 1044, Schemes.TAMIL_NADU.cycleDays))
         assertEquals(30, Household.dayOfCycle(1000, 1044, Schemes.KARNATAKA.cycleDays))
     }
+
+    @Test fun baselineComesFromTheCeewOffSeasonMedian() {
+        assertEquals(3.15, Baseline.UNITS_PER_DAY, 0.0)
+        assertTrue(Baseline.source.url.contains("GOCHJH"))
+    }
 }

@@ -4,6 +4,7 @@ import android.content.Context
 import java.time.LocalDate
 import com.billchill.core.Reading
 import com.billchill.core.Household
+import com.billchill.core.Baseline
 import com.billchill.core.Scheme
 import com.billchill.core.Schemes
 import androidx.compose.runtime.mutableLongStateOf
@@ -42,7 +43,7 @@ object AppModel {
     var impPerKwh by mutableIntStateOf(3200)
     var bedtime by mutableIntStateOf(23 * 60)
     /** Non-AC use per day, used only until two readings a day apart let the app learn it. */
-    var baseDailyManual by mutableDoubleStateOf(2.0)
+    var baseDailyManual by mutableDoubleStateOf(Baseline.UNITS_PER_DAY)
     /** The day the meter was read for the last bill (epoch day). Day 1 of the cycle. */
     var cycleStartEpochDay by mutableLongStateOf(today())
     var cycleStartReading by mutableDoubleStateOf(0.0)
@@ -77,7 +78,7 @@ object AppModel {
     /** Starts the family's own home from setup. */
     fun setup(scheme: Scheme, cycle: Int, limit: Double, billReading: Double, daysSinceBill: Int, readingNow: Double?, usualTemp: Int, usualOff: Int, bed: Int) {
         isSample = false; setupDone = true
-        schemeId = scheme.id; cycleDays = cycle
+        schemeId = scheme.id; cycleDays = cycle; baseDailyManual = Baseline.UNITS_PER_DAY
         limitUnits = limit; cycleStartReading = billReading
         cycleStartEpochDay = today() - daysSinceBill
         readings.clear(); readingNow?.let { addReading(it) }

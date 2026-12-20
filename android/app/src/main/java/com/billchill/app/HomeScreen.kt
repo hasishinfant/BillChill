@@ -98,7 +98,7 @@ fun HomeScreen(go: (Screen) -> Unit) {
                 when {
                     AppModel.learnedBase != null -> "Everything else: $base units a day, learned from your meter readings."
                     AppModel.isSample -> "Everything else: $base units a day (sample)."
-                    else -> "Everything else: $base units a day, a guess until you scan the meter on another day."
+                    else -> "Everything else: $base units a day, the typical no-AC day in 84 UP homes (CEEW smart meters), until your own scans on two days replace it."
                 },
                 fontSize = 12.sp, color = Grey,
             )

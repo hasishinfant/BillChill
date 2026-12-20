@@ -6,17 +6,18 @@ Built solo for the iQOO Builders Cup, India Edition, Smart Living track. The pro
 
 ## The problem
 
-In Karnataka, families on the Gruha Jyothi scheme pay nothing for electricity as long as they stay under a free-unit limit of up to 200 units a month. The limit comes from each family's past usage, so a family that buys its first AC is judged against a year without one.
+Indian electricity bills punish crossing a line. In Tamil Nadu, homes are billed every two months, and up to 500 units the domestic slabs are Rs 5.10 and Rs 6.90 a unit before the government subsidy; from 501 units the rate jumps to Rs 9.10 and keeps climbing (TNERC Tariff Order No. 7 of 2026). In Karnataka, Gruha Jyothi makes the bill free up to each family's own entitlement, at most 200 units a month, and charges all of it once the family goes over.
 
-The AC is usually what pushes them over. Nobody in the house can see halfway through the month where the bill is heading, and an ordinary AC knows nothing about units or limits. Families find out when the bill arrives, when nothing is left to change.
+The AC is usually what pushes a family over the line. Nobody in the house can see halfway through the cycle where the bill is heading, and an ordinary AC knows nothing about units or limits. Families find out when the bill arrives, when nothing is left to change.
 
 ## What the prototype does today
 
-1. **Home** shows units used so far, the month-end projection and the limit.
-2. **Scan meter** reads the kWh value with the camera (ML Kit, offline). You confirm or correct it, and the app warns if the reading looks implausible.
-3. **Watt Check** counts the blinking pulse LED on the meter for 60 seconds and computes the household's real power draw: `watts = 3,600,000 × intervals ÷ (pulses per kWh × seconds)`. Results are saved as a point on your AC's cost curve. A Blink button lets you tap along if the camera can't see the LED.
-4. **Ask** takes a request in English or Hinglish, typed or spoken, such as "free bill chahiye, par neend kharab nahi honi chahiye". It turns the request into constraints (temperature, sleep mode, earliest off time), has the calculator check every candidate plan, and shows up to three that keep the month under the limit. The steps are visible, so you can see what was asked and what was calculated.
-5. **Apply** sends the chosen plan to a **simulated AC** on screen, with a beep when the command arrives.
+1. **Setup** asks where you live (Tamil Nadu, Karnataka or your own limit), which sets the billing cycle (60 or 30 days), then the meter reading on your last bill, how many days ago it was taken, and your usual AC night. A made-up sample home is there for trying the app, and is labelled wherever it shows.
+2. **Home** shows units used so far, the end-of-cycle projection and the limit. Each meter scan on a new day lets the app learn how much everything except the AC uses.
+3. **Scan meter** reads the kWh value with the camera (ML Kit, offline). You confirm or correct it, and the app warns if the reading looks implausible.
+4. **Watt Check** counts the blinking pulse LED on the meter for 60 seconds and computes the power draw: `watts = 3,600,000 × intervals ÷ (pulses per kWh × seconds)`. It counts twice, once with the AC off and once with it on, and saves the difference as the AC's own draw at that temperature, a point on its cost curve. A Blink button lets you tap along if the camera can't see the LED.
+5. **Ask** takes a request in English or Hinglish, typed or spoken, such as "free bill chahiye, par neend kharab nahi honi chahiye". It turns the request into constraints (temperature, sleep mode, earliest off time), has the calculator check every candidate plan, and shows up to three that keep the cycle under the limit. The steps are visible, so you can see what was asked and what was calculated.
+6. **Apply** sends the chosen plan to a **simulated AC** on screen, with a beep when the command arrives.
 
 The language side only chooses. Every number you see comes from the calculator, which is tested code.
 
@@ -24,7 +25,7 @@ The language side only chooses. Every number you see comes from the calculator, 
 
 | Part | State |
 |---|---|
-| Calculator: plan search, sleep ramp, month projection | Working. 64 unit tests pass across the calculator, parser, pulse detector, meter text and IR encoder |
+| Calculator: plan search, sleep ramp, end-of-cycle projection | Working. 70 unit tests pass across the calculator, parser, pulse detector, meter text and IR encoder |
 | Request understanding, English and Hinglish | Working, keyword parser. Fully correct on 191 of 198 labelled requests (96%), a set it was tuned on. On 44 fresh phrasings written afterwards it scored 86% before fixes, so expect roughly that on new requests |
 | Scan meter | Built, not yet tested on a real meter |
 | Watt Check | Built, pulse detector unit-tested on synthetic signals, not yet tested on a real meter |
@@ -35,6 +36,18 @@ The language side only chooses. Every number you see comes from the calculator, 
 | Thermal checks, ESP32 demo prop | Not built |
 
 Planned for the Final round on an iQOO 16: real IR control (`ConsumerIrManager`, with AC encoders ported from IRremoteESP8266), and an on-device model for requests the keyword parser can't read. The app talks to the AC through an `AcLink` interface, so swapping the simulator for IR does not touch the planner.
+
+## Where the numbers come from
+
+| Number | Value | Source |
+|---|---|---|
+| Tamil Nadu cycle and slab line | 60 days; 0-400, 401-500, 501-600 kWh slabs at Rs 5.10, 6.90, 9.10 (before subsidy) | [TNERC Tariff Order No. 7 of 2026, 07-12-2026](https://tnerc.tn.gov.in/Orders/files/TO-Suo-motu%20O071220261822.pdf), LT-IA Domestic. The order says domestic tariffs are partly subsidised by the state; it does not list free units, so the app does not claim any |
+| Karnataka Gruha Jyothi | 30 days; free up to the family's 2022-23 average + 10%, at most 200 units | [Deccan Herald](https://www.deccanherald.com/india/karnataka/enrolment-for-gruha-jyoti-free-power-scheme-to-start-on-june-15-karnataka-energy-minister-1225628.html). A news report: no official order was found, so the family types the entitlement printed on their bill |
+| AC energy per degree | about 6% less per °C warmer | Bureau of Energy Efficiency, via [Ministry of Power (PIB)](https://pib.gov.in/PressReleasePage.aspx?PRID=1537124). Used only until Watt Check measures the family's own AC |
+| Everything except the AC, per day | 3.15 units, until two meter scans on different days replace it | Median over 84 homes of each home's November-February daily use, [CEEW smart-meter data](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/GOCHJH), Mathura and Bareilly (UP), 2019-21. Summer months run near 10 units a day in the same homes. Recompute with `tools/ceew_baseline.py`. These are UP homes, not Tamil Nadu ones; no public Tamil Nadu or Karnataka household dataset was found |
+| AC rated draw | 2,200 W for a 2-ton split | A starting value; Watt Check replaces it with a measurement |
+
+No model is trained on this data. The plan comes from arithmetic on the family's own meter, and the public numbers above are only where it starts.
 
 ## Why a phone, and why on-device
 
@@ -52,7 +65,7 @@ Needs Android Studio (or JDK 17+ and the Android SDK, API 37) and an Android 12+
 
 ```
 cd android
-./gradlew :ir:test :core:test   # 64 tests
+./gradlew :ir:test :core:test   # 70 tests
 ./gradlew :app:assembleDebug    # app/build/outputs/apk/debug/app-debug.apk
 ```
 
@@ -62,9 +75,10 @@ A debug APK is also attached to the latest GitHub Release, once published.
 
 ```
 android/ir     Hitachi AC1 IR encoder, ported from IRremoteESP8266 (LGPL-2.1), own module
-android/core   calculator, parser, pulse detector, meter text, AcLink (pure Kotlin, tested)
-android/app    Compose app: home, scan, Watt Check, ask, simulated AC, settings
+android/core   calculator, parser, schemes and sources, pulse detector, meter text, AcLink (pure Kotlin, tested)
+android/app    Compose app: setup, home, scan, Watt Check, ask, simulated AC, settings
 tools/eval_llm.py  scores a local language model against the request sets
+tools/ceew_baseline.py  recomputes the non-AC daily use from CEEW smart-meter data
 PRD.md         problem, users, targets, constraints, business
 DESIGN.md      architecture, calculator, Watt Check, agent, test plan
 NOTICE.md      third-party code and licences

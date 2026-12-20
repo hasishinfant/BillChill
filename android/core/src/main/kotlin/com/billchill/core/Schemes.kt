@@ -33,7 +33,7 @@ object Schemes {
     val TAMIL_NADU = Scheme(
         id = "tn", name = "Tamil Nadu · TNPDCL", cycleDays = 60, defaultLimit = 500.0, limitWord = "units",
         note = "Billed every two months. Up to 500 units the slabs are Rs 5.10 and 6.90 a unit before the government subsidy; " +
-            "from 501 units they jump to Rs 9.10 and up, and the subsidy for low slabs shrinks. Stay at or under 500.",
+            "from 501 units they jump to Rs 9.10 and up. Stay at or under 500.",
         sources = listOf(
             Source("TNERC Tariff Order No. 7 of 2026 (07-12-2026), LT-IA Domestic bi-monthly slabs: 0-400, 401-500, 501-600 kWh",
                 "https://tnerc.tn.gov.in/Orders/files/TO-Suo-motu%20O071220261822.pdf", "2026-12-20"),
@@ -49,4 +49,18 @@ object Schemes {
     val all = listOf(TAMIL_NADU, KARNATAKA, OTHER)
 
     fun byId(id: String?): Scheme = all.firstOrNull { it.id == id } ?: KARNATAKA
+}
+
+/** The starting guess for "everything except the AC", used only until the family's own readings replace it. */
+object Baseline {
+    /**
+     * Median of 84 homes' median daily use in November to February, when they run no cooling:
+     * CEEW smart-meter data, Mathura and Bareilly (Uttar Pradesh), 2019-2021. Summer months run near 10.
+     * Recompute with tools/ceew_baseline.py.
+     */
+    const val UNITS_PER_DAY = 3.15
+    val source = Source(
+        "CEEW smart-meter data, 84 homes in Mathura and Bareilly (UP), 2019-21: median daily use Nov-Feb",
+        "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/GOCHJH", "2026-12-20",
+    )
 }
