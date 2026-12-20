@@ -4,8 +4,6 @@
 
 Built solo by Hasish Infant for the iQOO Builders Cup, India Edition (Smart Living track). Native Android, fully offline, tested on a Samsung Galaxy M35.
 
-**▶ [Watch the 1:40 live demo](docs/demo/BillChill-demo.mp4)**: the real app on a Galaxy M35, from launch to the AC, with no edits to the app.
-
 [![BillChill live demo, 1:40](docs/demo/demo-thumbnail.jpg)](docs/demo/BillChill-demo.mp4)
 
 [Live demo video](docs/demo/BillChill-demo.mp4) · [Download the prototype APK](https://github.com/hasishinfant/reskill/releases/tag/v0.1-prototype) · [Architecture](#architecture) · [What is real and what is not](#what-is-real-and-what-is-not) · [The numbers](#the-numbers)
