@@ -43,7 +43,7 @@ object Agent {
         val note = tradeoff?.let { givenUp(it, c) } ?: ""
         if (plans.isEmpty()) steps += Step(
             "relax_wishes",
-            if (tradeoff != null) "smallest change that keeps the bill free: $note" else "even with no wishes, no plan keeps the bill free",
+            if (tradeoff != null) "smallest change that ${m.scheme.goal}: $note" else "even with no wishes, no plan ${m.scheme.goal}",
         )
         return AgentResult(steps, pickVaried(plans), fallback, by, tradeoff, note)
     }

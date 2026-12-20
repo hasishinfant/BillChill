@@ -132,12 +132,12 @@ fun AskScreen(go: (Screen) -> Unit) {
             r.fallback?.let { p ->
                 val margin = Calculator.SAFETY_MARGIN.roundToInt()
                 Text(
-                    if (p.marginUnits < 0) "With these wishes no plan keeps the bill free. The closest goes over by ${(-p.marginUnits).roundToInt()} units."
+                    if (p.marginUnits < 0) "With these wishes no plan ${AppModel.scheme.goal}. The closest goes over by ${(-p.marginUnits).roundToInt()} units."
                     else "With these wishes the closest plan stays only ${p.marginUnits.roundToInt()} units under the limit, inside the $margin-unit safety margin.",
                     color = Over, fontSize = 14.sp,
                 )
                 r.tradeoff?.let { t ->
-                    Text("To stay free: ${r.tradeoffNote}.", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text("${AppModel.scheme.goalShort}: ${r.tradeoffNote}.", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     PlanCard(t, best = true) { apply(t, scope, go) }
                 }
                 Text(if (p.marginUnits < 0) "Or keep your wishes and go over:" else "Or keep your wishes with almost no room to spare:", fontSize = 14.sp, color = Grey)

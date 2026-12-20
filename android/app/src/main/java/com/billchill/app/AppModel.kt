@@ -150,6 +150,8 @@ object AppModel {
             cycleStartEpochDay = today() - (p.getInt("day", 14) - 1)
             addReading(p.getFloat("latest", cycleStartReading.toFloat()).toDouble())
         }
+        // The sample is rebuilt on every start, so its day and numbers never drift or go stale.
+        if (isSample) loadSample()
     }
 
     fun save(ctx: Context) {

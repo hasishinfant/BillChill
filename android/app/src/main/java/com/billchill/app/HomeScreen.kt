@@ -85,7 +85,7 @@ fun HomeScreen(go: (Screen) -> Unit) {
                 color = if (habitEnd > AppModel.limitUnits) Over else Safe,
             )
             if (habitEnd > AppModel.limitUnits) Text(
-                "That is ${(habitEnd - AppModel.limitUnits).roundToInt()} units over. The free bill is gone.",
+                "That is ${(habitEnd - AppModel.limitUnits).roundToInt()} units over. ${AppModel.scheme.overNote}".trim(),
                 fontSize = 13.sp, color = Ink,
             )
             Text(
@@ -97,7 +97,7 @@ fun HomeScreen(go: (Screen) -> Unit) {
             Text(
                 when {
                     AppModel.learnedBase != null -> "Everything else: $base units a day, learned from your meter readings."
-                    AppModel.isSample -> "Everything else: $base units a day (sample, the CEEW figure)."
+                    AppModel.isSample -> "Everything else: $base units a day (sample, from the CEEW figure)."
                     else -> "Everything else: $base units a day, the typical no-AC day in 84 UP homes (CEEW smart meters), until your own scans on two days replace it."
                 },
                 fontSize = 12.sp, color = Grey,

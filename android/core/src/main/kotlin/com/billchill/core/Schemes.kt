@@ -17,6 +17,12 @@ data class Scheme(
     /** One line on why the limit matters, shown in setup. */
     val note: String,
     val sources: List<Source>,
+    /** What a good plan does, after "a plan that": "keeps the bill free". */
+    val goal: String = "stays under the limit",
+    /** Heading for the smallest change that reaches the goal. */
+    val goalShort: String = "To stay under",
+    /** One sentence on what going over costs; empty when the app cannot say. */
+    val overNote: String = "",
 )
 
 object Schemes {
@@ -28,6 +34,7 @@ object Schemes {
             Source("Gruha Jyothi rule: 2022-23 average + 10%, capped at 200 units a month (news report; no official order found)",
                 "https://www.deccanherald.com/india/karnataka/enrolment-for-gruha-jyoti-free-power-scheme-to-start-on-june-15-karnataka-energy-minister-1225628.html", "2026-12-20"),
         ),
+        goal = "keeps the bill free", goalShort = "To stay free", overNote = "The free bill is gone.",
     )
 
     val TAMIL_NADU = Scheme(
@@ -38,6 +45,7 @@ object Schemes {
             Source("TNERC Tariff Order No. 7 of 2026 (07-12-2026), LT-IA Domestic bi-monthly slabs: 0-400, 401-500, 501-600 kWh",
                 "https://tnerc.tn.gov.in/Orders/files/TO-Suo-motu%20O071220261822.pdf", "2026-12-20"),
         ),
+        overNote = "Past 500, each unit is billed at Rs 9.10 or more.",
     )
 
     val OTHER = Scheme(
