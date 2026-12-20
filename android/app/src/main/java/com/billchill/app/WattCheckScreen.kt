@@ -52,6 +52,8 @@ fun WattCheckScreen(go: (Screen) -> Unit) {
     val ctx = LocalContext.current
     val camera = rememberCameraPermission()
     var setpoint by remember { mutableIntStateOf(24) }
+    // The meter sees the whole house, so measure with the AC off first, then on; the AC is the difference.
+    var acOn by remember { mutableStateOf(AppModel.houseWatts != null) }
     var running by remember { mutableStateOf(false) }
     var startedAt by remember { mutableLongStateOf(0L) }
     var now by remember { mutableLongStateOf(0L) }
@@ -100,12 +102,22 @@ fun WattCheckScreen(go: (Screen) -> Unit) {
         Label("Watt Check")
         Title("What does your AC really use?")
         Text(
-            "1. Set the AC to the temperature below with its remote and wait a few minutes.\n" +
+            "The meter's LED counts the whole house, so this takes two counts: first with the AC off, then with it on. " +
+                "Keep other big things (geyser, iron, pump) off for both.\n" +
+                "1. " + (if (acOn) "Set the AC to the temperature below with its remote and wait 5 minutes." else "Switch the AC off.") + "\n" +
                 "2. Hold the phone at the meter with the blinking LED inside the circle.\n" +
                 "3. Press Start. The camera counts the blinks for $COUNT_SECONDS seconds.",
             color = Grey, fontSize = 14.sp,
         )
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            val pick = { on: Boolean -> acOn = on; startedAt = 0L; watts = null; blinks = 0 }
+            if (acOn) OutlinedButton(onClick = { pick(false) }, enabled = !running) { Text("1. AC off", color = Ink) }
+            else Button(onClick = {}, colors = ButtonDefaults.buttonColors(containerColor = Ink)) { Text("1. AC off") }
+            if (!acOn) OutlinedButton(onClick = { pick(true) }, enabled = !running && AppModel.houseWatts != null) { Text("2. AC on", color = Ink) }
+            else Button(onClick = {}, colors = ButtonDefaults.buttonColors(containerColor = Ink)) { Text("2. AC on") }
+        }
+        AppModel.houseWatts?.let { Text("Rest of the house (AC off): ${it.toInt()} W", color = Grey, fontSize = 13.sp) }
+        if (acOn) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             OutlinedButton(onClick = { if (setpoint > 16) setpoint-- }) { Text("−", color = Ink) }
             Text("AC at $setpoint°C", fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
             OutlinedButton(onClick = { if (setpoint < 30) setpoint++ }) { Text("+", color = Ink) }
@@ -135,9 +147,14 @@ fun WattCheckScreen(go: (Screen) -> Unit) {
                 Column(Modifier.weight(1f)) { Label("Blinks"); Text("$blinks", fontSize = 30.sp, fontWeight = FontWeight.SemiBold) }
                 Column(Modifier.weight(1f)) { Label("Time"); Text("${elapsed.coerceAtMost(COUNT_SECONDS.toLong())} s", fontSize = 30.sp, fontWeight = FontWeight.SemiBold) }
                 Column(Modifier.weight(1.3f)) {
-                    Label("AC power")
+                    Label("Whole house")
                     Text(watts?.let { "${it.roundToInt()} W" } ?: "—", fontSize = 30.sp, fontWeight = FontWeight.SemiBold, color = Safe)
                 }
+            }
+            val house = AppModel.houseWatts
+            if (acOn && house != null) watts?.let {
+                Text("AC alone: ${(it - house).coerceAtLeast(0.0).roundToInt()} W  (${it.roundToInt()} − ${house.roundToInt()} with the AC off)",
+                    fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
             }
             Text("Meter constant: ${AppModel.impPerKwh} imp/kWh (change in Settings)", color = Grey, fontSize = 12.sp)
         }
@@ -151,9 +168,20 @@ fun WattCheckScreen(go: (Screen) -> Unit) {
                 colors = ButtonDefaults.buttonColors(containerColor = Ink),
             ) { Text(if (startedAt == 0L) "Start" else "Count again") }
             OutlinedButton(
-                onClick = { running = false; watts?.let { AppModel.addWattPoint(WattPoint(setpoint, it)); AppModel.save(ctx); go(Screen.Home) } },
+                onClick = {
+                    running = false
+                    val w = watts ?: return@OutlinedButton
+                    if (!acOn) {
+                        AppModel.houseWatts = w; AppModel.save(ctx)
+                        acOn = true; startedAt = 0L; watts = null; blinks = 0
+                    } else {
+                        val house = AppModel.houseWatts ?: return@OutlinedButton
+                        AppModel.addWattPoint(WattPoint(setpoint, (w - house).coerceAtLeast(0.0)))
+                        AppModel.save(ctx); go(Screen.Home)
+                    }
+                },
                 enabled = watts != null && !running, modifier = Modifier.weight(1f).height(50.dp),
-            ) { Text("Save $setpoint°C", color = Ink) }
+            ) { Text(if (acOn) "Save AC at $setpoint°C" else "Save AC-off count", color = Ink) }
         }
         // Fallback when the camera can't see the LED: tap on each blink.
         Panel {

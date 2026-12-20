@@ -45,6 +45,8 @@ object AppModel {
     var habitSetpoint by mutableIntStateOf(18)
     var habitOff by mutableIntStateOf(6 * 60 + 30)
     val curve = mutableStateListOf<WattPoint>()
+    /** The whole house with the AC off, from Watt Check. AC watts are measured on top of this. */
+    var houseWatts by mutableStateOf<Double?>(null)
     var lastPlan by mutableStateOf<PlanResult?>(null)
 
     fun today() = LocalDate.now().toEpochDay()
@@ -83,7 +85,7 @@ object AppModel {
         cycleStartEpochDay = today() - 13; cycleStartReading = 12000.0
         readings.clear(); addReading(12100.0)
         habitSetpoint = 18; habitOff = 6 * 60 + 30
-        curve.clear(); lastPlan = null
+        curve.clear(); houseWatts = null; lastPlan = null
     }
 
     /** The phone's IR blaster if it has one, otherwise the on-screen simulation. */
@@ -118,6 +120,7 @@ object AppModel {
         cycleStartReading = p.getFloat("start", cycleStartReading.toFloat()).toDouble()
         habitSetpoint = p.getInt("habitT", habitSetpoint)
         habitOff = p.getInt("habitOff", habitOff)
+        houseWatts = p.getFloat("houseW", -1f).takeIf { it >= 0 }?.toDouble()
         curve.clear()
         p.getString("curve", "")!!.split(';').filter { it.contains(':') }.forEach {
             val (t, w) = it.split(':'); curve.add(WattPoint(t.toInt(), w.toDouble()))
@@ -146,6 +149,7 @@ object AppModel {
             .putFloat("start", cycleStartReading.toFloat())
             .putString("readings", readings.joinToString(";") { "${it.epochDay}:${it.kwh}" })
             .putInt("habitT", habitSetpoint).putInt("habitOff", habitOff)
+            .putFloat("houseW", houseWatts?.toFloat() ?: -1f)
             .putString("curve", curve.joinToString(";") { "${it.setpointC}:${it.watts}" })
             .apply()
     }
