@@ -57,7 +57,9 @@ Install: download the APK from the [release](https://github.com/hasishinfant/res
 
 ## Architecture
 
-![BillChill architecture: sense, understand, decide, act, all on the phone](docs/img/architecture.svg)
+![BillChill architecture: hardware, the :app, :core and :ir modules, and the data flow between them](docs/img/architecture.svg)
+
+The source is [docs/architecture.drawio](docs/architecture.drawio): open it in [draw.io](https://app.diagrams.net) to edit it.
 
 The app is three Gradle modules:
 
@@ -163,7 +165,7 @@ android/core   calculator, schemes and sources, money, parser, pulse detector, m
 android/ir     Hitachi AC1 IR encoder, ported from IRremoteESP8266 (LGPL-2.1), own module
 android/app    Compose app: setup, home, scan, Watt Check, ask, AC remote, settings, bedtime nudge
 tools/         eval_llm.py (scores a local model on the request sets), ceew_baseline.py, README image scripts
-docs/img/      user flow and architecture images
+docs/          architecture.drawio (editable diagram); img/ with the user flow and architecture images
 PRD.md         problem, users, market, what families said, business
 DESIGN.md      architecture, calculator, Watt Check, agent, test plan
 NOTICE.md      third-party code and licences

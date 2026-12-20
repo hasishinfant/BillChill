@@ -1,152 +1,188 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1C1D21"/></marker></defs>
-<rect width="1600" height="1040" fill="#ECEDF0"/>
-<text x="40" y="52" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" font-weight="bold" fill="#1C1D21" text-anchor="start">BillChill architecture: everything runs on the phone</text>
-<text x="40" y="82" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="normal" fill="#5E6168" text-anchor="start">Sense with the phone's hardware, understand the request, let tested arithmetic decide, then act. Solid = built and checked on a Galaxy M35. Dashed = built, not yet proven on hardware.</text>
-<text x="40" y="128" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1C1D21" text-anchor="start">1 · SENSE</text>
-<text x="142.5" y="128" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#5E6168" text-anchor="start">phone hardware</text>
-<text x="430" y="128" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1C1D21" text-anchor="start">2 · UNDERSTAND</text>
-<text x="585.0" y="128" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#5E6168" text-anchor="start">turn signals into facts</text>
-<text x="830" y="128" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#F59A28" text-anchor="start">3 · DECIDE</text>
-<text x="943.0" y="128" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#5E6168" text-anchor="start">tested arithmetic, no model</text>
-<text x="1230" y="128" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1C1D21" text-anchor="start">4 · ACT</text>
-<text x="1311.5" y="128" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#5E6168" text-anchor="start">what the family sees and hears</text>
-<rect x="40" y="150" width="330" height="112" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
-<text x="56" y="178" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Camera → ML Kit OCR</text>
-<text x="356" y="178" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#5E6168" text-anchor="end">CameraX</text>
-<text x="56" y="200" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Scan meter: reads the kWh digits,</text>
-<text x="56" y="219" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">offline. MeterText picks the number;</text>
-<text x="56" y="238" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">far-from-last readings are flagged.</text>
-<rect x="40" y="290" width="330" height="112" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
-<text x="56" y="318" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Camera → PulseDetector</text>
-<text x="356" y="318" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#5E6168" text-anchor="end">CameraX</text>
-<text x="56" y="340" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Watt Check: counts the meter's LED</text>
-<text x="56" y="359" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">blinks for 60 s, AC off then AC on.</text>
-<text x="56" y="378" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Tap-on-blink fallback.</text>
-<rect x="40" y="430" width="330" height="112" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
-<text x="56" y="458" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Microphone → speech to text</text>
-<text x="56" y="480" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Android SpeechRecognizer, on-device</text>
-<text x="56" y="499" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">recognizer when the phone has one.</text>
-<rect x="40" y="570" width="330" height="112" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
-<text x="56" y="598" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Keyboard and example chips</text>
-<text x="56" y="620" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">"Free bill chahiye, par neend kharab</text>
-<text x="56" y="639" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">nahi" · "Amma ku kulirudhu" ·</text>
-<text x="56" y="658" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">"4 gantege off maadi"</text>
-<rect x="40" y="710" width="330" height="112" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
-<text x="56" y="738" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">AlarmManager at bedtime</text>
-<text x="56" y="760" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">15 minutes before bed, and again</text>
-<text x="56" y="779" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">after a reboot too.</text>
-<rect x="430" y="150" width="330" height="112" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
-<text x="446" y="178" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Household</text>
-<text x="446" y="200" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Meter readings → units used so far,</text>
-<text x="446" y="219" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">day of cycle, and everything-else</text>
-<text x="446" y="238" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">per day (CEEW 3.15 until learned).</text>
-<rect x="430" y="290" width="330" height="112" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
-<text x="446" y="318" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">AC cost curve</text>
-<text x="446" y="340" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Watts at each °C from Watt Check.</text>
-<text x="446" y="359" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Rated power and BEE's 6% per °C</text>
-<text x="446" y="378" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">fill in until it is measured.</text>
-<rect x="430" y="430" width="330" height="246" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
-<text x="446" y="458" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">KeywordParser → Constraints</text>
-<text x="446" y="480" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">English, Hinglish, Tamil-English,</text>
-<text x="446" y="499" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Kannada-English. Out comes:</text>
-<text x="446" y="518" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">temperature range · sleep mode ·</text>
-<text x="446" y="537" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">off time ("off at 4" = exactly 04:00,</text>
-<text x="446" y="556" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">"till morning" = at least 05:30).</text>
-<text x="446" y="575" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start"></text>
-<text x="446" y="594" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">96% of 198 tuned requests, 97% of 44</text>
-<text x="446" y="613" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">fresh ones. Tamil-English: 60% on fresh</text>
-<text x="446" y="632" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">phrasings before fixes, 100% after.</text>
-<rect x="430" y="710" width="330" height="112" rx="16" fill="#FFFFFF" stroke="#9A9DA4" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="446" y="738" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Qwen2.5 0.5B via MediaPipe</text>
-<text x="746" y="738" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#5E6168" text-anchor="end">CHECK ONLY</text>
-<text x="446" y="760" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Optional, imported in Settings. Reads</text>
-<text x="446" y="779" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">the same request and only checks the</text>
-<text x="446" y="798" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">parser (36% alone vs parser 96%).</text>
-<rect x="820" y="140" width="350" height="692" rx="22" fill="#FFE2BC" stroke="#F59A28" stroke-width="2"/>
-<rect x="830" y="150.0" width="330" height="157.5" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
-<text x="846" y="178.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Schemes</text>
-<text x="846" y="200.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Karnataka Gruha Jyothi (30 days, own</text>
-<text x="846" y="219.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">entitlement ≤ 200), Tamil Nadu (60 days,</text>
-<text x="846" y="238.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">500-unit cliff), or your own limit.</text>
-<text x="846" y="257.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Each rule carries its source.</text>
-<rect x="830" y="321.5" width="330" height="157.5" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
-<text x="846" y="349.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Calculator</text>
-<text x="846" y="371.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Tries every plan: 24-27 °C × sleep ramp</text>
-<text x="846" y="390.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">× 13 off times. Keeps those 5+ units</text>
-<text x="846" y="409.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">under the limit, or the smallest change.</text>
-<text x="846" y="428.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Every number on screen comes from here.</text>
-<rect x="830" y="493.0" width="330" height="157.5" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
-<text x="846" y="521.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Money</text>
-<text x="846" y="543.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">TNERC slab rates and free units; your</text>
-<text x="846" y="562.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">own price in Karnataka. Crossing day,</text>
-<text x="846" y="581.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">rupees saved, tonight's unit budget.</text>
-<text x="846" y="600.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">TN: 500 → 501 units costs about ₹504 more.</text>
-<rect x="830" y="664.5" width="330" height="157.5" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
-<text x="846" y="692.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">PlanWords</text>
-<text x="846" y="714.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Says the plan back in the request's</text>
-<text x="846" y="733.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">language: Tamil, Kannada, Hindi or</text>
-<text x="846" y="752.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">English script. Read aloud speaks the</text>
-<text x="846" y="771.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">same words with the phone's own voice.</text>
-<rect x="1230" y="150" width="330" height="112" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
-<text x="1246" y="178" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Remote-style screens</text>
-<text x="1546" y="178" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#5E6168" text-anchor="end">COMPOSE</text>
-<text x="1246" y="200" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Compose: Home LCD with units and</text>
-<text x="1246" y="219" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">crossing day, Ask with checked plans,</text>
-<text x="1246" y="238" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">AC remote, Scan, Watt Check, Settings.</text>
-<rect x="1230" y="290" width="330" height="112" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
-<text x="1246" y="318" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">AcLink → simulated AC</text>
-<text x="1246" y="340" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Today: SimulatedAcLink on screen,</text>
-<text x="1246" y="359" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">with a beep (the M35 has no IR).</text>
-<text x="1246" y="378" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Same interface for real IR below.</text>
-<rect x="1230" y="430" width="330" height="112" rx="16" fill="#FFFFFF" stroke="#9A9DA4" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="1246" y="458" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">IrAcLink → real AC over IR</text>
-<text x="1246" y="480" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Hitachi AC1 encoder (:ir, LGPL port,</text>
-<text x="1246" y="499" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">byte-checked) → ConsumerIrManager.</text>
-<text x="1246" y="518" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Not yet tried on a real AC (iQOO 16).</text>
-<rect x="1230" y="570" width="330" height="112" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
-<text x="1246" y="598" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Read aloud and share</text>
-<text x="1246" y="620" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">TextToSpeech in the request's language;</text>
-<text x="1246" y="639" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">Share sends the plan to whoever holds</text>
-<text x="1246" y="658" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">the remote (WhatsApp).</text>
-<rect x="1230" y="710" width="330" height="112" rx="16" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
-<text x="1246" y="738" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1C1D21" text-anchor="start">Bedtime notification</text>
-<text x="1246" y="760" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">"Tonight: 24°C, sleep mode, off 04:30"</text>
-<text x="1246" y="779" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">with an Apply button: the plan reaches</text>
-<text x="1246" y="798" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#5E6168" text-anchor="start">the AC without opening the app.</text>
-<line x1="374" y1="206.0" x2="424" y2="206.0" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
-<line x1="374" y1="346.0" x2="424" y2="346.0" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
-<line x1="374" y1="486.0" x2="424" y2="486.0" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
-<text x="399.0" y="479.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#5E6168" text-anchor="middle">text</text>
-<line x1="374" y1="626.0" x2="424" y2="626.0" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
-<text x="399.0" y="619.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#5E6168" text-anchor="middle">text</text>
-<line x1="595.0" y1="684" x2="595.0" y2="704" stroke="#1C1D21" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
-<line x1="764" y1="206.0" x2="814" y2="206.0" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
-<text x="789.0" y="199.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#5E6168" text-anchor="middle">units</text>
-<line x1="764" y1="346.0" x2="814" y2="346.0" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
-<text x="789.0" y="339.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#5E6168" text-anchor="middle">W/°C</text>
-<line x1="764" y1="542" x2="814" y2="542" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
-<text x="789.0" y="535" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#5E6168" text-anchor="middle">wishes</text>
-<line x1="764" y1="766.0" x2="814" y2="766.0" stroke="#1C1D21" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
-<text x="789.0" y="759.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#5E6168" text-anchor="middle">agrees?</text>
-<path d="M205.0,824 V852 H800 V802 H814" fill="none" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
-<text x="435.0" y="846" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#5E6168" text-anchor="middle">tonight's plan, computed in the background</text>
-<line x1="1174" y1="206.0" x2="1224" y2="206.0" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
-<line x1="1174" y1="346.0" x2="1224" y2="346.0" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
-<line x1="1174" y1="626.0" x2="1224" y2="626.0" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
-<line x1="1174" y1="766.0" x2="1224" y2="766.0" stroke="#1C1D21" stroke-width="2" marker-end="url(#a)"/>
-<line x1="1174" y1="486.0" x2="1224" y2="486.0" stroke="#1C1D21" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
-<rect x="40" y="900" width="1520" height="104" rx="18" fill="#1C1D21"/>
-<text x="64" y="934" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#FFB653" text-anchor="start">No INTERNET permission</text>
-<text x="64" y="959" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#E4E5E8" text-anchor="start">Readings show when a home is empty, so</text>
-<text x="64" y="979" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#E4E5E8" text-anchor="start">nothing leaves the phone.</text>
-<text x="446" y="934" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#FFB653" text-anchor="start">Stored on the phone</text>
-<text x="446" y="959" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#E4E5E8" text-anchor="start">SharedPreferences: setup, readings,</text>
-<text x="446" y="979" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#E4E5E8" text-anchor="start">the AC cost curve, the bedtime switch.</text>
-<text x="828" y="934" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#FFB653" text-anchor="start">Public numbers, cited</text>
-<text x="828" y="959" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#E4E5E8" text-anchor="start">TNERC tariff order, Gruha Jyothi rule,</text>
-<text x="828" y="979" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#E4E5E8" text-anchor="start">BEE (6%/°C), CEEW smart-meter data.</text>
-<text x="1210" y="934" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#FFB653" text-anchor="start">Language picks, maths decides</text>
-<text x="1210" y="959" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#E4E5E8" text-anchor="start">No number on screen comes from a model;</text>
-<text x="1210" y="979" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="normal" fill="#E4E5E8" text-anchor="start">every one comes from tested code.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="860" viewBox="0 0 1520 860" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 L3,5 z" fill="#000"/></marker></defs>
+<rect width="1520" height="860" fill="#ffffff"/>
+<rect x="200" y="62" width="1135" height="700" rx="12" fill="#f5f5f5" stroke="#666666" stroke-width="1"/>
+<text x="212" y="84" font-size="13" font-weight="bold" fill="#000" text-anchor="start">Android phone  ·  Galaxy M35 (tested), iQOO 16 (IR)  ·  no INTERNET permission</text>
+<rect x="215" y="95" width="1105" height="90" fill="#fff2cc" stroke="#d6b656"/>
+<line x1="243" y1="95" x2="243" y2="185" stroke="#d6b656"/>
+<text x="233" y="140.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle" transform="rotate(-90 233 140.0)" dominant-baseline="middle">Hardware</text>
+<rect x="215" y="195" width="1105" height="210" fill="#dae8fc" stroke="#6c8ebf"/>
+<line x1="243" y1="195" x2="243" y2="405" stroke="#6c8ebf"/>
+<text x="233" y="300.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle" transform="rotate(-90 233 300.0)" dominant-baseline="middle">:app  ·  Compose</text>
+<rect x="215" y="415" width="1105" height="250" fill="#d5e8d4" stroke="#82b366"/>
+<line x1="243" y1="415" x2="243" y2="665" stroke="#82b366"/>
+<text x="233" y="540.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle" transform="rotate(-90 233 540.0)" dominant-baseline="middle">:core  ·  pure Kotlin  ·  87 tests</text>
+<rect x="215" y="675" width="1105" height="70" fill="#e1d5e7" stroke="#9673a6"/>
+<line x1="243" y1="675" x2="243" y2="745" stroke="#9673a6"/>
+<text x="233" y="710.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle" transform="rotate(-90 233 710.0)" dominant-baseline="middle">:ir  ·  LGPL</text>
+<rect x="30" y="108" width="135" height="60" rx="7" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="97.5" y="134.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">Electricity meter</text>
+<text x="97.5" y="149.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">kWh display, pulse LED</text>
+<circle cx="95.0" cy="370" r="10" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<path d="M95.0,380 V410 M75,390 H115 M95.0,410 L77,435 M95.0,410 L113,435" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="95.0" y="454" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">Family</text>
+<rect x="1360" y="108" width="135" height="60" rx="7" fill="#f5f5f5" stroke="#666666" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="1427.5" y="134.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">Air conditioner</text>
+<text x="1427.5" y="149.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">York 2-ton</text>
+<path d="M1390,677 C1360,677 1360,645 1388,645 C1390,621 1430,619 1438,637 C1460,621 1488,637 1478,655 C1500,663 1488,681 1468,677 Z" fill="#f8cecc" stroke="#b85450" stroke-width="1.2"/>
+<path d="M1412,639 L1444,671 M1444,639 L1412,671" stroke="#b85450" stroke-width="3"/>
+<text x="1425.5" y="695" font-size="11" font-weight="bold" fill="#b85450" text-anchor="middle">Internet: not used</text>
+<rect x="253" y="115" width="248" height="46" rx="7" fill="#ffffff" stroke="#d6b656" stroke-width="1.2"/>
+<text x="377.0" y="134.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">Camera</text>
+<text x="377.0" y="149.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">CameraX</text>
+<rect x="517" y="115" width="116" height="46" rx="7" fill="#ffffff" stroke="#d6b656" stroke-width="1.2"/>
+<text x="575.0" y="134.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">Microphone</text>
+<text x="575.0" y="149.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">SpeechRecognizer</text>
+<rect x="913" y="115" width="116" height="46" rx="7" fill="#ffffff" stroke="#d6b656" stroke-width="1.2"/>
+<text x="971.0" y="134.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">Speaker</text>
+<text x="971.0" y="149.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">TextToSpeech</text>
+<rect x="1045" y="115" width="116" height="46" rx="7" fill="#ffffff" stroke="#d6b656" stroke-width="1.2"/>
+<text x="1103.0" y="134.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">Alarm + notification</text>
+<text x="1103.0" y="149.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">AlarmManager</text>
+<rect x="1177" y="115" width="116" height="46" rx="7" fill="#ffffff" stroke="#d6b656" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="1235.0" y="134.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">IR blaster</text>
+<text x="1235.0" y="149.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">ConsumerIrManager</text>
+<rect x="253" y="213" width="116" height="46" rx="7" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="311.0" y="232.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">Scan meter</text>
+<text x="311.0" y="247.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">ScanScreen</text>
+<rect x="385" y="213" width="116" height="46" rx="7" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="443.0" y="232.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">Watt Check</text>
+<text x="443.0" y="247.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">WattCheckScreen</text>
+<rect x="517" y="213" width="116" height="46" rx="7" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="575.0" y="232.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">Ask</text>
+<text x="575.0" y="247.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">AskScreen + Agent</text>
+<rect x="1177" y="213" width="116" height="46" rx="7" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="1235.0" y="232.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">Setup, Settings</text>
+<text x="1235.0" y="247.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">state, price, limit</text>
+<rect x="781" y="213" width="116" height="46" rx="7" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="839.0" y="232.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">Home</text>
+<text x="839.0" y="247.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">HomeScreen</text>
+<rect x="913" y="213" width="116" height="46" rx="7" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="971.0" y="232.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">AC remote</text>
+<text x="971.0" y="247.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">AcScreen</text>
+<rect x="1045" y="213" width="116" height="46" rx="7" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="1103.0" y="232.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">Bedtime nudge</text>
+<text x="1103.0" y="247.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">BedtimeReceiver</text>
+<rect x="253" y="320" width="116" height="46" rx="7" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="311.0" y="339.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">ML Kit OCR</text>
+<text x="311.0" y="354.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">text-recognition</text>
+<rect x="649" y="320" width="116" height="46" rx="7" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="707.0" y="339.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">Qwen2.5 0.5B</text>
+<text x="707.0" y="354.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">MediaPipe · check only</text>
+<path d="M1185,320 A50.0,8 0 0 1 1285,320 V366 A50.0,8 0 0 1 1185,366 Z" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.2"/>
+<path d="M1185,320 A50.0,8 0 0 0 1285,320" fill="none" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="1235.0" y="347.0" font-size="11" font-weight="bold" fill="#000" text-anchor="middle">Shared</text>
+<text x="1235.0" y="361.0" font-size="11" font-weight="bold" fill="#000" text-anchor="middle">Preferences</text>
+<rect x="253" y="440" width="116" height="46" rx="7" fill="#ffffff" stroke="#82b366" stroke-width="1.2"/>
+<text x="311.0" y="459.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">MeterText</text>
+<text x="311.0" y="474.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">picks the kWh</text>
+<rect x="385" y="440" width="116" height="46" rx="7" fill="#ffffff" stroke="#82b366" stroke-width="1.2"/>
+<text x="443.0" y="459.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">PulseDetector</text>
+<text x="443.0" y="474.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">blinks → watts</text>
+<rect x="517" y="440" width="116" height="46" rx="7" fill="#ffffff" stroke="#82b366" stroke-width="1.2"/>
+<text x="575.0" y="459.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">KeywordParser</text>
+<text x="575.0" y="474.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">EN · HI · TA · KN</text>
+<rect x="781" y="440" width="116" height="136" rx="7" fill="#ffffff" stroke="#82b366" stroke-width="1.2"/>
+<text x="839.0" y="490.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">Calculator</text>
+<text x="839.0" y="505.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">searchPlans</text>
+<text x="839.0" y="519.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">project</text>
+<text x="839.0" y="533.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">closestFreePlan</text>
+<rect x="913" y="440" width="116" height="46" rx="7" fill="#ffffff" stroke="#82b366" stroke-width="1.2"/>
+<text x="971.0" y="459.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">«interface»</text>
+<text x="971.0" y="474.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">AcLink</text>
+<rect x="253" y="530" width="116" height="46" rx="7" fill="#ffffff" stroke="#82b366" stroke-width="1.2"/>
+<text x="311.0" y="549.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">Household</text>
+<text x="311.0" y="564.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">units, baseline</text>
+<rect x="385" y="530" width="116" height="46" rx="7" fill="#ffffff" stroke="#82b366" stroke-width="1.2"/>
+<text x="443.0" y="549.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">Schemes</text>
+<text x="443.0" y="564.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">KA · TN · other</text>
+<rect x="517" y="530" width="116" height="46" rx="7" fill="#ffffff" stroke="#82b366" stroke-width="1.2"/>
+<text x="575.0" y="549.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">Money</text>
+<text x="575.0" y="564.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">slabs, ₹, budget</text>
+<rect x="649" y="530" width="116" height="46" rx="7" fill="#ffffff" stroke="#82b366" stroke-width="1.2"/>
+<text x="707.0" y="549.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">PlanWords</text>
+<text x="707.0" y="564.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">reply in 4 languages</text>
+<rect x="913" y="530" width="116" height="46" rx="7" fill="#ffffff" stroke="#82b366" stroke-width="1.2"/>
+<text x="971.0" y="549.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">SimulatedAcLink</text>
+<text x="971.0" y="564.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">on-screen AC</text>
+<rect x="1177" y="530" width="116" height="46" rx="7" fill="#ffffff" stroke="#82b366" stroke-width="1.2"/>
+<text x="1235.0" y="549.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">IrAcLink</text>
+<text x="1235.0" y="564.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">IR frame + off timer</text>
+<rect x="1177" y="687" width="116" height="46" rx="7" fill="#ffffff" stroke="#9673a6" stroke-width="1.2"/>
+<text x="1235.0" y="706.0" font-size="12" font-weight="bold" fill="#000" text-anchor="middle">HitachiAc1</text>
+<text x="1235.0" y="721.0" font-size="10.5" font-weight="normal" fill="#333" text-anchor="middle">encoder (ported)</text>
+<polyline points="165,138 253,138" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<polyline points="70,390 25,390 25,45 575,45 575,115" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<rect x="252.2" y="37.0" width="95.6" height="15" fill="#ffffff"/>
+<text x="300.0" y="48.5" font-size="10" font-weight="normal" fill="#000" text-anchor="middle">speaks a request</text>
+<polyline points="971,115 971,30 15,30 15,415 70,415" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<rect x="445.2" y="22.0" width="95.6" height="15" fill="#ffffff"/>
+<text x="493.0" y="33.5" font-size="10" font-weight="normal" fill="#000" text-anchor="middle">plan, read aloud</text>
+<polyline points="311,161 311,213" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<polyline points="443,161 443,213" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<polyline points="575,161 575,213" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<polyline points="311,259 311,320" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<polyline points="311,366 311,440" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<rect x="296.8" y="395.0" width="28.4" height="15" fill="#ffffff"/>
+<text x="311.0" y="406.5" font-size="10" font-weight="normal" fill="#000" text-anchor="middle">text</text>
+<polyline points="443,259 443,440" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<rect x="412.0" y="341.5" width="62.0" height="15" fill="#ffffff"/>
+<text x="443.0" y="353.0" font-size="10" font-weight="normal" fill="#000" text-anchor="middle">brightness</text>
+<polyline points="575,259 575,440" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<rect x="552.4" y="341.5" width="45.199999999999996" height="15" fill="#ffffff"/>
+<text x="575.0" y="353.0" font-size="10" font-weight="normal" fill="#000" text-anchor="middle">request</text>
+<polyline points="633,236 707,236 707,320" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<polyline points="707,366 707,452 633,452" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<rect x="684.4" y="401.0" width="45.199999999999996" height="15" fill="#ffffff"/>
+<text x="707.0" y="412.5" font-size="10" font-weight="normal" fill="#000" text-anchor="middle">agrees?</text>
+<polyline points="633,474 781,474" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<rect x="687.2" y="466.0" width="39.599999999999994" height="15" fill="#ffffff"/>
+<text x="707.0" y="477.5" font-size="10" font-weight="normal" fill="#000" text-anchor="middle">wishes</text>
+<polyline points="443,486 443,508 781,508" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<rect x="586.6" y="500.0" width="50.8" height="15" fill="#ffffff"/>
+<text x="612.0" y="511.5" font-size="10" font-weight="normal" fill="#000" text-anchor="middle">AC watts</text>
+<polyline points="311,486 311,530" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<polyline points="311,576 311,628 839,628 839,576" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<polyline points="443,576 443,628 839,628 839,576" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<polyline points="575,576 575,628 839,628 839,576" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<rect x="639.6" y="620.0" width="134.79999999999998" height="15" fill="#ffffff"/>
+<text x="707.0" y="631.5" font-size="10" font-weight="normal" fill="#000" text-anchor="middle">readings, rules, rupees</text>
+<polyline points="781,553 765,553" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<polyline points="839,440 839,259" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<rect x="788.4" y="341.5" width="101.19999999999999" height="15" fill="#ffffff"/>
+<text x="839.0" y="353.0" font-size="10" font-weight="normal" fill="#000" text-anchor="middle">plans, projection</text>
+<polyline points="605,213 605,203 941,203 941,213" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<rect x="756.0" y="195.0" width="34.0" height="15" fill="#ffffff"/>
+<text x="773.0" y="206.5" font-size="10" font-weight="normal" fill="#000" text-anchor="middle">Apply</text>
+<polyline points="971,213 971,161" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<polyline points="971,259 971,440" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<rect x="956.8" y="341.5" width="28.4" height="15" fill="#ffffff"/>
+<text x="971.0" y="353.0" font-size="10" font-weight="normal" fill="#000" text-anchor="middle">plan</text>
+<polyline points="971,486 971,530" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<rect x="954.0" y="500.0" width="34.0" height="15" fill="#ffffff"/>
+<text x="971.0" y="511.5" font-size="10" font-weight="normal" fill="#000" text-anchor="middle">today</text>
+<polyline points="1001,486 1001,508 1235,508 1235,530" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<rect x="1089.8" y="500.0" width="56.4" height="15" fill="#ffffff"/>
+<text x="1118.0" y="511.5" font-size="10" font-weight="normal" fill="#000" text-anchor="middle">IR phones</text>
+<polyline points="1103,161 1103,213" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<polyline points="1103,259 1103,463 1029,463" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<rect x="1086.0" y="353.0" width="34.0" height="15" fill="#ffffff"/>
+<text x="1103.0" y="364.5" font-size="10" font-weight="normal" fill="#000" text-anchor="middle">Apply</text>
+<polyline points="1235,259 1235,312" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<rect x="1218.0" y="277.5" width="34.0" height="15" fill="#ffffff"/>
+<text x="1235.0" y="289.0" font-size="10" font-weight="normal" fill="#000" text-anchor="middle">saves</text>
+<polyline points="1235,576 1235,687" fill="none" stroke="#000" stroke-width="1" marker-end="url(#arr)"/>
+<polyline points="1293,710 1312,710 1312,175 1235,175 1235,161" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<rect x="1295.0" y="434.5" width="34.0" height="15" fill="#ffffff"/>
+<text x="1312.0" y="446.0" font-size="10" font-weight="normal" fill="#000" text-anchor="middle">frame</text>
+<polyline points="1293,138 1360,138" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<rect x="1317.9" y="130.0" width="17.2" height="15" fill="#ffffff"/>
+<text x="1326.5" y="141.5" font-size="10" font-weight="normal" fill="#000" text-anchor="middle">IR</text>
+<rect x="200" y="790" width="34" height="20" rx="4" fill="#fff" stroke="#000"/>
+<text x="242" y="804" font-size="11" font-weight="normal" fill="#000" text-anchor="start">built, checked on the phone</text>
+<rect x="420" y="790" width="34" height="20" rx="4" fill="#fff" stroke="#000" stroke-dasharray="6 4"/>
+<text x="462" y="804" font-size="11" font-weight="normal" fill="#000" text-anchor="start">built, not yet proven on hardware</text>
+<line x1="680" y1="800" x2="714" y2="800" stroke="#000" marker-end="url(#arr)"/>
+<text x="722" y="804" font-size="11" font-weight="normal" fill="#000" text-anchor="start">data flow</text>
+<text x="810" y="804" font-size="11" font-weight="normal" fill="#333" text-anchor="start">No number on screen comes from a model: the parser picks the wishes, the Calculator does the arithmetic.</text>
 </svg>
