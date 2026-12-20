@@ -1,5 +1,8 @@
 package com.billchill.app
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.BoxWithConstraints
 import android.media.AudioManager
 import android.media.ToneGenerator
 import androidx.compose.animation.core.Animatable
@@ -51,7 +54,8 @@ fun AcScreen(go: (Screen) -> Unit) {
     ) {
         Label(if (AppModel.acIsSimulated) "Simulated AC" else "AC over IR")
         Title(if (ac.received == 0) "Waiting for a plan" else "Plan received")
-        Box(Modifier.fillMaxWidth().height(170.dp), contentAlignment = Alignment.Center) {
+        BoxWithConstraints(Modifier.fillMaxWidth().height(170.dp), contentAlignment = Alignment.Center) {
+            val bw = maxWidth; val bh = maxHeight
             Canvas(Modifier.fillMaxSize()) {
                 val w = size.width; val h = size.height
                 // indoor unit body
@@ -66,11 +70,12 @@ fun AcScreen(go: (Screen) -> Unit) {
                 // airflow
                 for (i in 0..2) drawLine(Line, Offset(w * (0.2f + i * 0.25f), h * 0.8f), Offset(w * (0.15f + i * 0.25f), h * 0.97f), 4f)
             }
-            Column(
-                Modifier.fillMaxWidth().padding(end = 18.dp, top = 8.dp),
-                horizontalAlignment = Alignment.End,
+            // The reading sits inside the LCD drawn above (64% across, 20% down, 30% by 30% of the box).
+            Box(
+                Modifier.align(Alignment.TopStart).offset(x = bw * 0.64f, y = bh * 0.2f).size(bw * 0.3f, bh * 0.3f),
+                contentAlignment = Alignment.Center,
             ) {
-                Text("${ac.setpointC}°", fontSize = 34.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, color = Ink)
+                Text("${ac.setpointC}°", fontSize = 26.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, color = Ink)
             }
             Text(
                 "SPLIT AC · 2 TON", fontSize = 10.sp, color = Grey, letterSpacing = 2.sp,

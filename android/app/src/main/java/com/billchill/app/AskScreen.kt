@@ -129,9 +129,14 @@ fun AskScreen(go: (Screen) -> Unit) {
             r.plans.forEachIndexed { i, p -> PlanCard(p, best = i == 0) { apply(p, scope, go) } }
             r.fallback?.let { p ->
                 Text(
-                    "No plan keeps you under the limit with these wishes. The closest one goes over by ${(-p.marginUnits).roundToInt()} units:",
+                    "With these wishes no plan keeps the bill free. The closest goes over by ${(-p.marginUnits).roundToInt()} units.",
                     color = Over, fontSize = 14.sp,
                 )
+                r.tradeoff?.let { t ->
+                    Text("To stay free: ${r.tradeoffNote}.", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    PlanCard(t, best = true) { apply(t, scope, go) }
+                }
+                Text("Or keep your wishes and go over:", fontSize = 14.sp, color = Grey)
                 PlanCard(p, best = false) { apply(p, scope, go) }
             }
         }

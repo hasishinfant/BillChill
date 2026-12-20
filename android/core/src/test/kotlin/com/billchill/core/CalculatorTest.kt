@@ -65,4 +65,28 @@ class CalculatorTest {
         assertEquals(27, best.plan.setpointC)
         assertEquals(3 * 60, best.plan.offMinutes)
     }
+
+    @Test fun closestFreePlanGivesUpTheLeast() {
+        // The demo household: 100 units by day 14, 2 units a day without the AC, a 1500 W AC, bed at 23:00.
+        val st = Status(unitsSoFar = 100.0, dayOfCycle = 14, cycleDays = 30, baseDailyUnits = 2.0, limitUnits = 200.0)
+        val wishes = Constraints(earliestOff = 330)
+        assertTrue(Calculator.searchPlans(st, emptyList(), 1500.0, 23 * 60, wishes).isEmpty())
+        val free = Calculator.closestFreePlan(st, emptyList(), 1500.0, 23 * 60, wishes)!!
+        assertTrue(free.marginUnits >= Calculator.SAFETY_MARGIN)
+        assertTrue(free.plan.offMinutes < 330)
+        // Nothing that stays free gives up less.
+        val best = Calculator.givenUp(free.plan, wishes)
+        for (p in Calculator.searchPlans(st, emptyList(), 1500.0, 23 * 60, Constraints())) assertTrue(Calculator.givenUp(p.plan, wishes) >= best)
+    }
+
+    @Test fun noFreePlanAtAllGivesNull() {
+        val st = Status(unitsSoFar = 199.0, dayOfCycle = 29, cycleDays = 30, baseDailyUnits = 5.0, limitUnits = 200.0)
+        assertEquals(null, Calculator.closestFreePlan(st, emptyList(), 1500.0, 23 * 60, Constraints()))
+    }
+
+    @Test fun givenUpCountsEachKindOfCompromise() {
+        val w = Constraints(minSetpoint = 24, maxSetpoint = 24, earliestOff = 330, sleepRamp = false)
+        assertEquals(0.0, Calculator.givenUp(Plan(24, false, 330), w), 1e-9)
+        assertEquals(5.0, Calculator.givenUp(Plan(26, true, 270), w), 1e-9)  // 2 degrees + sleep + 60 min
+    }
 }

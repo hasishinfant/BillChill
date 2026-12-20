@@ -56,4 +56,25 @@ object Calculator {
     /** When nothing fits: the plan that goes over by the least. */
     fun leastOverrun(s: Status, curve: List<WattPoint>, rated: Double, bedtime: Int, c: Constraints): PlanResult =
         all(s, curve, rated, bedtime, c).maxBy { it.marginUnits }
+
+    /**
+     * When the wishes leave no plan under the limit: the plan that stays free while giving up the least.
+     * Each 30 minutes of earlier switch-off, each degree outside the wished range and a different sleep
+     * setting count as one step given up. Ties go to the later switch-off, then the cooler setpoint.
+     * Null when even dropping every wish cannot keep the month free.
+     */
+    fun closestFreePlan(s: Status, curve: List<WattPoint>, rated: Double, bedtime: Int, wishes: Constraints): PlanResult? =
+        searchPlans(s, curve, rated, bedtime, Constraints())
+            .minWithOrNull(compareBy<PlanResult>({ givenUp(it.plan, wishes) }, { -it.plan.offMinutes }, { it.plan.setpointC }))
+
+    fun givenUp(p: Plan, w: Constraints): Double {
+        val off = w.earliestOff?.let { (it - p.offMinutes).coerceAtLeast(0) / 30.0 } ?: 0.0
+        val temp = when {
+            p.setpointC < w.minSetpoint -> (w.minSetpoint - p.setpointC).toDouble()
+            p.setpointC > w.maxSetpoint -> (p.setpointC - w.maxSetpoint).toDouble()
+            else -> 0.0
+        }
+        val sleep = if (w.sleepRamp != null && w.sleepRamp != p.sleepRamp) 1.0 else 0.0
+        return off + temp + sleep
+    }
 }
