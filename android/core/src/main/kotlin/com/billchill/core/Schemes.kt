@@ -39,13 +39,15 @@ object Schemes {
 
     val TAMIL_NADU = Scheme(
         id = "tn", name = "Tamil Nadu · TNPDCL", cycleDays = 60, defaultLimit = 500.0, limitWord = "units",
-        note = "Billed every two months. Up to 500 units the slabs are Rs 5.10 and 6.90 a unit before the government subsidy; " +
-            "from 501 units they jump to Rs 9.10 and up. Stay at or under 500.",
+        note = "Billed every two months. Use up to 500 units and the first 200 are free; go past 500 and only 100 are free, " +
+            "and units above 500 cost Rs 9.10 and up instead of Rs 6.90. Stay at or under 500.",
         sources = listOf(
             Source("TNERC Tariff Order No. 7 of 2026 (07-12-2026), LT-IA Domestic bi-monthly slabs: 0-400, 401-500, 501-600 kWh",
                 "https://tnerc.tn.gov.in/Orders/files/TO-Suo-motu%20O071220261822.pdf", "2026-12-20"),
+            Source("200 free units for homes using up to 500 units every two months, 100 above that, from 10 May 2026 (news report)",
+                "https://www.dtnext.in/news/tamilnadu/free-power-supply-up-to-200-units-to-benefit-146-cr-domestic-consumers", "2026-12-20"),
         ),
-        overNote = "Past 500, each unit is billed at Rs 9.10 or more.",
+        overNote = "Past 500, 100 free units are lost and each unit above 500 costs Rs 9.10 or more.",
     )
 
     val OTHER = Scheme(

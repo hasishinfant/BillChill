@@ -4,22 +4,26 @@ Status: prototype, December 2026. Track: Smart Living, iQOO Builders Cup India E
 
 ## 1. Problem
 
-Karnataka's Gruha Jyothi scheme gives about 1.74 crore households free electricity up to a monthly limit: the household's average use from the previous year plus 10%, capped at 200 units. Under the limit the bill is ₹0. Over it, the family pays.
+Karnataka's Gruha Jyothi scheme gives households free electricity up to a monthly entitlement: the household's average use from 2022-23 plus 10%, capped at 200 units. Under it the bill is ₹0; over it, the family pays. About 1.42 crore households had registered by August 2023 ([Telangana Today/PTI](https://telanganatoday.com/karnataka-govt-formally-launches-gruha-jyothi-free-power-scheme)).
+
+Tamil Nadu has the same kind of cliff on a two-month cycle. Since 10 May 2026 a home that uses up to 500 units gets 200 units free; above 500 it gets 100 free, and every unit above 500 costs ₹9.10 or more instead of ₹6.90 ([DT Next](https://www.dtnext.in/news/tamilnadu/free-power-supply-up-to-200-units-to-benefit-146-cr-domestic-consumers); [TNERC Tariff Order No. 7 of 2026](https://tnerc.tn.gov.in/Orders/files/TO-Suo-motu%20O071220261822.pdf)). Tamil Nadu has about 2.46 crore domestic consumers (TNPDCL figures as reported by DT Next).
 
 The first AC is what pushes a family over. An AC run all night at 18°C uses several units a night, and the family cannot see it happening:
 
-- The meter shows a running total. Nobody reads it mid-month, and nobody knows what a single night adds.
+- The meter shows a running total. Nobody reads it mid-cycle, and nobody knows what a single night adds.
 - Nobody knows what their own AC draws at 18°C compared with 24°C. The star label is a lab figure.
-- The bill arrives after the month closes, when nothing can be changed.
+- The bill arrives after the cycle closes, when nothing can be changed.
 - Today's tools each cover one piece. Wi-Fi ACs and smart plugs need new hardware. IR remote apps control the AC but know nothing about the limit. Meter-LED apps measure but do not act. Cloud assistants need the internet and send household data away.
 
 ## 2. Users
 
-**Primary:** a household in the BESCOM area on Gruha Jyothi, in its first or second summer with an AC, using roughly 150 to 200 units a month.
+**Primary:** a household on Gruha Jyothi in Karnataka, in its first or second summer with an AC, using roughly 150 to 200 units a month.
 
-**Person holding the phone:** whoever pays the bill or bought the AC, usually aged 22 to 40, comfortable with an Android phone, speaks Hinglish, Kannada-English or English.
+**Second, tested:** a Tamil Nadu household near the 500-unit line every two months. The prototype was tested in one.
 
-**Later:** Telangana's 200-unit scheme, then any home on slab tariffs.
+**Person holding the phone:** whoever pays the bill or bought the AC, usually aged 22 to 40, comfortable with an Android phone, speaks Hinglish, Kannada-English, Tamil-English or English.
+
+**Later:** Telangana's 200-unit Gruha Jyothi (about 52.8 lakh beneficiaries, [Hans India](https://assets.thehansindia.com/telangana/gruha-jyothi-scheme-benefits-over-52-lakh-households-1036202)), then any home on slab tariffs. Setup already has an "Other" option with its own limit and cycle length.
 
 ## 3. Goal
 
@@ -30,7 +34,7 @@ Success for the prototype:
 | Measure | Target |
 |---|---|
 | Full flow (scan, projection, ask, plan, apply) in airplane mode | 10 runs in a row without a crash |
-| Agent picks a correct plan on the 200-request Hinglish/English test set | 85% or better, fully offline |
+| Request understood fully right on the labelled request sets | 85% or better, fully offline (measured: 96% of 198, 97% of 44 fresh, 60% of 20 fresh Tamil-English before fixes) |
 | Watt Check against a stopwatch count on the same meter | within 10% |
 | Meter reading by camera on the real meter | correct, or corrected by the user in one tap |
 | Ask screen, speech end to plan on screen | under 8 seconds on a Galaxy M35 |
@@ -38,20 +42,20 @@ Success for the prototype:
 ## 4. What the app does
 
 ### 4.1 Setup (once)
-The user types the AC's rated watts, the household's free limit, tariff above the limit, billing cycle start date and usual bedtime. Defaults are filled in for a typical Bengaluru home.
+The user picks the state (Karnataka, Tamil Nadu or Other), which sets the billing cycle (30 or 60 days) and the starting limit, then types the meter reading on the last bill, how many days ago it was taken, and the usual AC night (temperature, switch-off time, bedtime). A made-up Gruha Jyothi sample home is available and labelled wherever it shows.
 
 ### 4.2 Scan the meter
-The user points the camera at the meter. The app reads the kWh value, asks the user to confirm or correct it, and saves it. Home then shows units used so far, the projected month-end total and the limit, for example "Heading for 303. Your limit is 200."
+The user points the camera at the meter. The app reads the kWh value, asks the user to confirm or correct it, and saves it. Home then shows units used so far, the projected end-of-cycle total and the limit, for example "Heading for 256 units. That is 56 units over." Readings on two different days let the app learn what everything except the AC uses each day.
 
 ### 4.3 Watt Check
-The user sets the AC to a temperature with its own remote, waits five minutes, then points the camera at the meter's pulse LED for 60 seconds. The app counts blinks and computes real watts:
+The user first counts with the AC off, to get the rest of the house. Then they set the AC to a temperature with its own remote, wait five minutes, and count again. The camera watches the meter's pulse LED for 60 seconds, counts blinks and computes watts; the AC's own draw is the difference:
 
 `watts = 3,600,000 × blinks ÷ (imp/kWh × seconds)`
 
 Example: 10 blinks in 8 seconds on a 3200 imp/kWh meter is 1,406 W. Each result is saved against its temperature. Two or more points form the AC's own power curve. A tap-on-each-blink mode is the fallback.
 
 ### 4.4 Ask
-The user speaks or types a request in Hinglish or English, for example "Free bill chahiye, par neend kharab nahi honi chahiye." An on-device language model turns the request into constraints and calls the calculator's tools. The screen shows each step it took and up to three plans, each with setpoint, sleep mode, off time, units per night and projected month-end total.
+The user speaks or types a request in English, Hinglish, Kannada-English or Tamil-English, for example "Free bill chahiye, par neend kharab nahi honi chahiye" or "Amma ku kulirudhu". A keyword parser turns it into constraints (temperature, sleep mode, earliest off time). An optional on-device language model reads the same request as a check and the screen says whether they agree; it never decides, because measured on the request sets it was far less accurate than the parser (README). The calculator checks every candidate plan. The screen shows each step and up to three plans, each with setpoint, sleep mode, off time, units per night and projected end-of-cycle total. When no plan fits the wishes, it shows the smallest change that does.
 
 The model never does arithmetic. Every number on screen comes from the calculator.
 
@@ -61,14 +65,13 @@ One tap sends the chosen plan to the AC through the `AcLink` interface and logs 
 ## 5. Requirements
 
 ### Must have (prototype)
-- Runs fully offline after the model file is on the phone. No network permission is used.
+- Runs fully offline. The APK has no network permission.
 - Meter reading by camera with confirm-and-correct.
 - Watt Check with automatic blink counting and a manual fallback.
-- Calculator with unit tests: watts at a setpoint, units per night, month projection, plan search under the limit with a 5-unit safety margin, least-overrun plan when nothing fits.
-- Agent with four tools (`get_status`, `list_plans`, `explain_plan`, `apply_plan`), a keyword parser fallback, and an 8-second timeout that falls back to the calculator's top plan.
+- Calculator with unit tests: watts at a setpoint, units per night, end-of-cycle projection, plan search under the limit with a 5-unit safety margin, least-overrun plan when nothing fits.
+- Visible steps (`get_status`, `list_plans`, calculator) from request to plan; the keyword parser decides, the optional model checks, with a 20-second timeout.
 - On-device speech with typed input always available.
 - Simulated AC behind `AcLink`.
-- Model loaded only on the Ask screen and released when leaving; skipped if the phone is hot.
 
 ### Should have
 - Hindi speech recognition as well as en-IN.
@@ -77,26 +80,30 @@ One tap sends the chosen plan to the AC through the `AcLink` interface and logs 
 ### Not in the prototype
 - Real IR sending (a Hitachi AC1 encoder exists and is tested against upstream frames, but the user's AC is a York 2-ton and its protocol is not identified yet) (the Galaxy M35 has no IR blaster; planned for the iQOO 16).
 - Reading the bill or the AC's sticker by camera (typed in Setup).
-- Kannada and Telugu.
+- Kannada and Tamil script, and Telugu (Kannada-English and Tamil-English in Latin letters work).
 - Any server, account or cloud AI call.
 
 ## 6. Constraints
 
-- Device: Samsung Galaxy M35 (Exynos 1380, 6 or 8 GB RAM, Android 14 or later). Final: iQOO 16.
-- Model: Gemma 3 1B instruct, int4, about 550 MB, run through MediaPipe LLM Inference.
+- Device: Samsung Galaxy M35 (Exynos 1380, Android 17). Final: iQOO 16.
+- Optional model: Qwen2.5 0.5B instruct, about 550 MB, through MediaPipe LLM Inference, imported in Settings.
 - Deadline: prototype video, repository and APK on December 20, 2026.
 - Every figure shown to a judge must be either measured or labelled as an example.
 
 ## 7. Business
 
-Free for households, and running costs are close to zero because everything runs on the user's phone.
+Free for households, and running costs are close to zero because everything runs on the user's phone: no servers, no accounts.
+
+**Why now.** Fewer than one in five Indian households owns an AC, and the IEA expects India to add about 200 million household ACs by 2035 ([IEA World Energy Outlook 2026, via Hans India](https://www.thehansindia.com/amp/business/india-to-add-200-million-in-next-decade-driving-global-energy-demand-growth-iea-1144677)). Each first AC lands in a home that a free-unit scheme judges against its AC-free past.
+
+**Where the users are.** Gruha Jyothi in Karnataka (about 1.42 crore registered households), Gruha Jyothi in Telangana (about 52.8 lakh), and Tamil Nadu's 200-free-units rule (about 2.46 crore domestic consumers). These are the headline figures reported by the press, not a count of AC owners; the AC-owning share is the market.
 
 Who could pay:
 - **Phone makers with IR blasters** (iQOO, vivo, Xiaomi): a reason to choose a phone with IR, as a preinstalled or partner app.
 - **Electricity companies:** night AC load drives peak demand; an opt-in programme with anonymous summaries helps them plan.
 - **AC brands and service companies:** Watt Check shows an AC drawing far more than its label, which is a service lead.
 
-Open before the Final: interviews with five Bengaluru families and one real crossed-limit bill (blurred).
+Open before the Final: interviews with five Gruha Jyothi families in Bengaluru and one real crossed-limit bill (blurred).
 
 ## 8. Risks
 

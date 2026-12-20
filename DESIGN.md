@@ -2,19 +2,34 @@
 
 Companion to [PRD.md](PRD.md). Covers the prototype built for December 20, 2026, and what changes for the iQOO 16.
 
+## As built, 20 December 2026
+
+This document was written before the build. Where the build differs, this section is right and the rest is the original plan:
+
+| Planned | Built | Why |
+|---|---|---|
+| Gemma 3 1B decides constraints and calls tools | A keyword parser decides; an optional Qwen2.5 0.5B model (MediaPipe) reads the same request as a visible check | Measured on the request sets: parser 96% fully right, 0.5B model 36%, 1.5B model 60%. Every policy that let the model decide scored below the parser alone (`tools/eval_llm.py`) |
+| Room database | SharedPreferences (settings, readings, Watt Check points) | Small data, one household; Room adds nothing for the prototype |
+| Fixed 30-day month, Bengaluru defaults | State presets with sources: Karnataka (30 days), Tamil Nadu (60 days, 500-unit line), Other (`core/Schemes.kt`) | The test home is in Tamil Nadu |
+| Non-AC use = (units so far − AC units) ÷ days, at least 1.0 | Learned from two meter readings on different days; until then 3.15 units/day from CEEW smart-meter data (`core/Household.kt`, `tools/ceew_baseline.py`) | A sourced start instead of a guess |
+| Watt Check: one count with the AC on | Two counts: AC off (rest of the house), then AC on; the AC is the difference | The first version counted the whole house as the AC |
+| Off times {03:00, 04:30, 05:30, 06:30} | Every half hour from 01:00 to 07:00 | "4 baje" was snapped to 04:30 |
+| When nothing fits: least-overrun plan | The plan that gives up the fewest wishes and still stays under (`closestFreePlan`), shown as "smallest change" | A dead end is useless at night |
+| Requests in Hinglish, English, Kannada-English | Also Tamil-English, scored on its own labelled sets | The test home is in Tamil Nadu |
+
 ## 1. Architecture
 
 ```
  camera ──► MeterOcr ──────┐
  camera ──► PulseCounter ──┤                      ┌──► AcLink ──► SimulatedAcLink (prototype)
- mic ─────► Speech ──► Agent (Gemma 3 1B) ──tools──► Calculator      └─► ConsumerIrAcLink (iQOO 16)
+ mic ─────► Speech ──► KeywordParser (+ optional on-device model as a check) ──► Calculator      └─► ConsumerIrAcLink (iQOO 16)
                            │           ▲          │
                            └──► Room ◄─┴──────────┘
 ```
 
 Everything runs on the phone. There is no server and the app does not request the INTERNET permission.
 
-The rule that holds the design together: **the language model chooses, the calculator counts.** The model only turns words into tool calls with constraints. All numbers shown to the user come from tested Kotlin code.
+The rule that holds the design together: **words become constraints, the calculator counts.** The parser (with the model as an optional check) only turns words into constraints. All numbers shown to the user come from tested Kotlin code.
 
 ## 2. Code layout
 
@@ -63,7 +78,7 @@ All functions are pure and covered by `CalculatorTest`.
 - `hoursOn(bedtime, offMinutes)`: hours across midnight.
 - `acUnitsPerNight(plan, …)`: with sleep ramp, the setpoint rises 1°C after the first hour and 2°C after the second.
 - `project(status, acUnitsPerNight)` = units so far + days left × (base daily + AC per night).
-- `searchPlans(…)`: every setpoint in the allowed range × sleep on/off × off times {03:00, 04:30, 05:30, 06:30}; keeps plans that end the month at least 5 units under the limit; sorts coolest, then latest off, then no ramp first.
+- `searchPlans(…)`: every setpoint in the allowed range × sleep on/off × off times every half hour from 01:00 to 07:00; keeps plans that end the cycle at least 5 units under the limit; sorts coolest, then latest off, then no ramp first.
 - `leastOverrun(…)`: when nothing fits, the plan with the smallest overrun, shown with a warning.
 
 ## 5. Watt Check
