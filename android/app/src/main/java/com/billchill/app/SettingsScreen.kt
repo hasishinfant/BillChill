@@ -1,5 +1,7 @@
 package com.billchill.app
 
+import com.billchill.core.clock
+import com.billchill.core.Household
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -36,14 +38,16 @@ fun SettingsScreen(go: (Screen) -> Unit) {
     val m = AppModel
     val fields = remember {
         listOf(
-            "Free limit (units)" to mutableStateOf(m.limitUnits.toString()),
-            "AC rated power (W)" to mutableStateOf(m.ratedWatts.toString()),
+            "Free limit (units)" to mutableStateOf("%.0f".format(m.limitUnits)),
+            "AC rated power (W)" to mutableStateOf("%.0f".format(m.ratedWatts)),
             "Meter constant (imp/kWh)" to mutableStateOf(m.impPerKwh.toString()),
-            "Day of billing cycle" to mutableStateOf(m.dayOfCycle.toString()),
-            "Meter reading at cycle start (kWh)" to mutableStateOf(m.cycleStartReading.toString()),
-            "Latest meter reading (kWh)" to mutableStateOf(m.latestReading.toString()),
-            "Non-AC use per day (units)" to mutableStateOf(m.baseDailyUnits.toString()),
-            "Bedtime (hour, 24h)" to mutableStateOf((m.bedtime / 60).toString()),
+            "Days since the bill's meter reading" to mutableStateOf((m.today() - m.cycleStartEpochDay).toString()),
+            "Meter reading on the bill (kWh)" to mutableStateOf(m.cycleStartReading.toString()),
+            "Meter reading now (kWh)" to mutableStateOf(m.latestReading.toString()),
+            "Everything else per day (units), until learned" to mutableStateOf(m.baseDailyManual.toString()),
+            "Usual AC temperature (°C)" to mutableStateOf(m.habitSetpoint.toString()),
+            "Usual switch-off time" to mutableStateOf(clock(m.habitOff)),
+            "Bedtime" to mutableStateOf(clock(m.bedtime)),
         )
     }
     Column(
@@ -51,24 +55,35 @@ fun SettingsScreen(go: (Screen) -> Unit) {
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Title("Your home")
-        fields.forEach { (label, state) ->
+        if (m.isSample) Text("This is the made-up sample home. Saving here turns it into yours.", fontSize = 13.sp, color = Grey)
+        fields.forEachIndexed { i, (label, state) ->
             var v by state
             OutlinedTextField(
                 value = v, onValueChange = { v = it }, label = { Text(label) }, singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth(),
+                keyboardOptions = KeyboardOptions(keyboardType = if (i >= 8) KeyboardType.Text else KeyboardType.Decimal),
+                modifier = Modifier.fillMaxWidth(),
             )
         }
         Button(
             onClick = {
-                val n = fields.map { it.second.value.toDoubleOrNull() }
-                n[0]?.let { m.limitUnits = it }; n[1]?.let { m.ratedWatts = it }; n[2]?.let { m.impPerKwh = it.toInt() }
-                n[3]?.let { m.dayOfCycle = it.toInt().coerceIn(1, AppModel.CYCLE_DAYS) }
-                n[4]?.let { m.cycleStartReading = it }; n[5]?.let { m.latestReading = it }
-                n[6]?.let { m.baseDailyUnits = it }; n[7]?.let { m.bedtime = (it.toInt() % 24) * 60 }
+                val v = fields.map { it.second.value.trim() }
+                v[0].toDoubleOrNull()?.takeIf { it > 0 }?.let { m.limitUnits = it }
+                v[1].toDoubleOrNull()?.takeIf { it > 0 }?.let { m.ratedWatts = it }
+                v[2].toIntOrNull()?.takeIf { it > 0 }?.let { m.impPerKwh = it }
+                v[3].toIntOrNull()?.takeIf { it in 0 until AppModel.CYCLE_DAYS }?.let { m.cycleStartEpochDay = m.today() - it }
+                v[4].toDoubleOrNull()?.takeIf { it >= 0 }?.let { m.cycleStartReading = it }
+                v[5].toDoubleOrNull()?.takeIf { it >= m.cycleStartReading && it != m.latestReading }?.let { m.addReading(it) }
+                v[6].toDoubleOrNull()?.takeIf { it >= 0 }?.let { m.baseDailyManual = it }
+                v[7].toIntOrNull()?.takeIf { it in 16..30 }?.let { m.habitSetpoint = it }
+                Household.parseClock(v[8])?.let { m.habitOff = it }
+                Household.parseClock(v[9])?.let { m.bedtime = it }
+                m.isSample = false
                 m.save(ctx); go(Screen.Home)
             },
             modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Ink),
         ) { Text("Save") }
+
+        OutlinedButton(onClick = { go(Screen.Setup) }, modifier = Modifier.fillMaxWidth()) { Text("Set up from scratch", color = Ink) }
 
         // On-device language model
         val scope = rememberCoroutineScope()

@@ -103,7 +103,7 @@ fun ScanScreen(go: (Screen) -> Unit) {
                     v == null -> warning = "Enter the number shown on the meter."
                     !MeterText.plausible(v, AppModel.latestReading, 1.0) && warning == null ->
                         warning = "That is far from the last reading (%.1f). Press again to keep it.".format(AppModel.latestReading)
-                    else -> { AppModel.latestReading = v; AppModel.save(ctx); go(Screen.Home) }
+                    else -> { AppModel.addReading(v); AppModel.save(ctx); go(Screen.Home) }
                 }
             },
             enabled = reading.isNotBlank(), modifier = Modifier.fillMaxWidth().height(50.dp),

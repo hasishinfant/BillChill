@@ -1,6 +1,10 @@
 package com.billchill.app
 
 import android.content.Context
+import java.time.LocalDate
+import com.billchill.core.Reading
+import com.billchill.core.Household
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -16,23 +20,71 @@ import com.billchill.core.SimulatedAcLink
 import com.billchill.core.Status
 import com.billchill.core.WattPoint
 
-/** The household's numbers, kept on the phone. Defaults are a typical Bengaluru home; all editable. */
+/**
+ * The household's numbers, kept on the phone. They come from the family: the bill's reading and date,
+ * later meter scans, and their usual AC night. Nothing here is invented except the sample home,
+ * which is labelled as such wherever it shows.
+ */
 object AppModel {
+    const val CYCLE_DAYS = 30
+    var setupDone by mutableStateOf(false)
+    /** True while the app shows the made-up sample home instead of the family's own. */
+    var isSample by mutableStateOf(false)
     var limitUnits by mutableDoubleStateOf(200.0)
     /** Whole-system electrical input in watts. 2-ton default; Watt Check replaces it with a measurement. */
     var ratedWatts by mutableDoubleStateOf(2200.0)
     var impPerKwh by mutableIntStateOf(3200)
     var bedtime by mutableIntStateOf(23 * 60)
-    var baseDailyUnits by mutableDoubleStateOf(2.0)
-    var dayOfCycle by mutableIntStateOf(14)
-    const val CYCLE_DAYS = 30
-    var cycleStartReading by mutableDoubleStateOf(12000.0)
-    var latestReading by mutableDoubleStateOf(12100.0)
+    /** Non-AC use per day, used only until two readings a day apart let the app learn it. */
+    var baseDailyManual by mutableDoubleStateOf(2.0)
+    /** The day the meter was read for the last bill (epoch day). Day 1 of the cycle. */
+    var cycleStartEpochDay by mutableLongStateOf(today())
+    var cycleStartReading by mutableDoubleStateOf(0.0)
+    /** Readings taken since the bill, one per day at most. */
+    val readings = mutableStateListOf<Reading>()
+    var habitSetpoint by mutableIntStateOf(18)
+    var habitOff by mutableIntStateOf(6 * 60 + 30)
     val curve = mutableStateListOf<WattPoint>()
     var lastPlan by mutableStateOf<PlanResult?>(null)
 
+    fun today() = LocalDate.now().toEpochDay()
+    val dayOfCycle: Int get() = Household.dayOfCycle(cycleStartEpochDay, today(), CYCLE_DAYS)
+    val latestReading: Double get() = readings.lastOrNull()?.kwh ?: cycleStartReading
+
     /** How the family runs the AC today, before BillChill. */
-    val habit = Plan(setpointC = 18, sleepRamp = false, offMinutes = 6 * 60 + 30)
+    val habit: Plan get() = Plan(setpointC = habitSetpoint, sleepRamp = false, offMinutes = habitOff)
+
+    /** Non-AC use learned from the bill reading and later scans. Never for the sample home. */
+    val learnedBase: Double?
+        get() = if (isSample) null
+        else Household.learnedBaseDaily(listOf(Reading(cycleStartEpochDay, cycleStartReading)) + readings, unitsPerNight(habit))
+    val baseDailyUnits: Double get() = learnedBase ?: baseDailyManual
+
+    fun addReading(kwh: Double) {
+        val d = today()
+        readings.removeAll { it.epochDay == d }
+        readings.add(Reading(d, kwh))
+    }
+
+    /** Starts the family's own home from setup. */
+    fun setup(limit: Double, billReading: Double, daysSinceBill: Int, readingNow: Double?, usualTemp: Int, usualOff: Int, bed: Int) {
+        isSample = false; setupDone = true
+        limitUnits = limit; cycleStartReading = billReading
+        cycleStartEpochDay = today() - daysSinceBill
+        readings.clear(); readingNow?.let { addReading(it) }
+        habitSetpoint = usualTemp; habitOff = usualOff; bedtime = bed
+        lastPlan = null
+    }
+
+    /** A made-up home for trying the app: day 14, 100 units used, a 1500 W AC at 18°C until 06:30. */
+    fun loadSample() {
+        isSample = true; setupDone = true
+        limitUnits = 200.0; ratedWatts = 1500.0; bedtime = 23 * 60; baseDailyManual = 2.0
+        cycleStartEpochDay = today() - 13; cycleStartReading = 12000.0
+        readings.clear(); addReading(12100.0)
+        habitSetpoint = 18; habitOff = 6 * 60 + 30
+        curve.clear(); lastPlan = null
+    }
 
     /** The phone's IR blaster if it has one, otherwise the on-screen simulation. */
     var ac: AcLink = SimulatedAcLink()
@@ -62,22 +114,38 @@ object AppModel {
         ratedWatts = p.getFloat("rated", ratedWatts.toFloat()).toDouble()
         impPerKwh = p.getInt("imp", impPerKwh)
         bedtime = p.getInt("bedtime", bedtime)
-        baseDailyUnits = p.getFloat("base", baseDailyUnits.toFloat()).toDouble()
-        dayOfCycle = p.getInt("day", dayOfCycle)
+        baseDailyManual = p.getFloat("base", baseDailyManual.toFloat()).toDouble()
         cycleStartReading = p.getFloat("start", cycleStartReading.toFloat()).toDouble()
-        latestReading = p.getFloat("latest", latestReading.toFloat()).toDouble()
+        habitSetpoint = p.getInt("habitT", habitSetpoint)
+        habitOff = p.getInt("habitOff", habitOff)
         curve.clear()
         p.getString("curve", "")!!.split(';').filter { it.contains(':') }.forEach {
             val (t, w) = it.split(':'); curve.add(WattPoint(t.toInt(), w.toDouble()))
+        }
+        readings.clear()
+        if (p.contains("setup")) {
+            setupDone = p.getBoolean("setup", false); isSample = p.getBoolean("sample", false)
+            cycleStartEpochDay = p.getLong("startDay", today())
+            p.getString("readings", "")!!.split(';').filter { it.contains(':') }.forEach {
+                val (d, k) = it.split(':'); readings.add(Reading(d.toLong(), k.toDouble()))
+            }
+        } else if (p.contains("limit")) {
+            // Saved by an older version, whose numbers were the made-up defaults: keep them as the sample home.
+            setupDone = true; isSample = true
+            cycleStartEpochDay = today() - (p.getInt("day", 14) - 1)
+            addReading(p.getFloat("latest", cycleStartReading.toFloat()).toDouble())
         }
     }
 
     fun save(ctx: Context) {
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putBoolean("setup", setupDone).putBoolean("sample", isSample)
             .putFloat("limit", limitUnits.toFloat()).putFloat("rated", ratedWatts.toFloat())
             .putInt("imp", impPerKwh).putInt("bedtime", bedtime)
-            .putFloat("base", baseDailyUnits.toFloat()).putInt("day", dayOfCycle)
-            .putFloat("start", cycleStartReading.toFloat()).putFloat("latest", latestReading.toFloat())
+            .putFloat("base", baseDailyManual.toFloat()).putLong("startDay", cycleStartEpochDay)
+            .putFloat("start", cycleStartReading.toFloat())
+            .putString("readings", readings.joinToString(";") { "${it.epochDay}:${it.kwh}" })
+            .putInt("habitT", habitSetpoint).putInt("habitOff", habitOff)
             .putString("curve", curve.joinToString(";") { "${it.setpointC}:${it.watts}" })
             .apply()
     }

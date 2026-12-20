@@ -16,7 +16,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 
-enum class Screen { Home, Scan, Watt, Ask, Ac, Settings }
+enum class Screen { Home, Scan, Watt, Ask, Ac, Settings, Setup }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -37,9 +37,9 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun App() {
-    var screen by rememberSaveable { mutableStateOf(Screen.Home) }
+    var screen by rememberSaveable { mutableStateOf(if (AppModel.setupDone) Screen.Home else Screen.Setup) }
     val go: (Screen) -> Unit = { screen = it }
-    BackHandler(enabled = screen != Screen.Home) { screen = Screen.Home }
+    BackHandler(enabled = screen != Screen.Home && AppModel.setupDone) { screen = Screen.Home }
     Surface(Modifier.fillMaxSize().systemBarsPadding(), color = Paper) {
         when (screen) {
             Screen.Home -> HomeScreen(go)
@@ -48,6 +48,7 @@ fun App() {
             Screen.Ask -> AskScreen(go)
             Screen.Ac -> AcScreen(go)
             Screen.Settings -> SettingsScreen(go)
+            Screen.Setup -> SetupScreen(go)
         }
     }
 }

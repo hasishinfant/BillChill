@@ -50,6 +50,12 @@ fun HomeScreen(go: (Screen) -> Unit) {
             TextButton(onClick = { go(Screen.Settings) }) { Text("Settings", color = Grey) }
         }
 
+        if (AppModel.isSample) Panel(background = Highlight) {
+            Label("Sample home")
+            Text("These numbers are made up so you can try the app.", fontSize = 14.sp)
+            TextButton(onClick = { go(Screen.Setup) }) { Text("Set up my home", color = Ink, fontWeight = FontWeight.SemiBold) }
+        }
+
         Panel {
             Label("Gruha Jyothi · this cycle")
             Spacer(Modifier.height(6.dp))
@@ -85,6 +91,15 @@ fun HomeScreen(go: (Screen) -> Unit) {
             Text(
                 if (AppModel.curve.size >= 2) "Using your AC's measured watts (Watt Check)."
                 else "Estimated from the AC's rating. Run Watt Check for real numbers.",
+                fontSize = 12.sp, color = Grey,
+            )
+            val base = "%.1f".format(AppModel.baseDailyUnits)
+            Text(
+                when {
+                    AppModel.learnedBase != null -> "Everything else: $base units a day, learned from your meter readings."
+                    AppModel.isSample -> "Everything else: $base units a day (sample)."
+                    else -> "Everything else: $base units a day, a guess until you scan the meter on another day."
+                },
                 fontSize = 12.sp, color = Grey,
             )
             if (plan != null) {
