@@ -1,0 +1,52 @@
+package com.billchill.core
+
+/** A source a number comes from, so the app and README can show where it was read. */
+data class Source(val what: String, val url: String, val checked: String)
+
+/**
+ * How a state bills a home: how long a cycle is and which line the family tries to stay under.
+ * The limit is only a starting value; the family types the number on their own bill.
+ */
+data class Scheme(
+    val id: String,
+    val name: String,
+    val cycleDays: Int,
+    val defaultLimit: Double,
+    /** What the limit is, shown after the number: "free units" or "units". */
+    val limitWord: String,
+    /** One line on why the limit matters, shown in setup. */
+    val note: String,
+    val sources: List<Source>,
+)
+
+object Schemes {
+    val KARNATAKA = Scheme(
+        id = "ka", name = "Karnataka · Gruha Jyothi", cycleDays = 30, defaultLimit = 200.0, limitWord = "free units",
+        note = "Free up to your own entitlement: your 2022-23 monthly average plus 10%, at most 200 units. " +
+            "Go over it and the whole bill is charged. Your entitlement is printed on the bill.",
+        sources = listOf(
+            Source("Gruha Jyothi rule: 2022-23 average + 10%, capped at 200 units a month (news report; no official order found)",
+                "https://www.deccanherald.com/india/karnataka/enrolment-for-gruha-jyoti-free-power-scheme-to-start-on-june-15-karnataka-energy-minister-1225628.html", "2026-12-20"),
+        ),
+    )
+
+    val TAMIL_NADU = Scheme(
+        id = "tn", name = "Tamil Nadu · TNPDCL", cycleDays = 60, defaultLimit = 500.0, limitWord = "units",
+        note = "Billed every two months. Up to 500 units the slabs are Rs 5.10 and 6.90 a unit before the government subsidy; " +
+            "from 501 units they jump to Rs 9.10 and up, and the subsidy for low slabs shrinks. Stay at or under 500.",
+        sources = listOf(
+            Source("TNERC Tariff Order No. 7 of 2026 (07-12-2026), LT-IA Domestic bi-monthly slabs: 0-400, 401-500, 501-600 kWh",
+                "https://tnerc.tn.gov.in/Orders/files/TO-Suo-motu%20O071220261822.pdf", "2026-12-20"),
+        ),
+    )
+
+    val OTHER = Scheme(
+        id = "other", name = "Other · my own limit", cycleDays = 30, defaultLimit = 200.0, limitWord = "units",
+        note = "Type the units you want to stay under and how long your billing cycle is.",
+        sources = emptyList(),
+    )
+
+    val all = listOf(TAMIL_NADU, KARNATAKA, OTHER)
+
+    fun byId(id: String?): Scheme = all.firstOrNull { it.id == id } ?: KARNATAKA
+}

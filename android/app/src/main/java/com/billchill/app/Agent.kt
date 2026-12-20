@@ -78,6 +78,6 @@ object Agent {
         val p = r.plan
         val ramp = if (p.sleepRamp) ", warming 1°C after the first hour and 2°C after the second" else ""
         return "Start at ${p.setpointC}°C$ramp, off at ${clock(p.offMinutes)}. " +
-            "About ${"%.1f".format(r.acUnitsPerNight)} units a night; the month ends near ${r.projectedUnits.roundToInt()} units."
+            "About ${"%.1f".format(r.acUnitsPerNight)} units a night; the cycle ends near ${r.projectedUnits.roundToInt()} units."
     }
 }

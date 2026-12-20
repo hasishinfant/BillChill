@@ -19,7 +19,9 @@ object Calculator {
             val f = (setpointC - a.setpointC).toDouble() / (b.setpointC - a.setpointC)
             return (a.watts + f * (b.watts - a.watts)).coerceAtLeast(0.0)
         }
-        // About 6% less per degree warmer (BEE), from a typical 70% duty at 24°C.
+        // About 6% less energy per degree warmer: Bureau of Energy Efficiency, via Ministry of Power
+        // (PIB, 2018) https://pib.gov.in/PressReleasePage.aspx?PRID=1537124 . The 70% duty at 24°C is a
+        // starting guess; Watt Check replaces this whole formula with the family's own measurement.
         return ratedWatts * 0.7 * (1 - 0.06 * (setpointC - 24)).coerceAtLeast(0.3)
     }
 

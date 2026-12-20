@@ -89,7 +89,7 @@ fun AcScreen(go: (Screen) -> Unit) {
         }
         AppModel.lastPlan?.let {
             Text(
-                "This plan uses about ${"%.1f".format(it.acUnitsPerNight)} units a night and ends the month at " +
+                "This plan uses about ${"%.1f".format(it.acUnitsPerNight)} units a night and ends the cycle at " +
                     "${it.projectedUnits.toInt()} of ${AppModel.limitUnits.toInt()} units.",
                 color = Grey, fontSize = 14.sp,
             )

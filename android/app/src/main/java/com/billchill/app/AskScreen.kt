@@ -161,7 +161,7 @@ fun PlanCard(r: PlanResult, best: Boolean, onApply: () -> Unit) {
         Text(Agent.explain(r), fontSize = 13.sp, color = Grey)
         val habitEnd = AppModel.projection(AppModel.habit)
         Text(
-            "Your usual night: ${habitEnd.roundToInt()} units by month end. This plan: ${r.projectedUnits.roundToInt()}, " +
+            "Your usual night: ${habitEnd.roundToInt()} units by the end of the cycle. This plan: ${r.projectedUnits.roundToInt()}, " +
                 "${(habitEnd - r.projectedUnits).roundToInt()} fewer.",
             fontSize = 13.sp, fontWeight = FontWeight.Medium,
         )

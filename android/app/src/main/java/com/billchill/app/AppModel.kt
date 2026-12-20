@@ -4,6 +4,8 @@ import android.content.Context
 import java.time.LocalDate
 import com.billchill.core.Reading
 import com.billchill.core.Household
+import com.billchill.core.Scheme
+import com.billchill.core.Schemes
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
@@ -26,7 +28,11 @@ import com.billchill.core.WattPoint
  * which is labelled as such wherever it shows.
  */
 object AppModel {
-    const val CYCLE_DAYS = 30
+    /** The state's billing rules. Sets the cycle length; the limit is the family's own number. */
+    var schemeId by mutableStateOf(Schemes.TAMIL_NADU.id)
+    val scheme: Scheme get() = Schemes.byId(schemeId)
+    /** Days in a billing cycle: 60 in Tamil Nadu, 30 in Karnataka, typed in for Other. */
+    var cycleDays by mutableIntStateOf(Schemes.TAMIL_NADU.cycleDays)
     var setupDone by mutableStateOf(false)
     /** True while the app shows the made-up sample home instead of the family's own. */
     var isSample by mutableStateOf(false)
@@ -50,7 +56,7 @@ object AppModel {
     var lastPlan by mutableStateOf<PlanResult?>(null)
 
     fun today() = LocalDate.now().toEpochDay()
-    val dayOfCycle: Int get() = Household.dayOfCycle(cycleStartEpochDay, today(), CYCLE_DAYS)
+    val dayOfCycle: Int get() = Household.dayOfCycle(cycleStartEpochDay, today(), cycleDays)
     val latestReading: Double get() = readings.lastOrNull()?.kwh ?: cycleStartReading
 
     /** How the family runs the AC today, before BillChill. */
@@ -69,8 +75,9 @@ object AppModel {
     }
 
     /** Starts the family's own home from setup. */
-    fun setup(limit: Double, billReading: Double, daysSinceBill: Int, readingNow: Double?, usualTemp: Int, usualOff: Int, bed: Int) {
+    fun setup(scheme: Scheme, cycle: Int, limit: Double, billReading: Double, daysSinceBill: Int, readingNow: Double?, usualTemp: Int, usualOff: Int, bed: Int) {
         isSample = false; setupDone = true
+        schemeId = scheme.id; cycleDays = cycle
         limitUnits = limit; cycleStartReading = billReading
         cycleStartEpochDay = today() - daysSinceBill
         readings.clear(); readingNow?.let { addReading(it) }
@@ -81,6 +88,7 @@ object AppModel {
     /** A made-up home for trying the app: day 14, 100 units used, a 1500 W AC at 18°C until 06:30. */
     fun loadSample() {
         isSample = true; setupDone = true
+        schemeId = Schemes.KARNATAKA.id; cycleDays = 30
         limitUnits = 200.0; ratedWatts = 1500.0; bedtime = 23 * 60; baseDailyManual = 2.0
         cycleStartEpochDay = today() - 13; cycleStartReading = 12000.0
         readings.clear(); addReading(12100.0)
@@ -94,7 +102,7 @@ object AppModel {
 
     fun status() = Status(
         unitsSoFar = (latestReading - cycleStartReading).coerceAtLeast(0.0),
-        dayOfCycle = dayOfCycle, cycleDays = CYCLE_DAYS,
+        dayOfCycle = dayOfCycle, cycleDays = cycleDays,
         baseDailyUnits = baseDailyUnits, limitUnits = limitUnits,
     )
 
@@ -125,6 +133,9 @@ object AppModel {
         p.getString("curve", "")!!.split(';').filter { it.contains(':') }.forEach {
             val (t, w) = it.split(':'); curve.add(WattPoint(t.toInt(), w.toDouble()))
         }
+        // Homes saved before schemes existed were set up as Karnataka, monthly.
+        schemeId = p.getString("scheme", Schemes.KARNATAKA.id)!!
+        cycleDays = p.getInt("cycle", scheme.cycleDays)
         readings.clear()
         if (p.contains("setup")) {
             setupDone = p.getBoolean("setup", false); isSample = p.getBoolean("sample", false)
@@ -143,6 +154,7 @@ object AppModel {
     fun save(ctx: Context) {
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putBoolean("setup", setupDone).putBoolean("sample", isSample)
+            .putString("scheme", schemeId).putInt("cycle", cycleDays)
             .putFloat("limit", limitUnits.toFloat()).putFloat("rated", ratedWatts.toFloat())
             .putInt("imp", impPerKwh).putInt("bedtime", bedtime)
             .putFloat("base", baseDailyManual.toFloat()).putLong("startDay", cycleStartEpochDay)

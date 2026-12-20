@@ -38,7 +38,8 @@ fun SettingsScreen(go: (Screen) -> Unit) {
     val m = AppModel
     val fields = remember {
         listOf(
-            "Free limit (units)" to mutableStateOf("%.0f".format(m.limitUnits)),
+            "Billing cycle (days)" to mutableStateOf(m.cycleDays.toString()),
+            "Limit to stay under (units)" to mutableStateOf("%.0f".format(m.limitUnits)),
             "AC rated power (W)" to mutableStateOf("%.0f".format(m.ratedWatts)),
             "Meter constant (imp/kWh)" to mutableStateOf(m.impPerKwh.toString()),
             "Days since the bill's meter reading" to mutableStateOf((m.today() - m.cycleStartEpochDay).toString()),
@@ -55,28 +56,30 @@ fun SettingsScreen(go: (Screen) -> Unit) {
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Title("Your home")
+        Text("${m.scheme.name}. Change the state with Set up from scratch.", fontSize = 13.sp, color = Grey)
         if (m.isSample) Text("This is the made-up sample home. Saving here turns it into yours.", fontSize = 13.sp, color = Grey)
         fields.forEachIndexed { i, (label, state) ->
             var v by state
             OutlinedTextField(
                 value = v, onValueChange = { v = it }, label = { Text(label) }, singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = if (i >= 8) KeyboardType.Text else KeyboardType.Decimal),
+                keyboardOptions = KeyboardOptions(keyboardType = if (i >= 9) KeyboardType.Text else KeyboardType.Decimal),
                 modifier = Modifier.fillMaxWidth(),
             )
         }
         Button(
             onClick = {
                 val v = fields.map { it.second.value.trim() }
-                v[0].toDoubleOrNull()?.takeIf { it > 0 }?.let { m.limitUnits = it }
-                v[1].toDoubleOrNull()?.takeIf { it > 0 }?.let { m.ratedWatts = it }
-                v[2].toIntOrNull()?.takeIf { it > 0 }?.let { m.impPerKwh = it }
-                v[3].toIntOrNull()?.takeIf { it in 0 until AppModel.CYCLE_DAYS }?.let { m.cycleStartEpochDay = m.today() - it }
-                v[4].toDoubleOrNull()?.takeIf { it >= 0 }?.let { m.cycleStartReading = it }
-                v[5].toDoubleOrNull()?.takeIf { it >= m.cycleStartReading && it != m.latestReading }?.let { m.addReading(it) }
-                v[6].toDoubleOrNull()?.takeIf { it >= 0 }?.let { m.baseDailyManual = it }
-                v[7].toIntOrNull()?.takeIf { it in 16..30 }?.let { m.habitSetpoint = it }
-                Household.parseClock(v[8])?.let { m.habitOff = it }
-                Household.parseClock(v[9])?.let { m.bedtime = it }
+                v[0].toIntOrNull()?.takeIf { it in 7..92 }?.let { m.cycleDays = it }
+                v[1].toDoubleOrNull()?.takeIf { it > 0 }?.let { m.limitUnits = it }
+                v[2].toDoubleOrNull()?.takeIf { it > 0 }?.let { m.ratedWatts = it }
+                v[3].toIntOrNull()?.takeIf { it > 0 }?.let { m.impPerKwh = it }
+                v[4].toIntOrNull()?.takeIf { it in 0 until m.cycleDays }?.let { m.cycleStartEpochDay = m.today() - it }
+                v[5].toDoubleOrNull()?.takeIf { it >= 0 }?.let { m.cycleStartReading = it }
+                v[6].toDoubleOrNull()?.takeIf { it >= m.cycleStartReading && it != m.latestReading }?.let { m.addReading(it) }
+                v[7].toDoubleOrNull()?.takeIf { it >= 0 }?.let { m.baseDailyManual = it }
+                v[8].toIntOrNull()?.takeIf { it in 16..30 }?.let { m.habitSetpoint = it }
+                Household.parseClock(v[9])?.let { m.habitOff = it }
+                Household.parseClock(v[10])?.let { m.bedtime = it }
                 m.isSample = false
                 m.save(ctx); go(Screen.Home)
             },

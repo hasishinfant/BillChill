@@ -57,11 +57,11 @@ fun HomeScreen(go: (Screen) -> Unit) {
         }
 
         Panel {
-            Label("Gruha Jyothi · this cycle")
+            Label("${AppModel.scheme.name} · this cycle")
             Spacer(Modifier.height(6.dp))
             Row(verticalAlignment = Alignment.Bottom) {
                 Text("${used.roundToInt()}", fontSize = 44.sp, fontWeight = FontWeight.SemiBold)
-                Text("  of ${AppModel.limitUnits.roundToInt()} free units", color = Grey, modifier = Modifier.padding(bottom = 9.dp))
+                Text("  of ${AppModel.limitUnits.roundToInt()} ${AppModel.scheme.limitWord}", color = Grey, modifier = Modifier.padding(bottom = 9.dp))
             }
             LinearProgressIndicator(
                 progress = { (used / AppModel.limitUnits).toFloat().coerceIn(0f, 1f) },
