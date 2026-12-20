@@ -3,6 +3,7 @@ agp = "9.5.3"
 kotlin = "2.5.0"
 junit = "4.13.2"
 coroutines = "1.11.0"
+mediapipeGenai = "0.10.35"
 composeBom = "2026.12.00"
 activityCompose = "1.13.1"
 lifecycle = "2.11.1"
@@ -20,6 +21,7 @@ compose-material3 = { module = "androidx.compose.material3:material3" }
 compose-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
 activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
 lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+mediapipe-genai = { module = "com.google.mediapipe:tasks-genai", version.ref = "mediapipeGenai" }
 core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
 camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camerax" }
 camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "camerax" }

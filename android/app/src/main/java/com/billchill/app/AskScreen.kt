@@ -111,7 +111,7 @@ fun AskScreen(go: (Screen) -> Unit) {
                 enabled = recognizer != null, modifier = Modifier.weight(1f).height(50.dp),
             ) { Text(if (listening) "Listening… tap to stop" else "Speak", color = Ink) }
             Button(
-                onClick = { busy = true; scope.launch { result = Agent.plan(text); busy = false } },
+                onClick = { busy = true; scope.launch { result = Agent.plan(text, LlmEngine.understander(ctx)); busy = false } },
                 enabled = text.isNotBlank() && !busy, modifier = Modifier.weight(1f).height(50.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Ink),
             ) { Text(if (busy) "Thinking…" else "Plan it") }

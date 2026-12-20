@@ -10,7 +10,15 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.launch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -61,5 +69,28 @@ fun SettingsScreen(go: (Screen) -> Unit) {
             },
             modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Ink),
         ) { Text("Save") }
+
+        // On-device language model
+        val scope = rememberCoroutineScope()
+        var progress by remember { mutableStateOf<Int?>(null) }
+        var error by remember { mutableStateOf<String?>(null) }
+        LaunchedEffect(Unit) { LlmEngine.refresh(ctx) }
+        val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri != null) scope.launch {
+                progress = 0; error = null
+                error = LlmEngine.import(ctx, uri) { progress = it }
+                progress = null; LlmEngine.refresh(ctx)
+            }
+        }
+        Title("On-device model")
+        Text("Optional. A small language model (Qwen2.5 0.5B, a .task file) reads requests before the keyword parser checks them. It stays on this phone.", fontSize = 13.sp)
+        Text(LlmEngine.status, fontSize = 13.sp)
+        LlmEngine.lastMillis?.let { Text("Last request took ${it} ms.", fontSize = 13.sp) }
+        progress?.let { Text("Importing… $it%", fontSize = 13.sp) }
+        error?.let { Text(it, fontSize = 13.sp) }
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            OutlinedButton(onClick = { picker.launch(arrayOf("*/*")) }, enabled = progress == null) { Text("Import model file", color = Ink) }
+            if (LlmEngine.installed(ctx)) OutlinedButton(onClick = { LlmEngine.remove(ctx) }) { Text("Remove", color = Ink) }
+        }
     }
 }

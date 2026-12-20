@@ -10,6 +10,7 @@ android {
     }
 
     defaultConfig {
+        ndk { abiFilters += "arm64-v8a" }
         applicationId = "com.billchill.app"
         minSdk = 31
         targetSdk = 36
@@ -45,4 +46,5 @@ dependencies {
     implementation(libs.camera.lifecycle)
     implementation(libs.camera.view)
     implementation(libs.mlkit.text)
+    implementation(libs.mediapipe.genai)
 }
