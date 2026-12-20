@@ -54,7 +54,7 @@ object Schemes {
         sources = emptyList(),
     )
 
-    val all = listOf(TAMIL_NADU, KARNATAKA, OTHER)
+    val all = listOf(KARNATAKA, TAMIL_NADU, OTHER)
 
     fun byId(id: String?): Scheme = all.firstOrNull { it.id == id } ?: KARNATAKA
 }

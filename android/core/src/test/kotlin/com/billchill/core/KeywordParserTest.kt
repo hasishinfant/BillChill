@@ -48,4 +48,9 @@ class KeywordParserTest {
         assertNull(KeywordParser.parse("kulir illama, aana nalla thoonganum").sleepRamp)
         assertNull(KeywordParser.parse("bill 500 units kulla irukkanum").earliestOff)   // 500 is a count, not a time
     }
+
+    @Test fun kannadaEnglishOffTimeButNotADuration() {
+        assertEquals(240, KeywordParser.parse("4 gantege off maadi").earliestOff)
+        assertNull(KeywordParser.parse("AC 4 ghante chalao").earliestOff)      // four hours, not four o'clock
+    }
 }

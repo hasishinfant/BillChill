@@ -35,7 +35,7 @@ class SchemesTest {
         assertTrue(Baseline.source.url.contains("GOCHJH"))
     }
 
-    /** The app's Tamil Nadu sample home (AppModel.loadSample): the habit overshoots 500, the headline request fits. */
+    /** A Tamil Nadu home mid-cycle: the habit overshoots 500, the Tamil request finds a plan under it. */
     @Test fun tamilNaduSampleHomeHasAPlanUnderTheSlabLine() {
         val s = Status(unitsSoFar = 220.0, dayOfCycle = 28, cycleDays = 60, baseDailyUnits = Baseline.UNITS_PER_DAY, limitUnits = 500.0)
         val habit = Plan(setpointC = 18, sleepRamp = false, offMinutes = 390)
@@ -45,4 +45,17 @@ class SchemesTest {
         assertTrue(plans.isNotEmpty())
         assertTrue(plans.all { it.projectedUnits <= 500.0 - Calculator.SAFETY_MARGIN })
     }
+
+    /** The app's sample home (AppModel.loadSample): Gruha Jyothi, the habit overshoots 200, the headline request fits. */
+    @Test fun gruhaJyothiSampleHomeHasAFreePlan() {
+        val s = Status(unitsSoFar = 90.0, dayOfCycle = 18, cycleDays = 30, baseDailyUnits = Baseline.UNITS_PER_DAY, limitUnits = 200.0)
+        val habit = Plan(setpointC = 18, sleepRamp = false, offMinutes = 390)
+        assertTrue(Calculator.project(s, Calculator.acUnitsPerNight(habit, emptyList(), 1500.0, 23 * 60)) > 240)
+        val wishes = KeywordParser.parse("Free bill chahiye, par neend kharab nahi honi chahiye")
+        val plans = Calculator.searchPlans(s, emptyList(), 1500.0, 23 * 60, wishes)
+        assertTrue(plans.isNotEmpty())
+        assertTrue(plans.all { it.projectedUnits <= 200.0 - Calculator.SAFETY_MARGIN })
+    }
+
+    @Test fun karnatakaIsListedFirst() = assertEquals(Schemes.KARNATAKA, Schemes.all.first())
 }

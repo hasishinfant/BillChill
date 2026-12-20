@@ -6,17 +6,19 @@ Built solo for the iQOO Builders Cup, India Edition, Smart Living track. The pro
 
 ## The problem
 
-Indian electricity bills punish crossing a line. In Tamil Nadu, homes are billed every two months, and up to 500 units the domestic slabs are Rs 5.10 and Rs 6.90 a unit before the government subsidy; from 501 units the rate jumps to Rs 9.10 and keeps climbing (TNERC Tariff Order No. 7 of 2026). In Karnataka, Gruha Jyothi makes the bill free up to each family's own entitlement, at most 200 units a month, and charges all of it once the family goes over.
+BillChill is built for Gruha Jyothi homes in Karnataka. The scheme makes the bill free up to each family's own entitlement, at most 200 units a month, and charges all of it once the family goes over. The entitlement comes from the family's past use, so a family that buys its first AC is judged against a year without one.
+
+The same app works with other states' rules. It was tested in a home in Tamil Nadu, where bills come every two months and, past 500 units, the domestic rate jumps from Rs 6.90 to Rs 9.10 a unit (TNERC Tariff Order No. 7 of 2026). Setup asks for the state, and the cycle and the line to stay under follow from it.
 
 The AC is usually what pushes a family over the line. Nobody in the house can see halfway through the cycle where the bill is heading, and an ordinary AC knows nothing about units or limits. Families find out when the bill arrives, when nothing is left to change.
 
 ## What the prototype does today
 
-1. **Setup** asks where you live (Tamil Nadu, Karnataka or your own limit), which sets the billing cycle (60 or 30 days), then the meter reading on your last bill, how many days ago it was taken, and your usual AC night. A made-up sample home is there for trying the app, and is labelled wherever it shows.
+1. **Setup** asks where you live (Karnataka, Tamil Nadu or your own limit), which sets the billing cycle (60 or 30 days), then the meter reading on your last bill, how many days ago it was taken, and your usual AC night. A made-up sample home is there for trying the app, and is labelled wherever it shows.
 2. **Home** shows units used so far, the end-of-cycle projection and the limit. Each meter scan on a new day lets the app learn how much everything except the AC uses.
 3. **Scan meter** reads the kWh value with the camera (ML Kit, offline). You confirm or correct it, and the app warns if the reading looks implausible.
 4. **Watt Check** counts the blinking pulse LED on the meter for 60 seconds and computes the power draw: `watts = 3,600,000 × intervals ÷ (pulses per kWh × seconds)`. It counts twice, once with the AC off and once with it on, and saves the difference as the AC's own draw at that temperature, a point on its cost curve. A Blink button lets you tap along if the camera can't see the LED.
-5. **Ask** takes a request in English, Hinglish or Tamil-English, typed or spoken, such as "bill 500 units kulla irukkanum, nalla thoonganum" (keep the bill under 500 units, and let us sleep well). It turns the request into constraints (temperature, sleep mode, earliest off time), has the calculator check every candidate plan, and shows up to three that keep the cycle under the limit. The steps are visible, so you can see what was asked and what was calculated.
+5. **Ask** takes a request in English, Hinglish, Kannada-English or Tamil-English, typed or spoken, such as "free bill chahiye, par neend kharab nahi honi chahiye" or, in Tamil-English, "bill 500 units kulla irukkanum, nalla thoonganum" (keep the bill under 500 units, and let us sleep well). It turns the request into constraints (temperature, sleep mode, earliest off time), has the calculator check every candidate plan, and shows up to three that keep the cycle under the limit. The steps are visible, so you can see what was asked and what was calculated.
 6. **Apply** sends the chosen plan to a **simulated AC** on screen, with a beep when the command arrives.
 
 The language side only chooses. Every number you see comes from the calculator, which is tested code.
@@ -25,7 +27,7 @@ The language side only chooses. Every number you see comes from the calculator, 
 
 | Part | State |
 |---|---|
-| Calculator: plan search, sleep ramp, end-of-cycle projection | Working. 75 unit tests pass across the calculator, parser, pulse detector, meter text and IR encoder |
+| Calculator: plan search, sleep ramp, end-of-cycle projection | Working. 78 unit tests pass across the calculator, parser, pulse detector, meter text and IR encoder |
 | Request understanding, English, Hinglish and Tamil-English | Working, keyword parser. Fully correct on 191 of 198 labelled requests (96%), a set it was tuned on. On 44 fresh phrasings written afterwards it scored 86% before fixes, so expect roughly that on new requests. Tamil-English: it scored 25% on 40 hand-written requests (`tamil.tsv`) before Tamil words were added, then 100%; on 20 fresh ones written afterwards (`tamil_fresh.tsv`) it scored 60% before fixes and 100% after. All Tamil requests were written by the developer, not by Tamil Nadu families, so the real rate on new phrasings is closer to the 60% |
 | Scan meter | Built, not yet tested on a real meter |
 | Watt Check | Built, pulse detector unit-tested on synthetic signals, not yet tested on a real meter |
@@ -65,7 +67,7 @@ Needs Android Studio (or JDK 17+ and the Android SDK, API 37) and an Android 12+
 
 ```
 cd android
-./gradlew :ir:test :core:test   # 75 tests
+./gradlew :ir:test :core:test   # 78 tests
 ./gradlew :app:assembleDebug    # app/build/outputs/apk/debug/app-debug.apk
 ```
 

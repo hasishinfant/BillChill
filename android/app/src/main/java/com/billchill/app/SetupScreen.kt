@@ -35,7 +35,7 @@ import com.billchill.core.clock
 fun SetupScreen(go: (Screen) -> Unit) {
     val ctx = LocalContext.current
     val m = AppModel
-    var scheme by remember { mutableStateOf(if (m.isSample || !m.setupDone) Schemes.TAMIL_NADU else m.scheme) }
+    var scheme by remember { mutableStateOf(if (m.isSample || !m.setupDone) Schemes.KARNATAKA else m.scheme) }
     var limit by remember { mutableStateOf(if (m.isSample || !m.setupDone) "%.0f".format(scheme.defaultLimit) else "%.0f".format(m.limitUnits)) }
     var cycle by remember { mutableStateOf(scheme.cycleDays.toString()) }
     var bill by remember { mutableStateOf("") }
@@ -110,6 +110,6 @@ fun SetupScreen(go: (Screen) -> Unit) {
         OutlinedButton(onClick = { m.loadSample(); m.save(ctx); go(Screen.Home) }, modifier = Modifier.fillMaxWidth().height(50.dp)) {
             Text("Try with a sample home", color = Ink)
         }
-        Text("The sample home is made up: a Tamil Nadu home on day 28 of 60, 220 units used, a 1500 W AC at 18°C until 06:30.", color = Grey, fontSize = 12.sp)
+        Text("The sample home is made up: a Gruha Jyothi home on day 18 of 30, 90 of 200 free units used, a 1500 W AC at 18°C until 06:30.", color = Grey, fontSize = 12.sp)
     }
 }

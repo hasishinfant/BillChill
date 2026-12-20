@@ -1,5 +1,7 @@
 package com.billchill.app
 
+import kotlin.math.roundToInt
+
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -90,7 +92,7 @@ fun AcScreen(go: (Screen) -> Unit) {
         AppModel.lastPlan?.let {
             Text(
                 "This plan uses about ${"%.1f".format(it.acUnitsPerNight)} units a night and ends the cycle at " +
-                    "${it.projectedUnits.toInt()} of ${AppModel.limitUnits.toInt()} units.",
+                    "${it.projectedUnits.roundToInt()} of ${AppModel.limitUnits.roundToInt()} units.",
                 color = Grey, fontSize = 14.sp,
             )
         }

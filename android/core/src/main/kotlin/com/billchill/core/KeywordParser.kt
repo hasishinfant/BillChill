@@ -21,7 +21,7 @@ object KeywordParser {
 
     private val tamilNumbers = mapOf("onnu" to 1, "rendu" to 2, "moonu" to 3, "naalu" to 4, "anju" to 5, "aaru" to 6, "ezhu" to 7)
 
-    private val time = Regex("""\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|baje|bajey|bajne|bajke|bje|ge|varege|o'?\s?clock|oclock|mani\w*)?\b""")
+    private val time = Regex("""\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|baje|bajey|bajne|bajke|bje|ge|varege|o'?\s?clock|oclock|mani\w*|gantege)?\b""")
     private val halfPast = Regex("""half past (\w+)""")
     private val morningWord = Regex("""\b(am|subah|morning|beligge|savere|sawere|kaalai\w*|vidiya\w*)\b""")
     private val quarterPast = Regex("""quarter past (\w+)""")

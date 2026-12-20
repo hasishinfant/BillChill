@@ -30,10 +30,10 @@ import com.billchill.core.WattPoint
  */
 object AppModel {
     /** The state's billing rules. Sets the cycle length; the limit is the family's own number. */
-    var schemeId by mutableStateOf(Schemes.TAMIL_NADU.id)
+    var schemeId by mutableStateOf(Schemes.KARNATAKA.id)
     val scheme: Scheme get() = Schemes.byId(schemeId)
     /** Days in a billing cycle: 60 in Tamil Nadu, 30 in Karnataka, typed in for Other. */
-    var cycleDays by mutableIntStateOf(Schemes.TAMIL_NADU.cycleDays)
+    var cycleDays by mutableIntStateOf(Schemes.KARNATAKA.cycleDays)
     var setupDone by mutableStateOf(false)
     /** True while the app shows the made-up sample home instead of the family's own. */
     var isSample by mutableStateOf(false)
@@ -86,13 +86,13 @@ object AppModel {
         lastPlan = null
     }
 
-    /** A made-up Tamil Nadu home: day 28 of 60, 220 units used, a 1500 W AC at 18°C until 06:30. Mirrors SchemesTest. */
+    /** A made-up Gruha Jyothi home: day 18 of 30, 90 of 200 units used, a 1500 W AC at 18°C until 06:30. Mirrors SchemesTest. */
     fun loadSample() {
         isSample = true; setupDone = true
-        schemeId = Schemes.TAMIL_NADU.id; cycleDays = 60
-        limitUnits = 500.0; ratedWatts = 1500.0; bedtime = 23 * 60; baseDailyManual = Baseline.UNITS_PER_DAY
-        cycleStartEpochDay = today() - 27; cycleStartReading = 12000.0
-        readings.clear(); addReading(12220.0)
+        schemeId = Schemes.KARNATAKA.id; cycleDays = 30
+        limitUnits = 200.0; ratedWatts = 1500.0; bedtime = 23 * 60; baseDailyManual = Baseline.UNITS_PER_DAY
+        cycleStartEpochDay = today() - 17; cycleStartReading = 12000.0
+        readings.clear(); addReading(12090.0)
         habitSetpoint = 18; habitOff = 6 * 60 + 30
         curve.clear(); houseWatts = null; lastPlan = null
     }
