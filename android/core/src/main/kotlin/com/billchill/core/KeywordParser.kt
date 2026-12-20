@@ -1,0 +1,77 @@
+package com.billchill.core
+
+/**
+ * Turns a Hinglish or English request into plan constraints without a language model.
+ * It is the fallback when the on-device model is slow, hot or unsure, and it is scored
+ * against a labelled request set in RequestSetTest.
+ */
+object KeywordParser {
+    private val noSleep = Regex(
+        """\b(no|naa|without|not|nahi|nahin|mat|band|off|bina)\s+(\w+\s+){0,2}(sleep|ramp)|(sleep|ramp)\s*(mode)?\s+(\w+\s+){0,2}(nahi|nahin|band|mat|off|nako|beda|bekilla|bedi)|dont use sleep|don't use sleep|sleep mode (is )?(off|not)|""" +
+            """\b(constant|steady|flat|same temp\w*|fixed?|hold|no changes?|not changing|changing|unchanged|ek jaisa|ek hi|change aagbedi|change aagbeda)\b"""
+    )
+    private val yesSleep = Regex(
+        """\b(sleep mode|sleep ramp|gradual\w*|slowly|gentle|gently|dheere|aahista|ease|reduce (the )?cooling|kam karna|badhao|warm up|warm karo|warm karte|thoda warm|less cooling|taper|step up|raise it)\b"""
+    )
+    private val cold = Regex("""\b(cold|thand|thandi|chill|chills|chilly|shiver|shivering|kambal|blanket|sardi|thandh|thumba thand)\b""")
+    private val morning = Regex("""subah tak|till morning|until morning|neend (poori|acchi|achhi|puri|kharab nahi)|beligge varege|varege nidde|sleep(s)? (well|comfortabl\w*)|chain ki neend|aaram se so""")
+    private val offWord = Regex("""\b(off|band|bandh|bund|stop|shut|switch|turn|chalao|chalana|chalta|chalaao|run|till|until|tak|by)\b""")
+    private val words = mapOf("one" to 1, "two" to 2, "three" to 3, "four" to 4, "five" to 5, "six" to 6, "seven" to 7, "eight" to 8, "nine" to 9, "ten" to 10, "eleven" to 11, "twelve" to 12)
+
+    private val time = Regex("""\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|baje|bajey|bajne|bajke|bje|ge|o'?\s?clock|oclock)?\b""")
+    private val quarterPast = Regex("""quarter past (\w+)""")
+    private val unitAfter = Regex("""^\s*(units?|log|people|members?|rs|rupees?|kwh|days?|din|hours?|ghante|%|percent|years?|saal|bar|baar)""")
+    private val tempAfter = Regex("""^\s*(°|degrees?|deg\b|c\b|pe\b|par\b)""")
+
+    fun parse(text: String): Constraints {
+        val t = text.lowercase().replace("’", "'")
+        var c = Constraints()
+
+        // Temperature: a 16..30 number that is not a time and not a count of something else.
+        var tempFound: Int? = null
+        var offMinutes: Int? = null
+        for (m in time.findAll(t)) {
+            val h = m.groupValues[1].toInt()
+            val mm = m.groupValues[2]
+            val marker = m.groupValues[3]
+            val after = t.substring(m.range.last + 1)
+            val before = t.substring(0, m.range.first)
+            if (unitAfter.containsMatchIn(after)) continue
+            val isTime = marker.isNotEmpty() || mm.isNotEmpty() ||
+                (h in 1..12 && Regex("""(at|by|till|until|to|upto)\s*$""").containsMatchIn(before) && !tempAfter.containsMatchIn(after))
+            if (isTime && h in 0..24) {
+                if (offMinutes == null && (offWord.containsMatchIn(t))) {
+                    var hour = h % 12
+                    if (marker == "pm" || (marker.isEmpty() && false)) hour += 12
+                    if (marker.isEmpty() && h in 13..24) hour = h % 24
+                    offMinutes = hour * 60 + (mm.ifEmpty { "0" }.toInt())
+                }
+            } else if (h in 16..30 && mm.isEmpty() && tempFound == null) {
+                tempFound = h
+            }
+        }
+        quarterPast.find(t)?.let { m -> words[m.groupValues[1]]?.let { offMinutes = it * 60 + 15 } }
+        if (offMinutes == null) {
+            Regex("""(?:at|by|till|until|off at|stop at)\s+(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b""").find(t)?.let { m ->
+                if (offWord.containsMatchIn(t)) offMinutes = words[m.groupValues[1]]!! * 60
+            }
+        }
+
+        if (tempFound != null) { val v = tempFound.coerceIn(24, 27); c = c.copy(minSetpoint = v, maxSetpoint = v) }
+        if (offMinutes != null) {
+            val snapped = Calculator.OFF_TIMES.minBy { kotlin.math.abs(it - offMinutes!!) }
+            c = c.copy(earliestOff = snapped)
+        } else if (morning.containsMatchIn(t)) {
+            c = c.copy(earliestOff = 5 * 60 + 30)
+        }
+
+        // Sleep ramp: a refusal wins, then an explicit request, then a cold family member.
+        c = when {
+            noSleep.containsMatchIn(t) && !Regex("""sleep mode (on|chahiye|lagao|laga do)""").containsMatchIn(t) -> c.copy(sleepRamp = false)
+            yesSleep.containsMatchIn(t) -> c.copy(sleepRamp = true)
+            cold.containsMatchIn(t) -> c.copy(sleepRamp = true)
+            else -> c
+        }
+        return c
+    }
+}

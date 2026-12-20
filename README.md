@@ -1,72 +1,73 @@
 # BillChill
 
-Your phone reads the electricity meter, learns what your AC really costs, and sets the AC each night so your bill stays at zero.
+Your phone reads the electricity meter, learns what your AC really costs, and plans each night so your bill stays inside the free limit.
 
-Built for the iQOO Builders Cup, India Edition, in the Smart Living track.
+Built solo for the iQOO Builders Cup, India Edition, Smart Living track. The prototype runs on a Samsung Galaxy M35.
 
 ## The problem
 
-In Karnataka, families on the Gruha Jyothi scheme pay nothing for electricity as long as they stay under a free-unit limit of up to 200 units a month. That limit is set from each family's past usage, so a family that buys its first AC is judged against a year without one.
+In Karnataka, families on the Gruha Jyothi scheme pay nothing for electricity as long as they stay under a free-unit limit of up to 200 units a month. The limit comes from each family's past usage, so a family that buys its first AC is judged against a year without one.
 
-The AC is usually what pushes them over. Nobody in the house can see halfway through the month where the bill is heading, and an ordinary remote-controlled AC knows nothing about units or limits. Families find out when the bill arrives, after there is nothing left to change.
+The AC is usually what pushes them over. Nobody in the house can see halfway through the month where the bill is heading, and an ordinary AC knows nothing about units or limits. Families find out when the bill arrives, when nothing is left to change.
 
-## How BillChill works
+## What the prototype does today
 
-1. Point the camera at the meter, the bill and the AC's star sticker. The app reads the units used, the free limit and the AC's rating, and you confirm each one.
-2. Run Watt Check once. The phone sets the AC to a temperature through its IR blaster, then the camera counts the blinking LED on the meter to measure the real watts. A few temperatures give you the cost curve of your own AC.
-3. At bedtime, say what you want in Hinglish or English, for example "free bill chahiye, par neend kharab nahi honi chahiye". A small AI model on the phone turns that into a night plan: temperature, sleep mode and an off-time before dawn.
-4. Tap Apply. The plan goes to the AC over IR, and the AC's own sleep mode and timer handle the rest of the night.
+1. **Home** shows units used so far, the month-end projection and the limit.
+2. **Scan meter** reads the kWh value with the camera (ML Kit, offline). You confirm or correct it, and the app warns if the reading looks implausible.
+3. **Watt Check** counts the blinking pulse LED on the meter for 60 seconds and computes the household's real power draw: `watts = 3,600,000 × intervals ÷ (pulses per kWh × seconds)`. Results are saved as a point on your AC's cost curve. A Blink button lets you tap along if the camera can't see the LED.
+4. **Ask** takes a request in English or Hinglish, typed or spoken, such as "free bill chahiye, par neend kharab nahi honi chahiye". It turns the request into constraints (temperature, sleep mode, earliest off time), has the calculator check every candidate plan, and shows up to three that keep the month under the limit. The steps are visible, so you can see what was asked and what was calculated.
+5. **Apply** sends the chosen plan to a **simulated AC** on screen, with a beep when the command arrives.
 
-The AI never makes up a number. It understands the request and explains the plan, while a tested calculator works out every unit and rupee you see.
+The language side only chooses. Every number you see comes from the calculator, which is tested code.
 
-## Why a phone, and why on-device
-
-The job needs a camera at the meter, an IR blaster to act as the AC's remote and a microphone at bedtime. A website can't do it.
-
-Everything runs on the phone, with no account and no server. Meter readings taken over weeks show when a family is home and when the house is empty, so they never leave the device. The whole app works in airplane mode.
-
-## Built with
-
-| Part | Technology |
-|---|---|
-| App | Kotlin, Jetpack Compose |
-| Camera | CameraX |
-| Reading the meter and bill | Google ML Kit Text Recognition v2, offline |
-| Watt Check | Own pulse-counting code on camera frames |
-| Voice | Android on-device speech recognition, whisper.cpp as fallback |
-| AI agent | Qwen3 1.7B or a Gemma model on LiteRT-LM, with tool calls into the calculator |
-| Storage | Room (SQLite) |
-| AC control | Android `ConsumerIrManager` with AC protocols ported from IRremoteESP8266 |
-| Phone health | Android thermal headroom API, so the model only loads when the phone is cool |
-| Demo prop | ESP32 with an IR receiver and OLED screen that shows what the AC received |
-
-## Status
-
-The design is done. The Android app is built from December 16, 2026, and this table changes as each part starts working.
+## What is real and what is not
 
 | Part | State |
 |---|---|
-| Design and architecture | Done |
-| IR control of the test AC, demo prop | Not started |
-| On-device AI model trial | Not started |
-| Meter, bill and sticker reading | Not started |
-| Calculator with tests | Not started |
-| Watt Check | Not started |
-| Voice, agent and plan card | Not started |
-| Error handling and heat checks | Not started |
+| Calculator: plan search, sleep ramp, month projection | Working, 31 unit tests passing |
+| Request understanding, English and Hinglish | Working, keyword parser. 96% of 198 labelled requests fully correct, but the parser was tuned on that same set, so expect lower on new requests |
+| Scan meter | Built, not yet tested on a real meter |
+| Watt Check | Built, pulse detector unit-tested on synthetic signals, not yet tested on a real meter |
+| Voice input | Built on Android's speech recognizer, not yet tested on the phone |
+| AC control | **Simulated.** The Galaxy M35 has no IR blaster, so no real AC is controlled |
+| On-device language model | **Not built.** The slot exists in the code, and the keyword parser fills it today |
+| Database | Not built. Settings and readings are kept in SharedPreferences |
+| Thermal checks, ESP32 demo prop | Not built |
 
-## What you need
+Planned for the Final round on an iQOO 16: real IR control (`ConsumerIrManager`, with AC encoders ported from IRremoteESP8266), and an on-device model for requests the keyword parser can't read. The app talks to the AC through an `AcLink` interface, so swapping the simulator for IR does not touch the planner.
 
-An Android phone running Android 12 or later with an IR blaster, and a remote-controlled split AC. Daikin, Hitachi and Panasonic are supported first. Build steps will be added with the app.
+## Why a phone, and why on-device
+
+The job needs a camera at the meter and a microphone at bedtime, and later an IR blaster to act as the AC's remote. A website can't do that.
+
+The app has no INTERNET permission. Meter readings taken over weeks show when a family is home and when the house is empty, so they never leave the phone.
+
+## Built with
+
+Kotlin, Jetpack Compose (Material 3), CameraX, Google ML Kit text recognition (bundled, offline), Android SpeechRecognizer, JUnit. The calculator, parser, pulse detector and meter-text logic live in a pure Kotlin module (`android/core`) with no Android dependencies, so they are tested on a laptop.
+
+## Run it
+
+Needs Android Studio (or JDK 17+ and the Android SDK, API 37) and an Android 12+ phone.
+
+```
+cd android
+./gradlew :core:test            # 31 tests
+./gradlew :app:assembleDebug    # app/build/outputs/apk/debug/app-debug.apk
+```
+
+A debug APK is also attached to the latest GitHub Release, once published.
 
 ## Repository
 
 ```
-BillChill.pdf   full design: problem, architecture, build plan, risks
-NOTICE.md       third-party code and licences
+android/core   calculator, parser, pulse detector, meter text, AcLink (pure Kotlin, tested)
+android/app    Compose app: home, scan, Watt Check, ask, simulated AC, settings
+PRD.md         problem, users, targets, constraints, business
+DESIGN.md      architecture, calculator, Watt Check, agent, test plan
+NOTICE.md      third-party code and licences
+BillChill.pdf  original design document
 ```
-
-The Android app and the ESP32 demo prop are added here as they're built.
 
 ## Credits
 

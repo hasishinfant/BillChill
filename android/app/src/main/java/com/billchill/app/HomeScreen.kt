@@ -1,0 +1,123 @@
+package com.billchill.app
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.billchill.core.clock
+import kotlin.math.roundToInt
+
+@Composable
+fun HomeScreen(go: (Screen) -> Unit) {
+    val s = AppModel.status()
+    val used = s.unitsSoFar
+    val habitEnd = AppModel.projection(AppModel.habit)
+    val plan = AppModel.lastPlan
+    val ac by AppModel.ac.state.collectAsState()
+
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Title("BillChill")
+                Text("Runs on this phone. Works offline.", color = Grey, fontSize = 13.sp)
+            }
+            TextButton(onClick = { go(Screen.Settings) }) { Text("Settings", color = Grey) }
+        }
+
+        Panel {
+            Label("Gruha Jyothi · this cycle")
+            Spacer(Modifier.height(6.dp))
+            Row(verticalAlignment = Alignment.Bottom) {
+                Text("${used.roundToInt()}", fontSize = 44.sp, fontWeight = FontWeight.SemiBold)
+                Text("  of ${AppModel.limitUnits.roundToInt()} free units", color = Grey, modifier = Modifier.padding(bottom = 9.dp))
+            }
+            LinearProgressIndicator(
+                progress = { (used / AppModel.limitUnits).toFloat().coerceIn(0f, 1f) },
+                modifier = Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(5.dp)),
+                color = if (used > AppModel.limitUnits) Over else Safe, trackColor = Line,
+            )
+            Spacer(Modifier.height(6.dp))
+            Text("Day ${s.dayOfCycle} of ${s.cycleDays} · ${s.daysLeft} days left", color = Grey, fontSize = 13.sp)
+        }
+
+        Panel(background = if (habitEnd > AppModel.limitUnits) Highlight else androidx.compose.ui.graphics.Color.White) {
+            Label("If the AC runs like now")
+            Text(
+                "${AppModel.habit.setpointC}°C until ${clock(AppModel.habit.offMinutes)} every night",
+                color = Grey, fontSize = 13.sp,
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                "Heading for ${habitEnd.roundToInt()} units",
+                fontSize = 22.sp, fontWeight = FontWeight.SemiBold,
+                color = if (habitEnd > AppModel.limitUnits) Over else Safe,
+            )
+            if (habitEnd > AppModel.limitUnits) Text(
+                "That is ${(habitEnd - AppModel.limitUnits).roundToInt()} units over. The free bill is gone.",
+                fontSize = 13.sp, color = Ink,
+            )
+            Text(
+                if (AppModel.curve.size >= 2) "Using your AC's measured watts (Watt Check)."
+                else "Estimated from the AC's rating. Run Watt Check for real numbers.",
+                fontSize = 12.sp, color = Grey,
+            )
+            if (plan != null) {
+                Spacer(Modifier.height(8.dp))
+                Label("With tonight's plan")
+                Text(
+                    "Ends at ${plan.projectedUnits.roundToInt()} units · ${plan.marginUnits.roundToInt()} under the limit",
+                    fontSize = 16.sp, fontWeight = FontWeight.Medium, color = if (plan.marginUnits >= 0) Safe else Over,
+                )
+            }
+        }
+
+        Button(
+            onClick = { go(Screen.Ask) }, modifier = Modifier.fillMaxWidth().height(54.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = Ink),
+        ) { Text("Plan tonight's AC", fontSize = 16.sp) }
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            OutlinedButton(onClick = { go(Screen.Scan) }, modifier = Modifier.weight(1f).height(48.dp)) { Text("Scan meter", color = Ink) }
+            OutlinedButton(onClick = { go(Screen.Watt) }, modifier = Modifier.weight(1f).height(48.dp)) { Text("Watt Check", color = Ink) }
+        }
+
+        Panel(Modifier.clickable { go(Screen.Ac) }) {
+            Label("Simulated AC")
+            Text(
+                if (ac.received == 0) "Waiting for a plan"
+                else "${ac.setpointC}°C" + (if (ac.sleep) " · SLEEP" else "") + (ac.offMinutes?.let { " · OFF ${clock(it)}" } ?: ""),
+                fontSize = 18.sp, fontWeight = FontWeight.Medium,
+            )
+            Text("This phone has no IR blaster, so the AC is simulated. On an IR phone the same plan goes to the real AC.", fontSize = 12.sp, color = Grey)
+        }
+        if (AppModel.curve.isNotEmpty()) Panel {
+            Label("Your AC, measured")
+            AppModel.curve.forEach { Text("${it.setpointC}°C  →  ${it.watts.roundToInt()} W", fontSize = 15.sp) }
+        }
+    }
+}

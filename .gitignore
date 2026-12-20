@@ -30,3 +30,11 @@ models/
 
 # Document build output
 docs/source/build/
+
+# Phone screenshots can show personal content
+shots/
+android/shots/
+
+# Kotlin and IDE output
+.kotlin/
+bin/

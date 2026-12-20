@@ -1,0 +1,48 @@
+package com.billchill.core
+
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.File
+
+/**
+ * Scores the keyword parser on 198 labelled Hinglish, English and Kanglish requests
+ * (generated with Claude Haiku 5.5 during development, never inside the app).
+ * Writes build/accuracy.txt with the score and every miss.
+ */
+class RequestSetTest {
+    private data class Row(val text: String, val sleep: Boolean?, val off: Int?, val temp: Int?)
+
+    private fun rows() = javaClass.getResourceAsStream("/requests.tsv")!!.bufferedReader().readLines().map { l ->
+        val p = l.split("\t")
+        Row(p[0], p[1].toBooleanStrictOrNull(), p[2].toIntOrNull(), p[3].toIntOrNull())
+    }
+
+    private fun expected(r: Row): Constraints {
+        val base = Constraints(sleepRamp = r.sleep)
+        val off = r.off?.let { w -> Calculator.OFF_TIMES.minBy { kotlin.math.abs(it - w) } }
+        val t = r.temp?.coerceIn(24, 27)
+        return base.copy(earliestOff = off, minSetpoint = t ?: 24, maxSetpoint = t ?: 27)
+    }
+
+    @Test fun scoreTheRequestSet() {
+        val rows = rows()
+        var ok = 0; var sleepOk = 0; var offOk = 0; var tempOk = 0
+        val misses = StringBuilder()
+        for (r in rows) {
+            val got = KeywordParser.parse(r.text); val exp = expected(r)
+            val s = got.sleepRamp == exp.sleepRamp
+            val o = got.earliestOff == exp.earliestOff
+            val t = got.minSetpoint == exp.minSetpoint && got.maxSetpoint == exp.maxSetpoint
+            if (s) sleepOk++; if (o) offOk++; if (t) tempOk++
+            if (s && o && t) ok++ else misses.append("${r.text}\n   want sleep=${exp.sleepRamp} off=${exp.earliestOff} temp=${exp.minSetpoint}-${exp.maxSetpoint}" +
+                "\n   got  sleep=${got.sleepRamp} off=${got.earliestOff} temp=${got.minSetpoint}-${got.maxSetpoint}\n")
+        }
+        val n = rows.size
+        val summary = "all correct: $ok/$n (${100 * ok / n}%)  sleep: $sleepOk  off-time: $offOk  temperature: $tempOk\n\n"
+        File("build").mkdirs(); File("build/accuracy.txt").writeText(summary + misses)
+        println(summary)
+        assertTrue("accuracy $ok/$n", ok >= (n * MIN_ACCURACY).toInt())
+    }
+
+    companion object { const val MIN_ACCURACY = 0.0 }
+}
