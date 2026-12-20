@@ -28,6 +28,8 @@ import com.billchill.core.Household
 import com.billchill.core.Schemes
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.ui.graphics.Color
 import com.billchill.core.clock
 
 /** First run: the family's own numbers, from their bill and their meter. */
@@ -67,7 +69,8 @@ fun SetupScreen(go: (Screen) -> Unit) {
             Schemes.all.forEach { sc ->
                 FilterChip(selected = sc == scheme, onClick = {
                     scheme = sc; limit = "%.0f".format(sc.defaultLimit); cycle = sc.cycleDays.toString()
-                }, label = { Text(sc.name.substringBefore(" ·")) })
+                }, label = { Text(sc.name.substringBefore(" ·")) },
+                    colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Ink, selectedLabelColor = Color.White))
             }
         }
         Text(scheme.note, color = Grey, fontSize = 13.sp)

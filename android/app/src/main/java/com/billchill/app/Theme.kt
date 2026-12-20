@@ -96,7 +96,7 @@ fun RoundKey(glyph: String, label: String, modifier: Modifier = Modifier, enable
             contentAlignment = Alignment.Center,
         ) { Text(glyph, fontSize = 24.sp, color = if (lit) LcdLight else Color.White, fontWeight = FontWeight.Bold) }
         Text(label.uppercase(), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Ink, letterSpacing = 0.5.sp,
-            textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp).width(84.dp))
+            textAlign = TextAlign.Center, maxLines = 1, softWrap = false, modifier = Modifier.padding(top = 6.dp).width(84.dp))
     }
 
 /** A row of keys spread evenly across the width. */

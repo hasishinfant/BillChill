@@ -85,7 +85,7 @@ fun WattCheckScreen(go: (Screen) -> Unit) {
             image.close()
             main.execute {
                 trace.add(b.toFloat()); if (trace.size > 120) trace.removeAt(0)
-                if (running) { blinks = detector.count; watts = w; if (blink) lit = true }
+                if (running && taps.isEmpty()) { blinks = detector.count; watts = w; if (blink) lit = true }
             }
         }
     }
@@ -113,7 +113,7 @@ fun WattCheckScreen(go: (Screen) -> Unit) {
             color = Grey, fontSize = 14.sp,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            val pick = { on: Boolean -> acOn = on; startedAt = 0L; watts = null; blinks = 0 }
+            val pick = { on: Boolean -> acOn = on; startedAt = 0L; watts = null; blinks = 0; taps.clear() }
             if (acOn) OutlinedButton(onClick = { pick(false) }, enabled = !running) { Text("1. AC off", color = Ink) }
             else Button(onClick = {}, colors = ButtonDefaults.buttonColors(containerColor = Ink)) { Text("1. AC off") }
             if (!acOn) OutlinedButton(onClick = { pick(true) }, enabled = !running && AppModel.houseWatts != null) { Text("2. AC on", color = Ink) }
@@ -176,7 +176,7 @@ fun WattCheckScreen(go: (Screen) -> Unit) {
                     val w = watts ?: return@OutlinedButton
                     if (!acOn) {
                         AppModel.houseWatts = w; AppModel.save(ctx)
-                        acOn = true; startedAt = 0L; watts = null; blinks = 0
+                        acOn = true; startedAt = 0L; watts = null; blinks = 0; taps.clear()
                     } else {
                         val house = AppModel.houseWatts ?: return@OutlinedButton
                         AppModel.addWattPoint(WattPoint(setpoint, (w - house).coerceAtLeast(0.0)))

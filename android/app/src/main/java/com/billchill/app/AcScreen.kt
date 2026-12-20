@@ -90,7 +90,8 @@ fun AcScreen(go: (Screen) -> Unit) {
             }
         }
 
-        plan?.let { r ->
+        val r = plan
+        if (r != null) {
             Panel {
                 Label("Why this setting")
                 Text(
@@ -116,8 +117,8 @@ fun AcScreen(go: (Screen) -> Unit) {
                 RoundKey("⌂", "Home") { go(Screen.Home) }
             }
             Speaker.status?.let { Text(it, color = Grey, fontSize = 12.sp) }
-        } ?: KeyRow {
-            RoundKey("❝", "Ask for a plan") { go(Screen.Ask) }
+        } else KeyRow {
+            RoundKey("❝", "Ask") { go(Screen.Ask) }
             RoundKey("⌂", "Home") { go(Screen.Home) }
         }
 
