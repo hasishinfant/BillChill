@@ -19,13 +19,9 @@ This document was written before the build. Where the build differs, this sectio
 
 ## 1. Architecture
 
-```
- camera ──► MeterOcr ──────┐
- camera ──► PulseCounter ──┤                      ┌──► AcLink ──► SimulatedAcLink (prototype)
- mic ─────► Speech ──► KeywordParser (+ optional on-device model as a check) ──► Calculator      └─► ConsumerIrAcLink (iQOO 16)
-                           │           ▲          │
-                           └──► Room ◄─┴──────────┘
-```
+![BillChill architecture](docs/img/architecture.png)
+
+Editable source: [docs/architecture.drawio](docs/architecture.drawio). Solid boxes are built and checked on the phone; dashed ones (IR blaster, IR to the AC, the Qwen check) are built but not proven on hardware.
 
 Everything runs on the phone. There is no server and the app does not request the INTERNET permission.
 
@@ -38,37 +34,37 @@ Gradle root: `android/`.
 ```
 android/
   core/                 pure Kotlin (JVM) module: builds and tests without the Android SDK
-    Models.kt           Plan, Status, WattPoint, Constraints, PlanResult
-    Calculator.kt       watts, units per night, projection, plan search
-    PulseDetector.kt    blink detection on a luminance series, watts from blinks
-    KeywordParser.kt    Hinglish/English request -> Constraints (fallback path)
-    ToolCall.kt         parse the model's JSON tool call
+    Models.kt           Plan, Status, WattPoint, Constraints (with exactOff), PlanResult
+    Calculator.kt       watts, units per night, projection, plan search, closest free plan
+    Household.kt        readings -> units so far, day of cycle, non-AC use per day
+    Schemes.kt          Karnataka, Tamil Nadu, other: cycle, limit, wording, sources
+    Money.kt            Tamil Nadu slabs and free units, rupees, crossing day, nightly budget
+    KeywordParser.kt    English / Hinglish / Tamil-English / Kannada-English -> Constraints
+    LlmUnderstanding.kt prompt and reply parsing for the optional model; agreement check
+    PlanWords.kt        the plan in Tamil, Kannada, Hindi or English script
+    PulseDetector.kt    blink detection on a brightness series, watts from blinks
     MeterText.kt        pick the kWh value out of OCR text
     AcLink.kt           AcLink, AcState, SimulatedAcLink
+    IrAcLink.kt         AcLink over IR: Hitachi AC1 frame and off timer
+  ir/                   HitachiAc1 encoder, ported from IRremoteESP8266 (LGPL-2.1)
   app/                  Android app module
-    ac/                 AcScreen (draws the simulated AC); ConsumerIrAcLink later
-    data/               Room: AppDb, entities, DAOs, StatusRepository
-    capture/            MeterScanner (CameraX + ML Kit), PulseAnalyzer (CameraX)
-    agent/              LlmEngine (MediaPipe), Agent, Prompt
-    voice/              Speech (SpeechRecognizer on-device)
-    ui/                 Setup, Home, Scan, WattCheck, Ask, Ac screens; theme
+    MainActivity.kt     navigation between screens
+    AppModel.kt         app state, saved in SharedPreferences
+    Home, Scan, WattCheck, Ask, Ac, Settings, Setup screens; Theme.kt (remote look, LCD, segments)
+    Agent.kt            get_status -> list_plans -> calculator steps shown on the Ask screen
+    Bedtime.kt          alarm, notification with Apply, BedtimeReceiver (also after reboot)
+    Speaker.kt          TextToSpeech by language; LlmEngine.kt (MediaPipe); CameraPreview.kt
+    ConsumerIrTransmitter.kt  the phone's IR emitter, when it has one
 ```
 
 Keeping the logic in `core` means the tests run in seconds on a laptop, and the Android layer stays thin.
 
-## 3. Data model (Room)
+## 3. Data on the phone
 
-| Table | Columns |
-|---|---|
-| `household` | id, ratedWatts, limitUnits, tariffAbove, cycleStartEpochDay, bedtimeMinutes, impPerKwh |
-| `meter_reading` | id, takenAt, kwh, source (`scan` or `typed`) |
-| `watt_sample` | id, takenAt, setpointC, blinks, seconds, impPerKwh, watts, method (`camera` or `tap`) |
-| `plan_log` | id, sentAt, setpointC, sleepRamp, offMinutes, projectedUnits, link |
-
-`StatusRepository.status()` builds a `Status` from the household row and the meter readings:
-- `unitsSoFar` = latest reading − first reading in the current cycle
-- `dayOfCycle` from the cycle start date
-- `baseDailyUnits` = non-AC use per day, estimated as (units so far − AC units logged) ÷ days so far, never below 1.0
+There is no database. `AppModel` saves everything to SharedPreferences: the state and its cycle length, the limit, rated watts, meter constant, bedtime, the bill's start reading and date, every meter reading (day and kWh), the usual AC night, the price per unit, the bedtime-nudge switch and the AC cost curve (watts per °C). `Household` builds the `Status` from them:
+- `unitsSoFar` = latest reading − the reading on the bill
+- `dayOfCycle` from the bill's date
+- `baseDailyUnits` = non-AC use per day, learned from two readings on different days (minus the usual AC night, never below 0); 3.15 (CEEW) until then
 
 ## 4. Calculator
 
@@ -164,7 +160,7 @@ Light theme, warm off-white background (#FBFAF7), near-black text (#141414), gre
 
 - `./gradlew :core:test` then `./gradlew :app:assembleDebug`.
 - Release APK signed with a local keystore that is never committed; attached to a GitHub Release.
-- minSdk 31, compile and target SDK 35, Kotlin, Compose, Room with KSP.
+- minSdk 31, compileSdk 37, Kotlin 2.5, Compose; no Room (SharedPreferences is enough for one household).
 
 ## 12. Prototype schedule
 

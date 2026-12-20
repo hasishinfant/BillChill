@@ -57,7 +57,7 @@ Install: download the APK from the [release](https://github.com/hasishinfant/res
 
 ## Architecture
 
-![BillChill architecture: hardware, the :app, :core and :ir modules, and the data flow between them](docs/img/architecture.svg)
+![BillChill architecture: hardware, the :app, :core and :ir modules, and the data flow between them](docs/img/architecture.png)
 
 The source is [docs/architecture.drawio](docs/architecture.drawio): open it in [draw.io](https://app.diagrams.net) to edit it.
 
